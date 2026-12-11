@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0f1b24;
+  --color-sea: #1e4a5a;
+  --color-reef: #3b7a7f;
+  --color-sand: #efe7da;
+  --color-foam: #faf7f2;
+  --color-sun: #e07a3f;
+  --color-mist: #8a9aa4;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-foam);
+  color: var(--color-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-display), ui-serif, Georgia, serif; letter-spacing: -0.01em; }
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; padding: .85rem 1.6rem; font-weight: 600; font-size: .95rem;
+  transition: all .2s ease;
+}
+.btn-primary { background: var(--color-ink); color: var(--color-foam); }
+.btn-primary:hover { background: var(--color-sea); }
+.btn-sun { background: var(--color-sun); color: white; }
+.btn-sun:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.btn-ghost { border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.btn-ghost:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+.field {
+  width: 100%; border-radius: .75rem; border: 1px solid #d9d2c6; background: white;
+  padding: .75rem 1rem; font-size: .95rem; outline: none;
+}
+.field:focus { border-color: var(--color-sea); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sea) 15%, transparent); }
+
+.grain {
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 3px 3px;
+}

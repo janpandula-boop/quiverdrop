@@ -1,0 +1,259 @@
+// Board catalogue. MVP: catalogue lives in code. Each physical board is a "unit"
+// with its own id; bookings reserve units. Swap dims/units for real stock.
+
+export type Category = "groveler" | "everyday" | "indo";
+
+export type BoardSize = {
+  unitId: string; // unique physical board id, e.g. "phantom-600"
+  length: string; // 6'0"
+  dims: string; // 19 1/2 x 2 1/2
+  volume: number; // litres
+};
+
+export type Board = {
+  slug: string;
+  brand: string;
+  model: string;
+  category: Category;
+  tagline: string;
+  description: string;
+  fins: string;
+  waves: string[]; // spot slugs
+  conditions: string;
+  rider: string;
+  sizes: BoardSize[];
+  // Visual for the placeholder illustration
+  shape: { width: number; tail: "squash" | "round" | "pin" | "swallow"; nose: "point" | "round" };
+  color: string;
+};
+
+export const CATEGORY_LABEL: Record<Category, string> = {
+  groveler: "Grovelers",
+  everyday: "Everyday performance",
+  indo: "Indo / quality waves",
+};
+
+export const CATEGORY_BLURB: Record<Category, string> = {
+  groveler: "Small, soft, weak days. Extra foam and flat rocker that keep you flying when the swell drops.",
+  everyday: "The workhorses. Forgiving enough for average days, sharp enough when it turns on.",
+  indo: "For when it's pumping. Pulled-in rails and rocker for steep drops and long reef walls.",
+};
+
+export const BOARDS: Board[] = [
+  {
+    slug: "ci-rocket-wide",
+    brand: "Channel Islands",
+    model: "Rocket Wide",
+    category: "groveler",
+    tagline: "The small-wave cheat code",
+    description:
+      "A wide, flat-rockered board that pumps through slow sections and keeps speed when the wave goes soft. It still has a lively, pulled-in tail, so it turns like a shortboard and not a plank.",
+    fins: "Thruster or quad",
+    waves: ["seger", "gerupuk-inside", "don-don"],
+    conditions: "1–4 ft, mushy to fun, onshore-tolerant",
+    rider: "Intermediate to advanced",
+    sizes: [
+      { unitId: "rocketwide-506", length: `5'6"`, dims: `19 3/4 x 2 3/8`, volume: 28.4 },
+      { unitId: "rocketwide-510", length: `5'10"`, dims: `20 1/4 x 2 9/16`, volume: 32.4 },
+      { unitId: "rocketwide-600", length: `6'0"`, dims: `20 1/2 x 2 11/16`, volume: 35.2 },
+    ],
+    shape: { width: 0.36, tail: "squash", nose: "round" },
+    color: "#E8C48A",
+  },
+  {
+    slug: "lost-sub-driver-2",
+    brand: "Lost",
+    model: "Sub Driver 2.0",
+    category: "groveler",
+    tagline: "Shortboard feel, groveler engine",
+    description:
+      "Mayhem's take on a Driver for small surf: more foam under the chest and a lower entry rocker, with a rail line that still lets you hit the lip. It's for surfers who want their everyday shortboard to keep working when the swell drops.",
+    fins: "Thruster or 5-fin",
+    waves: ["gerupuk-inside", "don-don", "mawi"],
+    conditions: "1–4 ft, any tide",
+    rider: "Intermediate to advanced",
+    sizes: [
+      { unitId: "subdriver-507", length: `5'7"`, dims: `19 3/4 x 2 7/16`, volume: 29.0 },
+      { unitId: "subdriver-510", length: `5'10"`, dims: `20 1/4 x 2 9/16`, volume: 32.0 },
+      { unitId: "subdriver-601", length: `6'1"`, dims: `20 3/4 x 2 3/4`, volume: 36.5 },
+    ],
+    shape: { width: 0.34, tail: "squash", nose: "point" },
+    color: "#F2EDE4",
+  },
+  {
+    slug: "lost-rnf-96",
+    brand: "Lost",
+    model: "RNF '96",
+    category: "groveler",
+    tagline: "The '90s cult classic, rebuilt",
+    description:
+      "A round-nose fish with a wide, forward outline and a wing swallow tail. It glides through flat spots and turns loose and skatey. You ride it shorter than your normal board.",
+    fins: "Quad or 5-fin",
+    waves: ["gerupuk-inside", "seger", "ekas"],
+    conditions: "1–4 ft, soft and crumbly",
+    rider: "Confident intermediate and up",
+    sizes: [
+      { unitId: "rnf-505", length: `5'5"`, dims: `20 1/4 x 2 3/8`, volume: 28.0 },
+      { unitId: "rnf-508", length: `5'8"`, dims: `20 3/4 x 2 1/2`, volume: 31.5 },
+      { unitId: "rnf-600", length: `6'0"`, dims: `21 1/4 x 2 11/16`, volume: 37.0 },
+    ],
+    shape: { width: 0.38, tail: "swallow", nose: "round" },
+    color: "#9CC3C1",
+  },
+  {
+    slug: "pyzel-phantom",
+    brand: "Pyzel",
+    model: "Phantom",
+    category: "everyday",
+    tagline: "Your best board, any day",
+    description:
+      "A slightly wider, more forgiving shortboard that's quick to plane and still bites in the pocket. If you only take one board to Lombok, make it this one.",
+    fins: "Thruster",
+    waves: ["gerupuk-outside", "mawi", "ekas"],
+    conditions: "2–6 ft, average to good",
+    rider: "Intermediate to advanced",
+    sizes: [
+      { unitId: "phantom-509", length: `5'9"`, dims: `19 1/4 x 2 7/16`, volume: 28.6 },
+      { unitId: "phantom-600", length: `6'0"`, dims: `19 5/8 x 2 1/2`, volume: 31.2 },
+      { unitId: "phantom-602", length: `6'2"`, dims: `19 7/8 x 2 9/16`, volume: 33.5 },
+    ],
+    shape: { width: 0.31, tail: "squash", nose: "point" },
+    color: "#F2EDE4",
+  },
+  {
+    slug: "js-monsta-box",
+    brand: "JS Industries",
+    model: "Monsta Box",
+    category: "everyday",
+    tagline: "High performance with extra width",
+    description:
+      "The Monsta's rocker and rails in a wider, boxier outline. You get proper lip-line performance with enough foam to paddle into fat, wind-affected waves.",
+    fins: "Thruster",
+    waves: ["gerupuk-outside", "mawi", "air-guling"],
+    conditions: "2–6 ft",
+    rider: "Advanced",
+    sizes: [
+      { unitId: "monstabox-510", length: `5'10"`, dims: `19 1/2 x 2 1/2`, volume: 29.5 },
+      { unitId: "monstabox-600", length: `6'0"`, dims: `19 3/4 x 2 9/16`, volume: 31.6 },
+      { unitId: "monstabox-602", length: `6'2"`, dims: `20 x 2 5/8`, volume: 34.0 },
+    ],
+    shape: { width: 0.32, tail: "squash", nose: "point" },
+    color: "#2F4858",
+  },
+  {
+    slug: "haydenshapes-hypto-krypto",
+    brand: "Haydenshapes",
+    model: "Hypto Krypto",
+    category: "everyday",
+    tagline: "The world's most-loved hybrid",
+    description:
+      "A round, full outline with plenty of volume, but it handles more size than you'd expect. It's easy to paddle, easy to love, and great for travellers who aren't surfing every day at home.",
+    fins: "Thruster or quad",
+    waves: ["seger", "gerupuk-inside", "gerupuk-outside", "ekas"],
+    conditions: "1–6 ft",
+    rider: "Intermediate to advanced",
+    sizes: [
+      { unitId: "hypto-508", length: `5'8"`, dims: `20 1/4 x 2 1/2`, volume: 30.2 },
+      { unitId: "hypto-600", length: `6'0"`, dims: `20 3/4 x 2 5/8`, volume: 34.6 },
+      { unitId: "hypto-604", length: `6'4"`, dims: `21 x 2 3/4`, volume: 38.0 },
+    ],
+    shape: { width: 0.37, tail: "round", nose: "round" },
+    color: "#D9A07A",
+  },
+  {
+    slug: "ci-fred-stubble",
+    brand: "Channel Islands",
+    model: "Fred Stubble",
+    category: "everyday",
+    tagline: "Shortboard DNA, everyday forgiveness",
+    description:
+      "Britt Merrick's step-down from the Fred Rubble: a little wider and flatter, with a soft rail. It's quick, smooth, and connects turns easily on regular days.",
+    fins: "Thruster",
+    waves: ["mawi", "gerupuk-outside", "air-guling"],
+    conditions: "2–5 ft",
+    rider: "Intermediate to advanced",
+    sizes: [
+      { unitId: "stubble-510", length: `5'10"`, dims: `19 5/8 x 2 1/2`, volume: 30.0 },
+      { unitId: "stubble-600", length: `6'0"`, dims: `19 7/8 x 2 9/16`, volume: 32.0 },
+      { unitId: "stubble-602", length: `6'2"`, dims: `20 1/8 x 2 5/8`, volume: 34.5 },
+    ],
+    shape: { width: 0.32, tail: "squash", nose: "point" },
+    color: "#F2EDE4",
+  },
+  {
+    slug: "pyzel-ghost",
+    brand: "Pyzel",
+    model: "Ghost",
+    category: "indo",
+    tagline: "Built for barrels",
+    description:
+      "A narrow, pulled-in pintail with lots of rocker, made for steep drops and long, hollow walls. You can trust it on the bigger days.",
+    fins: "Thruster",
+    waves: ["mawi", "ekas", "desert-point"],
+    conditions: "4–10 ft, hollow and powerful",
+    rider: "Advanced to expert",
+    sizes: [
+      { unitId: "ghost-600", length: `6'0"`, dims: `18 7/8 x 2 7/16`, volume: 28.5 },
+      { unitId: "ghost-602", length: `6'2"`, dims: `19 1/4 x 2 1/2`, volume: 30.8 },
+      { unitId: "ghost-604", length: `6'4"`, dims: `19 1/2 x 2 9/16`, volume: 33.2 },
+    ],
+    shape: { width: 0.27, tail: "pin", nose: "point" },
+    color: "#F2EDE4",
+  },
+  {
+    slug: "sharp-eye-77",
+    brand: "Sharp Eye",
+    model: "#77",
+    category: "indo",
+    tagline: "Indo-ready performance",
+    description:
+      "A sharp, responsive shortboard with a slightly lower entry rocker than a full step-up, so it drives fast down long reef walls and can still go vertical.",
+    fins: "Thruster",
+    waves: ["gerupuk-outside", "mawi", "ekas"],
+    conditions: "3–8 ft, good and clean",
+    rider: "Advanced",
+    sizes: [
+      { unitId: "se77-510", length: `5'10"`, dims: `19 x 2 7/16`, volume: 28.0 },
+      { unitId: "se77-600", length: `6'0"`, dims: `19 1/4 x 2 1/2`, volume: 29.8 },
+      { unitId: "se77-602", length: `6'2"`, dims: `19 1/2 x 2 9/16`, volume: 31.8 },
+    ],
+    shape: { width: 0.29, tail: "squash", nose: "point" },
+    color: "#1F2A33",
+  },
+  {
+    slug: "lost-driver-3",
+    brand: "Lost",
+    model: "Driver 3.0",
+    category: "indo",
+    tagline: "Proven pro-level all-rounder",
+    description:
+      "The latest version of Lost's classic tour board. It has more rocker than a daily driver and a fast single-to-double concave, so it handles reef power with control.",
+    fins: "Thruster or 5-fin",
+    waves: ["mawi", "ekas", "desert-point"],
+    conditions: "3–8 ft",
+    rider: "Advanced",
+    sizes: [
+      { unitId: "driver3-511", length: `5'11"`, dims: `19 1/8 x 2 7/16`, volume: 28.6 },
+      { unitId: "driver3-601", length: `6'1"`, dims: `19 3/8 x 2 1/2`, volume: 30.8 },
+      { unitId: "driver3-603", length: `6'3"`, dims: `19 5/8 x 2 9/16`, volume: 33.0 },
+    ],
+    shape: { width: 0.29, tail: "round", nose: "point" },
+    color: "#B8C9D6",
+  },
+];
+
+export function getBoard(slug: string) {
+  return BOARDS.find((b) => b.slug === slug);
+}
+
+export function findUnit(unitId: string): { board: Board; size: BoardSize } | undefined {
+  for (const board of BOARDS) {
+    const size = board.sizes.find((s) => s.unitId === unitId);
+    if (size) return { board, size };
+  }
+  return undefined;
+}
+
+export function boardsForSpot(spotSlug: string) {
+  return BOARDS.filter((b) => b.waves.includes(spotSlug));
+}

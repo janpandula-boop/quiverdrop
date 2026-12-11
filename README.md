@@ -1,7 +1,7 @@
 # Quiverdrop
 
 Premium surfboard rental with drop-off and pick-up in Kuta, Lombok.
-Next.js 16 (App Router) · Tailwind 4 · Postgres · Stripe · WhatsApp Cloud API · Vercel.
+Next.js 16 (App Router) · Tailwind 4 · Postgres (Neon) · Stripe · WhatsApp Cloud API · Netlify.
 
 ## What's in the MVP
 
@@ -15,7 +15,15 @@ Next.js 16 (App Router) · Tailwind 4 · Postgres · Stripe · WhatsApp Cloud AP
 
 Prices, deposit, lead times and time slots live in `src/lib/config.ts`.
 
-## Setup
+## Deploy on Netlify
+
+1. **Database:** create a free project at [neon.tech](https://neon.tech) (region: Singapore). Copy the connection string, then run `db/schema.sql` in Neon's SQL editor.
+2. **Site:** Netlify → Add new project → Import from GitHub → `quiverdrop`. Netlify detects Next.js, so keep the defaults.
+3. **Environment variables:** Site configuration → Environment variables. Add everything in `.env.example`, and set `NEXT_PUBLIC_SITE_URL` to the site URL.
+4. **Stripe webhook:** add an endpoint at `https://<site>/api/stripe/webhook` with the events below, then put its signing secret in `STRIPE_WEBHOOK_SECRET`.
+5. Redeploy. Domain: Domain management → add `quiverdrop.<tld>`.
+
+## Local setup
 
 1. `cp .env.example .env.local` and fill it in.
 2. Create the tables: `psql "$DATABASE_URL" -f db/schema.sql`
@@ -27,9 +35,11 @@ Prices, deposit, lead times and time slots live in `src/lib/config.ts`.
 - Amounts are sent in IDR ×100 (Stripe treats IDR as two-decimal).
 
 ### Scheduled job
-`GET /api/cron/run` every 15 minutes, with `Authorization: Bearer $CRON_SECRET` (or `?key=$CRON_SECRET`).
-It places deposit holds, sends reminders and expires unpaid bookings.
-`vercel.json` schedules this on Vercel. Vercel Hobby only allows daily crons, so either use Vercel Pro or a free external pinger such as cron-job.org.
+`netlify/functions/scheduled-jobs.mts` is a Netlify Scheduled Function. Every 15 minutes it calls
+`GET /api/cron/run` with `Authorization: Bearer $CRON_SECRET`, which places deposit holds, sends reminders
+and expires unpaid bookings. It runs only on the published production deploy. Check it under
+Netlify → Logs → Functions → `scheduled-jobs`. You can also trigger it by hand:
+`curl -H "Authorization: Bearer $CRON_SECRET" https://<site>/api/cron/run`
 
 ### WhatsApp templates
 Create these in WhatsApp Manager (category: Utility) and wait for approval. Without `WHATSAPP_TOKEN`, messages are only logged.

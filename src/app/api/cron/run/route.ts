@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { runScheduledJobs } from "@/lib/bookings";
 
-// Call every 15 minutes (Vercel Cron on Pro, or a free external cron like cron-job.org).
-// Auth: "Authorization: Bearer $CRON_SECRET" (Vercel sends this automatically).
+// Called every 15 minutes by the Netlify scheduled function (netlify/functions/scheduled-jobs.mts).
+// Auth: "Authorization: Bearer $CRON_SECRET" or "?key=$CRON_SECRET".
 export async function GET(req: Request) {
   const auth = req.headers.get("authorization");
   const url = new URL(req.url);

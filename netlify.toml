@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Next.js is deployed with Netlify's built-in Next.js runtime (auto-detected).
+# Scheduled jobs: netlify/functions/scheduled-jobs.mts (every 15 min).

@@ -69,6 +69,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.36, tail: "squash", nose: "round" },
     color: "#E8C48A",
+    photo: { src: "https://cdn.shopify.com/s/files/1/1442/7982/products/Rocket-WIDE_top-for-site_9380e51b-487b-48eb-94f0-50211a792c4b.png", sourceUrl: "https://cisurfboards.com/products/rocket-wide" },
   },
   {
     slug: "lost-sub-driver-2",
@@ -90,6 +91,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.34, tail: "squash", nose: "point" },
     color: "#F2EDE4",
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/107-sub-driver-2-0-squash-01-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/sub-driver-2-0/" },
   },
   {
     slug: "lost-rnf-96",
@@ -111,6 +113,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.38, tail: "swallow", nose: "round" },
     color: "#9CC3C1",
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/10/lost-rnf-96-pu-blue-rail-overview.webp", sourceUrl: "https://lostsurfboards.com/surfboards/rnf-96/" },
   },
   {
     slug: "pyzel-phantom",
@@ -132,7 +135,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.31, tail: "squash", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/541452519654f0_da311e99-f06c-4d1b-8454-a17b6a45d2e0.png?v=1778874309", sourceUrl: "https://pyzelsurfboards.com/products/sb1127139", note: "Phantom XL shown" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/1634760727654f_f2d1d8cd-9948-4a63-8b6b-8b467e215f3c.png", sourceUrl: "https://pyzelsurfboards.com/products/sb1130628" },
   },
   {
     slug: "js-monsta-box",
@@ -154,6 +157,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.32, tail: "squash", nose: "point" },
     color: "#2F4858",
+    photo: { src: "https://cdn.shopify.com/s/files/1/0608/8258/3764/files/monstabox-2020-sq-full-jsindustries-surfboards.jpg", sourceUrl: "https://jsindustries.com/products/monsta-box-2020" },
   },
   {
     slug: "haydenshapes-hypto-krypto",
@@ -175,7 +179,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.37, tail: "round", nose: "round" },
     color: "#D9A07A",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0620/6219/8983/files/1_f053c7ce-332f-4838-9f50-2996a05f3658.jpg?v=1768795102", sourceUrl: "https://nz.haydenshapes.com/products/hypto-krypto-carbonyx", note: "Carbonyx construction shown" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0406/8205/files/HYPTOKRYPTO-CLEAR-PU-1.jpg", sourceUrl: "https://www.haydenshapes.com/products/hypto-krypto-pu-3-fin" },
   },
   {
     slug: "ci-fred-stubble",
@@ -218,6 +222,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.27, tail: "pin", nose: "point" },
     color: "#F2EDE4",
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/78995221623b5e_da09e320-6dd0-4408-88ae-6b6bc7d5d16b.jpg", sourceUrl: "https://pyzelsurfboards.com/products/sb1154564" },
   },
   {
     slug: "sharp-eye-77",
@@ -239,7 +244,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.29, tail: "squash", nose: "point" },
     color: "#1F2A33",
-    photo: { src: "https://sharpeyesurfboards.com/cdn/shop/files/White_Angles__77_001f.jpg?v=1772755983&width=1024", sourceUrl: "https://sharpeyesurfboards.com/products/77" },
+    photo: { src: "https://sharpeyesurfboards.com/cdn/shop/products/SE_77_D.jpg", sourceUrl: "https://sharpeyesurfboards.com/products/77" },
   },
   {
     slug: "lost-driver-3",
@@ -261,6 +266,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.29, tail: "round", nose: "point" },
     color: "#B8C9D6",
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/lost-driver-3-0-squash-pu-clear-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/driver-3-0-squash/" },
   },
 ];
 

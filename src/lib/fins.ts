@@ -77,9 +77,9 @@ export const FIN_SETS: FinSet[] = [
   {
     id: "fcs2-blue",
     system: "fcs2",
-    name: "FCS II Performer (Blue)",
-    template: "Name to be confirmed",
-    feel: "A forgiving, versatile template that works in most conditions.",
+    name: "FCS II Neo",
+    template: "FCS Neo Glass, blue",
+    feel: "Flexy and forgiving. Smooth, drawn-out turns in most conditions.",
     image: "/fins/fcs2-blue.jpg",
   },
 ];

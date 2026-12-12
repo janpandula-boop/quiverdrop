@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Board } from "@/lib/boards";
 import { CATEGORY_LABEL } from "@/lib/boards";
+import { FIN_SETS, FIN_SYSTEM_LABEL } from "@/lib/fins";
 
 type Config = {
   DAY_RATE_IDR: number;
@@ -36,6 +37,9 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
   const [notes, setNotes] = useState("");
   const [agree, setAgree] = useState(false);
   const [booked, setBooked] = useState<Set<string>>(new Set());
+  const [bookedFins, setBookedFins] = useState<Set<string>>(new Set());
+  const [fins, setFins] = useState<Record<string, string>>({}); // unitId -> finSetId
+  const [waConsent, setWaConsent] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,7 +48,10 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
     const q = new URLSearchParams({ from: dropoffDate, to: pickupDate, fromTime: dropoffTime, toTime: pickupTime });
     fetch(`/api/availability?${q}`, { signal: ctrl.signal })
       .then((r) => r.json())
-      .then((j) => setBooked(new Set(j.booked ?? [])))
+      .then((j) => {
+        setBooked(new Set(j.booked ?? []));
+        setBookedFins(new Set(j.bookedFins ?? []));
+      })
       .catch(() => {});
     return () => ctrl.abort();
   }, [dropoffDate, pickupDate, dropoffTime, pickupTime]);
@@ -73,6 +80,9 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
   }
 
   const unavailableSelected = selected.filter((u) => booked.has(u));
+  const boardOf = (unitId: string) => boards.find((x) => x.sizes.some((s) => s.unitId === unitId));
+  const finTakenElsewhere = (finId: string, unitId: string) =>
+    Object.entries(fins).some(([u, f]) => f === finId && u !== unitId && selected.includes(u));
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -87,6 +97,8 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           units: selected,
+          fins: Object.fromEntries(selected.map((u) => [u, fins[u] || ""]).filter(([, f]) => f)),
+          whatsappConsent: waConsent,
           dropoffDate, dropoffTime, dropoffAddress,
           pickupDate, pickupTime,
           pickupAddress: sameAddress ? dropoffAddress : pickupAddress,
@@ -164,6 +176,47 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                     );
                   })}
                 </div>
+                {b.sizes.filter((s) => selected.includes(s.unitId)).map((s) => (
+                  <div key={s.unitId} className="mt-4 border-t border-black/5 pt-4">
+                    <p className="text-xs font-semibold text-ink/70">
+                      Fins for the {s.length} <span className="font-normal text-ink/50">({FIN_SYSTEM_LABEL[b.finSystem]} boxes, included free)</span>
+                    </p>
+                    <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
+                      <button
+                        type="button"
+                        onClick={() => setFins((f) => ({ ...f, [s.unitId]: "" }))}
+                        className={`flex h-24 w-24 shrink-0 items-center justify-center rounded-xl p-2 text-center text-xs ring-1 ${
+                          !fins[s.unitId] ? "bg-ink text-foam ring-ink" : "bg-foam ring-black/10 hover:ring-ink"
+                        }`}
+                      >
+                        No preference
+                      </button>
+                      {FIN_SETS.filter((f) => f.system === b.finSystem).map((f) => {
+                        const unavailable = bookedFins.has(f.id) || finTakenElsewhere(f.id, s.unitId);
+                        const on = fins[s.unitId] === f.id;
+                        return (
+                          <button
+                            type="button"
+                            key={f.id}
+                            disabled={unavailable && !on}
+                            title={`${f.name}: ${f.feel}`}
+                            onClick={() => setFins((x) => ({ ...x, [s.unitId]: f.id }))}
+                            className={`w-24 shrink-0 overflow-hidden rounded-xl text-left text-[11px] leading-tight ring-1 transition ${
+                              on ? "ring-2 ring-ink" : unavailable ? "cursor-not-allowed opacity-35 ring-transparent" : "ring-black/10 hover:ring-ink"
+                            }`}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={f.image} alt={f.name} className="h-16 w-full object-cover" />
+                            <span className={`block px-1.5 py-1 ${on ? "bg-ink text-foam" : "bg-white"}`}>{f.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {fins[s.unitId] && (
+                      <p className="mt-1 text-xs text-ink/60">{FIN_SETS.find((f) => f.id === fins[s.unitId])?.feel}</p>
+                    )}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
@@ -209,13 +262,14 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
           ) : (
             <ul className="mt-6 space-y-3 text-sm">
               {selected.map((u) => {
-                const b = boards.find((x) => x.sizes.some((s) => s.unitId === u));
+                const b = boardOf(u);
+                const fin = FIN_SETS.find((f) => f.id === fins[u]);
                 const s = b?.sizes.find((x) => x.unitId === u);
                 return (
                   <li key={u} className="flex items-start justify-between gap-4">
                     <span>
                       {b?.brand} {b?.model} {s?.length}
-                      <span className="block text-xs text-foam/50">{s?.volume} L {booked.has(u) && <b className="text-sun">· not available</b>}</span>
+                      <span className="block text-xs text-foam/50">{s?.volume} L · Fins: {fin?.name ?? "our pick"} {booked.has(u) && <b className="text-sun">· not available</b>}</span>
                     </span>
                     <span className="shrink-0">{days ? fmt(days * rate) : "–"}</span>
                   </li>
@@ -235,7 +289,14 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
 
           <label className="mt-6 flex items-start gap-3 text-xs text-foam/80">
             <input type="checkbox" className="mt-0.5" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
-            <span>I agree to the rental terms, including the deposit hold and free cancellation up to 48h before drop-off.</span>
+            <span>
+              I agree to the <a href="/terms" target="_blank" className="underline">rental terms</a>, including the deposit hold and the{" "}
+              <a href="/terms#damage" target="_blank" className="underline">damage charges</a>.
+            </span>
+          </label>
+          <label className="mt-3 flex items-start gap-3 text-xs text-foam/80">
+            <input type="checkbox" className="mt-0.5" checked={waConsent} onChange={(e) => setWaConsent(e.target.checked)} />
+            <span>Send me booking updates and drop-off / pick-up reminders on WhatsApp.</span>
           </label>
 
           {error && <p className="mt-4 rounded-xl bg-sun/20 px-4 py-3 text-sm text-foam">{error}</p>}

@@ -20,6 +20,7 @@ export function SiteFooter() {
             <li><Link href="/boards" className="hover:text-foam">The Quiver</Link></li>
             <li><Link href="/waves" className="hover:text-foam">Wave Guide</Link></li>
             <li><Link href="/book" className="hover:text-foam">Book</Link></li>
+            <li><Link href="/terms" className="hover:text-foam">Rental terms</Link></li>
           </ul>
         </div>
         <div className="text-sm">

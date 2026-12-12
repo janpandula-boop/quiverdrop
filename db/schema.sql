@@ -41,3 +41,10 @@ create table if not exists booking_items (
 create index if not exists booking_items_unit_idx on booking_items(unit_id);
 create index if not exists bookings_status_idx on bookings(status);
 create index if not exists bookings_dropoff_idx on bookings(dropoff_at);
+
+-- v2: fins, T&C acceptance, WhatsApp consent (also applied automatically by src/lib/db.ts ensureSchema)
+alter table booking_items add column if not exists fin_id text;
+alter table booking_items add column if not exists fin_label text;
+alter table bookings add column if not exists terms_version text;
+alter table bookings add column if not exists whatsapp_consent boolean not null default false;
+create index if not exists booking_items_fin_idx on booking_items(fin_id);

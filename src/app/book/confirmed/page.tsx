@@ -19,7 +19,7 @@ export default async function Confirmed({ searchParams }: PageProps<"/book/confi
           <p className="text-sm text-ink/60">Booking reference</p>
           <p className="font-display text-3xl">{booking.ref}</p>
           <ul className="mt-6 space-y-1 text-sm">
-            {booking.items.map((i) => <li key={i.id}>• {i.label}</li>)}
+            {booking.items.map((i) => <li key={i.id}>• {i.label}{i.fin_label ? ` · ${i.fin_label} fins` : " · fins: our pick"}</li>)}
           </ul>
           <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
             <div><dt className="text-ink/50">Drop-off</dt><dd className="font-medium">{fmtDateTime(booking.dropoff_at)}</dd><dd className="text-ink/60">{booking.dropoff_address}</dd></div>

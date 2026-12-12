@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { sql } from "@/lib/db";
+import { sql, ensureSchema } from "@/lib/db";
+import { getFinSet, FIN_SYSTEM_LABEL } from "@/lib/fins";
+import { TERMS_VERSION } from "@/lib/terms";
 import { stripe, toStripeIdr } from "@/lib/stripe";
 import { findUnit } from "@/lib/boards";
 import { localToDate, rentalDays, pricePerBoard } from "@/lib/pricing";
@@ -10,6 +12,7 @@ import { idr } from "@/lib/format";
 
 const Body = z.object({
   units: z.array(z.string()).min(1).max(MAX_BOARDS_PER_BOOKING),
+  fins: z.record(z.string(), z.string()).optional(), // unitId -> finSetId ("" = no preference)
   dropoffDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   dropoffTime: z.string().regex(/^\d{2}:\d{2}$/),
   dropoffAddress: z.string().min(3).max(300),
@@ -21,6 +24,7 @@ const Body = z.object({
   phone: z.string().regex(/^\+?[\d\s-]{8,20}$/),
   notes: z.string().max(1000).optional(),
   agree: z.literal(true),
+  whatsappConsent: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
@@ -39,21 +43,40 @@ export async function POST(req: Request) {
   const units = [...new Set(d.units)].map((id) => ({ id, found: findUnit(id) }));
   if (units.some((u) => !u.found)) return NextResponse.json({ error: "Unknown board." }, { status: 400 });
 
+  // Fin choices: must exist, match the board's fin system, and not be picked twice.
+  const finFor = new Map<string, NonNullable<ReturnType<typeof getFinSet>>>();
+  for (const u of units) {
+    const finId = d.fins?.[u.id];
+    if (!finId) continue;
+    const fin = getFinSet(finId);
+    if (!fin) return NextResponse.json({ error: "Unknown fin set." }, { status: 400 });
+    if (fin.system !== u.found!.board.finSystem) {
+      return NextResponse.json({ error: `${fin.name} doesn't fit the ${u.found!.board.model} (${FIN_SYSTEM_LABEL[u.found!.board.finSystem]}).` }, { status: 400 });
+    }
+    if ([...finFor.values()].some((f) => f.id === fin.id)) {
+      return NextResponse.json({ error: `${fin.name} can only go with one board.` }, { status: 400 });
+    }
+    finFor.set(u.id, fin);
+  }
+
   const days = rentalDays(dropoff, pickup);
   const perBoard = pricePerBoard(days);
   const total = perBoard * units.length;
   const phone = "+" + d.phone.replace(/[^\d]/g, "");
 
   const db = sql();
+  await ensureSchema();
   let bookingId: string;
   let ref: string;
   try {
     const result = await db.begin(async (tx) => {
       await tx`select pg_advisory_xact_lock(424242)`;
       const ids = units.map((u) => u.id);
+      const finIds = [...finFor.values()].map((f) => f.id);
       const clash = await tx<{ unit_id: string }[]>`
-        select bi.unit_id from booking_items bi join bookings b on b.id = bi.booking_id
-        where bi.unit_id in ${tx(ids)}
+        select case when bi.unit_id in ${tx(ids)} then bi.unit_id else bi.fin_id end as unit_id
+        from booking_items bi join bookings b on b.id = bi.booking_id
+        where (bi.unit_id in ${tx(ids)} or bi.fin_id in ${tx(finIds.length ? finIds : ["__none__"])})
           and b.dropoff_at < ${new Date(pickup.getTime() + 3 * 36e5)}
           and b.pickup_at > ${new Date(dropoff.getTime() - 3 * 36e5)}
           and (b.status in ('confirmed','active')
@@ -62,21 +85,22 @@ export async function POST(req: Request) {
       const r = makeRef();
       const [b] = await tx<{ id: string }[]>`
         insert into bookings (ref, customer_name, customer_email, customer_phone, dropoff_at, dropoff_address,
-                              pickup_at, pickup_address, notes, days, rental_total_idr)
+                              pickup_at, pickup_address, notes, days, rental_total_idr, terms_version, whatsapp_consent)
         values (${r}, ${d.name}, ${d.email}, ${phone}, ${dropoff}, ${d.dropoffAddress},
-                ${pickup}, ${d.pickupAddress}, ${d.notes ?? null}, ${days}, ${total})
+                ${pickup}, ${d.pickupAddress}, ${d.notes ?? null}, ${days}, ${total}, ${TERMS_VERSION}, ${!!d.whatsappConsent})
         returning id`;
       for (const u of units) {
         const { board, size } = u.found!;
         const label = `${board.brand} ${board.model} ${size.length} (${size.volume} L)`;
-        await tx`insert into booking_items (booking_id, unit_id, board_slug, label, price_idr)
-                 values (${b.id}, ${u.id}, ${board.slug}, ${label}, ${perBoard})`;
+        const fin = finFor.get(u.id);
+        await tx`insert into booking_items (booking_id, unit_id, board_slug, label, price_idr, fin_id, fin_label)
+                 values (${b.id}, ${u.id}, ${board.slug}, ${label}, ${perBoard}, ${fin?.id ?? null}, ${fin?.name ?? null})`;
       }
       return { id: b.id, ref: r };
     });
     if ("clash" in result) {
       return NextResponse.json(
-        { error: "Sorry, one of your boards was just booked for those dates. Please pick another size or board.", clash: result.clash },
+        { error: "Sorry, one of your boards or fin sets was just booked for those dates. Please pick another.", clash: result.clash },
         { status: 409 },
       );
     }
@@ -100,7 +124,7 @@ export async function POST(req: Request) {
           unit_amount: toStripeIdr(perBoard),
           product_data: {
             name: `${u.found!.board.brand} ${u.found!.board.model} ${u.found!.size.length}`,
-            description: `${days} day${days > 1 ? "s" : ""} incl. drop-off & pick-up`,
+            description: `${days} day${days > 1 ? "s" : ""} incl. drop-off & pick-up · Fins: ${finFor.get(u.id)?.name ?? "we'll choose"}`,
           },
         },
       })),

@@ -15,6 +15,23 @@ export function sql() {
   return globalThis.__sql;
 }
 
+// Idempotent migrations, run once per server instance before writes that need them.
+let schemaReady: Promise<void> | undefined;
+export function ensureSchema() {
+  schemaReady ??= (async () => {
+    const db = sql();
+    await db`alter table booking_items add column if not exists fin_id text`;
+    await db`alter table booking_items add column if not exists fin_label text`;
+    await db`alter table bookings add column if not exists terms_version text`;
+    await db`alter table bookings add column if not exists whatsapp_consent boolean not null default false`;
+    await db`create index if not exists booking_items_fin_idx on booking_items(fin_id)`;
+  })().catch((e) => {
+    schemaReady = undefined;
+    throw e;
+  });
+  return schemaReady;
+}
+
 export type BookingRow = {
   id: string;
   ref: string;
@@ -41,6 +58,8 @@ export type BookingRow = {
   dropoff_reminder_sent_at: Date | null;
   pickup_reminder_sent_at: Date | null;
   created_at: Date;
+  terms_version: string | null;
+  whatsapp_consent: boolean;
 };
 
 export type BookingItemRow = {
@@ -50,4 +69,6 @@ export type BookingItemRow = {
   board_slug: string;
   label: string;
   price_idr: string;
+  fin_id: string | null;
+  fin_label: string | null;
 };

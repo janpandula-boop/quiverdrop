@@ -1,4 +1,4 @@
-import { sql, type BookingRow, type BookingItemRow } from "./db";
+import { sql, ensureSchema, type BookingRow, type BookingItemRow } from "./db";
 import { stripe, toStripeIdr } from "./stripe";
 import { DEPOSIT_IDR, DEPOSIT_LEAD_HOURS, REMINDER_LEAD_HOURS } from "./config";
 import { sendWhatsAppTemplate, TEMPLATES } from "./whatsapp";
@@ -12,6 +12,7 @@ export function makeRef() {
 }
 
 export async function getBooking(id: string) {
+  await ensureSchema();
   const db = sql();
   const [b] = await db<BookingRow[]>`select * from bookings where id = ${id}`;
   if (!b) return null;
@@ -19,7 +20,8 @@ export async function getBooking(id: string) {
   return { ...b, items };
 }
 
-const boardsList = (items: BookingItemRow[]) => items.map((i) => i.label).join(", ");
+const boardsList = (items: BookingItemRow[]) =>
+  items.map((i) => (i.fin_label ? `${i.label} + ${i.fin_label} fins` : i.label)).join(", ");
 
 /** Called from the Stripe webhook once the rental is paid. */
 export async function confirmBooking(bookingId: string, sessionId: string) {
@@ -41,7 +43,7 @@ export async function confirmBooking(bookingId: string, sessionId: string) {
 
   const booking = await getBooking(bookingId);
   if (!booking) return;
-  try {
+  if (b.whatsapp_consent !== false) try {
     await sendWhatsAppTemplate(b.customer_phone, TEMPLATES.confirmed, [
       b.customer_name.split(" ")[0],
       b.ref,
@@ -110,6 +112,7 @@ export async function refundRental(b: BookingRow) {
 
 /** Runs on a schedule (every 15 min): deposit holds + WhatsApp reminders. */
 export async function runScheduledJobs() {
+  await ensureSchema();
   const db = sql();
   const log: string[] = [];
 
@@ -126,7 +129,7 @@ export async function runScheduledJobs() {
   // 2. Drop-off reminders
   const dropoffs = await db<BookingRow[]>`
     select * from bookings
-    where status = 'confirmed' and dropoff_reminder_sent_at is null
+    where status = 'confirmed' and dropoff_reminder_sent_at is null and whatsapp_consent
       and dropoff_at > now() and dropoff_at <= now() + make_interval(hours => ${REMINDER_LEAD_HOURS})`;
   for (const b of dropoffs) {
     try {
@@ -145,7 +148,7 @@ export async function runScheduledJobs() {
   // 3. Pick-up reminders
   const pickups = await db<BookingRow[]>`
     select * from bookings
-    where status in ('confirmed','active') and pickup_reminder_sent_at is null
+    where status in ('confirmed','active') and pickup_reminder_sent_at is null and whatsapp_consent
       and pickup_at > now() and pickup_at <= now() + make_interval(hours => ${REMINDER_LEAD_HOURS})`;
   for (const b of pickups) {
     try {

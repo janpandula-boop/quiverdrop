@@ -167,7 +167,7 @@ export default function Home() {
 const FAQ: [string, string][] = [
   ["Where do you deliver?", "Anywhere around Kuta Lombok, including Kuta town, Seger, Gerupuk, Mawun, Selong Belanak and Tanjung Aan. Further out (Ekas, Desert Point)? Message us and we'll make it work."],
   ["How does the deposit work?", `We place a ${idr(DEPOSIT_IDR)} hold on the card you booked with the day before drop-off. It's not a charge. It's released as soon as we collect your boards in good shape. Dings beyond normal wear are deducted at repair cost.`],
-  ["What comes with the board?", "Every board arrives waxed, with fins and a leash. Board bags and roof pads are available on request."],
+  ["What comes with the board?", "Every board arrives waxed, with a leash and your choice of fins. Pick from our FCS II and Futures sets when you book, or leave it to us. Board bags and roof pads are available on request."],
   ["Can I swap boards mid-rental?", "Yes. If the swell jumps, message us on WhatsApp and we'll swap in a step-up, subject to availability."],
   ["What if I'm not home at drop-off?", "We send a WhatsApp reminder before each drop-off and pick-up. Leave the boards with your villa staff, or let us know a safe spot."],
   ["Cancellation policy", "Free cancellation up to 48 hours before drop-off. After that the first day is non-refundable."],

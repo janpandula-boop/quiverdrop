@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { sql, type BookingRow } from "@/lib/db";
+import { sql, ensureSchema, type BookingRow } from "@/lib/db";
 import { fmtDateTime, idr } from "@/lib/format";
 
 export const metadata = { title: "Admin" };
@@ -15,8 +15,9 @@ const STATUS_STYLE: Record<string, string> = {
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const sp = await searchParams;
   const show = sp.show === "all" ? "all" : "upcoming";
+  await ensureSchema();
   const rows = await sql()<(BookingRow & { boards: string })[]>`
-    select b.*, coalesce(string_agg(bi.label, ', '), '') as boards
+    select b.*, coalesce(string_agg(bi.label || coalesce(' + ' || bi.fin_label, ''), ', '), '') as boards
     from bookings b left join booking_items bi on bi.booking_id = b.id
     where ${show === "all" ? sql()`true` : sql()`b.status in ('confirmed','active') or (b.status = 'pending' and b.created_at > now() - interval '1 hour')`}
     group by b.id

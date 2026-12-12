@@ -1,6 +1,8 @@
 // Board catalogue. MVP: catalogue lives in code. Each physical board is a "unit"
 // with its own id; bookings reserve units. Swap dims/units for real stock.
 
+import type { FinSystem } from "./fins";
+
 export type Category = "groveler" | "everyday" | "indo";
 
 export type BoardSize = {
@@ -18,6 +20,7 @@ export type Board = {
   tagline: string;
   description: string;
   fins: string;
+  finSystem: FinSystem; // which fin boxes the board has (confirm against real stock)
   waves: string[]; // spot slugs
   conditions: string;
   rider: string;
@@ -49,6 +52,7 @@ export const BOARDS: Board[] = [
     description:
       "A wide, flat-rockered board that pumps through slow sections and keeps speed when the wave goes soft. It still has a lively, pulled-in tail, so it turns like a shortboard and not a plank.",
     fins: "Thruster or quad",
+    finSystem: "fcs2",
     waves: ["seger", "gerupuk-inside", "don-don"],
     conditions: "1–4 ft, mushy to fun, onshore-tolerant",
     rider: "Intermediate to advanced",
@@ -69,6 +73,7 @@ export const BOARDS: Board[] = [
     description:
       "Mayhem's take on a Driver for small surf: more foam under the chest and a lower entry rocker, with a rail line that still lets you hit the lip. It's for surfers who want their everyday shortboard to keep working when the swell drops.",
     fins: "Thruster or 5-fin",
+    finSystem: "fcs2",
     waves: ["gerupuk-inside", "don-don", "mawi"],
     conditions: "1–4 ft, any tide",
     rider: "Intermediate to advanced",
@@ -89,6 +94,7 @@ export const BOARDS: Board[] = [
     description:
       "A round-nose fish with a wide, forward outline and a wing swallow tail. It glides through flat spots and turns loose and skatey. You ride it shorter than your normal board.",
     fins: "Quad or 5-fin",
+    finSystem: "fcs2",
     waves: ["gerupuk-inside", "seger", "ekas"],
     conditions: "1–4 ft, soft and crumbly",
     rider: "Confident intermediate and up",
@@ -109,6 +115,7 @@ export const BOARDS: Board[] = [
     description:
       "A slightly wider, more forgiving shortboard that's quick to plane and still bites in the pocket. If you only take one board to Lombok, make it this one.",
     fins: "Thruster",
+    finSystem: "futures",
     waves: ["gerupuk-outside", "mawi", "ekas"],
     conditions: "2–6 ft, average to good",
     rider: "Intermediate to advanced",
@@ -129,6 +136,7 @@ export const BOARDS: Board[] = [
     description:
       "The Monsta's rocker and rails in a wider, boxier outline. You get proper lip-line performance with enough foam to paddle into fat, wind-affected waves.",
     fins: "Thruster",
+    finSystem: "fcs2",
     waves: ["gerupuk-outside", "mawi", "air-guling"],
     conditions: "2–6 ft",
     rider: "Advanced",
@@ -149,6 +157,7 @@ export const BOARDS: Board[] = [
     description:
       "A round, full outline with plenty of volume, but it handles more size than you'd expect. It's easy to paddle, easy to love, and great for travellers who aren't surfing every day at home.",
     fins: "Thruster or quad",
+    finSystem: "fcs2",
     waves: ["seger", "gerupuk-inside", "gerupuk-outside", "ekas"],
     conditions: "1–6 ft",
     rider: "Intermediate to advanced",
@@ -169,6 +178,7 @@ export const BOARDS: Board[] = [
     description:
       "Britt Merrick's step-down from the Fred Rubble: a little wider and flatter, with a soft rail. It's quick, smooth, and connects turns easily on regular days.",
     fins: "Thruster",
+    finSystem: "fcs2",
     waves: ["mawi", "gerupuk-outside", "air-guling"],
     conditions: "2–5 ft",
     rider: "Intermediate to advanced",
@@ -189,6 +199,7 @@ export const BOARDS: Board[] = [
     description:
       "A narrow, pulled-in pintail with lots of rocker, made for steep drops and long, hollow walls. You can trust it on the bigger days.",
     fins: "Thruster",
+    finSystem: "futures",
     waves: ["mawi", "ekas", "desert-point"],
     conditions: "4–10 ft, hollow and powerful",
     rider: "Advanced to expert",
@@ -209,6 +220,7 @@ export const BOARDS: Board[] = [
     description:
       "A sharp, responsive shortboard with a slightly lower entry rocker than a full step-up, so it drives fast down long reef walls and can still go vertical.",
     fins: "Thruster",
+    finSystem: "futures",
     waves: ["gerupuk-outside", "mawi", "ekas"],
     conditions: "3–8 ft, good and clean",
     rider: "Advanced",
@@ -229,6 +241,7 @@ export const BOARDS: Board[] = [
     description:
       "The latest version of Lost's classic tour board. It has more rocker than a daily driver and a fast single-to-double concave, so it handles reef power with control.",
     fins: "Thruster or 5-fin",
+    finSystem: "fcs2",
     waves: ["mawi", "ekas", "desert-point"],
     conditions: "3–8 ft",
     rider: "Advanced",

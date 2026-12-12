@@ -27,11 +27,12 @@ export default async function AdminBooking({ params, searchParams }: PageProps<"
           <p className="mt-2">{b.customer_name}</p>
           <p className="text-sm text-ink/70">{b.customer_email}</p>
           <a href={wa} target="_blank" className="text-sm text-sea underline">{b.customer_phone} (WhatsApp)</a>
+          <p className="mt-2 text-xs text-ink/50">WhatsApp reminders: {b.whatsapp_consent ? "yes" : "no (opted out)"} · Terms v{b.terms_version ?? "–"}</p>
           {b.notes && <p className="mt-3 rounded-xl bg-white p-3 text-sm">{b.notes}</p>}
         </div>
         <div className="rounded-3xl bg-sand/50 p-6">
           <h2 className="font-semibold">Boards ({b.days} day{b.days > 1 ? "s" : ""})</h2>
-          <ul className="mt-2 space-y-1 text-sm">{b.items.map((i) => <li key={i.id}>• {i.label}</li>)}</ul>
+          <ul className="mt-2 space-y-1 text-sm">{b.items.map((i) => <li key={i.id}>• {i.label}{i.fin_label ? ` · ${i.fin_label} fins` : " · fins: our pick"}</li>)}</ul>
           <p className="mt-3 text-sm">Paid: <b>{idr(Number(b.rental_total_idr))}</b></p>
         </div>
         <div className="rounded-3xl bg-sand/50 p-6">

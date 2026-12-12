@@ -5,7 +5,7 @@ export const TERMS_VERSION = "2026-12-12";
 
 export type DamageRow = { item: string; examples: string; charge: string; amount?: number };
 
-// Charges are deducted from the deposit hold. Proposed amounts: confirm before launch.
+// Charges are deducted from the deposit hold. Confirmed by Jan 2026-12-12.
 export const DAMAGE_TABLE: DamageRow[] = [
   {
     item: "Normal wear",

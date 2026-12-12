@@ -19,10 +19,10 @@ export const DAMAGE_TABLE: DamageRow[] = [
     amount: 350_000,
   },
   {
-    item: "Major damage",
+    item: "Major crack or damage",
     examples: "Larger cracks, rail, nose or tail damage, delamination, a broken or loose fin box, water-logged foam",
-    charge: "Repair cost, up to IDR 1,500,000",
-    amount: 1_500_000,
+    charge: "IDR 600,000",
+    amount: 600_000,
   },
   {
     item: "Single fin lost or badly damaged",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BOARDS, CATEGORY_BLURB, CATEGORY_LABEL, type Category, getBoard } from "@/lib/boards";
 import { SPOTS } from "@/lib/spots";
 import { BoardArt } from "@/components/BoardArt";
+import { BoardImage } from "@/components/BoardImage";
 import { BoardCard } from "@/components/BoardCard";
 import { DAY_RATE_IDR, DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
@@ -43,7 +44,13 @@ export default function Home() {
                 className="absolute bottom-0 h-full"
                 style={{ transform: `translateX(${(i - 1) * 34}%) rotate(${(i - 1) * 9}deg)`, transformOrigin: "50% 100%" }}
               >
-                <BoardArt board={b} className="h-[92%] w-auto translate-y-[8%] drop-shadow-2xl" />
+                {b.photo ? (
+                  <div className="h-[92%] w-48 translate-y-[8%] overflow-hidden rounded-[2rem] bg-white p-4 shadow-2xl md:w-56">
+                    <BoardImage board={b} className="h-full w-full" />
+                  </div>
+                ) : (
+                  <BoardArt board={b} className="h-[92%] w-auto translate-y-[8%] drop-shadow-2xl" />
+                )}
               </div>
             ))}
           </div>

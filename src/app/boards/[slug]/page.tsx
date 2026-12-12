@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BOARDS, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { getSpot } from "@/lib/spots";
-import { BoardArt } from "@/components/BoardArt";
+import { BoardImage } from "@/components/BoardImage";
 import { BoardCard } from "@/components/BoardCard";
 import { DAY_RATE_IDR } from "@/lib/config";
 import { idrShort } from "@/lib/format";
@@ -26,7 +26,7 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
     <>
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-[1fr_1.1fr] md:px-8">
         <div className="flex items-center justify-center rounded-[2rem] bg-sand/60 p-10 ring-1 ring-black/5">
-          <BoardArt board={board} className="h-[34rem] w-auto" />
+          <BoardImage board={board} className="h-[34rem] w-full" artClassName="h-[34rem] w-auto" />
         </div>
         <div>
           <Link href="/boards" className="text-sm text-ink/60 hover:text-ink">← The quiver</Link>

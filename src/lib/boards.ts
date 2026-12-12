@@ -28,6 +28,12 @@ export type Board = {
   // Visual for the placeholder illustration
   shape: { width: number; tail: "squash" | "round" | "pin" | "swallow"; nose: "point" | "round" };
   color: string;
+  // Product photo. Until set, a stylised illustration is shown.
+  photo?: {
+    src: string;
+    sourceUrl: string; // page the image came from (for licensing records)
+    note?: string; // e.g. "shows the Carbonyx construction"
+  };
 };
 
 export const CATEGORY_LABEL: Record<Category, string> = {
@@ -126,6 +132,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.31, tail: "squash", nose: "point" },
     color: "#F2EDE4",
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/541452519654f0_da311e99-f06c-4d1b-8454-a17b6a45d2e0.png?v=1778874309", sourceUrl: "https://pyzelsurfboards.com/products/sb1127139", note: "Phantom XL shown" },
   },
   {
     slug: "js-monsta-box",
@@ -168,6 +175,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.37, tail: "round", nose: "round" },
     color: "#D9A07A",
+    photo: { src: "https://cdn.shopify.com/s/files/1/0620/6219/8983/files/1_f053c7ce-332f-4838-9f50-2996a05f3658.jpg?v=1768795102", sourceUrl: "https://nz.haydenshapes.com/products/hypto-krypto-carbonyx", note: "Carbonyx construction shown" },
   },
   {
     slug: "ci-fred-stubble",
@@ -231,6 +239,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.29, tail: "squash", nose: "point" },
     color: "#1F2A33",
+    photo: { src: "https://sharpeyesurfboards.com/cdn/shop/files/White_Angles__77_001f.jpg?v=1772755983&width=1024", sourceUrl: "https://sharpeyesurfboards.com/products/77" },
   },
   {
     slug: "lost-driver-3",

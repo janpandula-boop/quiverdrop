@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Board } from "@/lib/boards";
-import { BoardArt } from "./BoardArt";
+import { BoardImage } from "./BoardImage";
 import { CATEGORY_LABEL } from "@/lib/boards";
 
 export function BoardCard({ board }: { board: Board }) {
@@ -11,7 +11,7 @@ export function BoardCard({ board }: { board: Board }) {
       className="group relative flex flex-col overflow-hidden rounded-3xl bg-sand/60 ring-1 ring-black/5 transition hover:-translate-y-1 hover:bg-sand hover:shadow-xl hover:shadow-ink/5"
     >
       <div className="flex h-80 items-center justify-center bg-gradient-to-b from-sand to-foam/40 px-10 pt-6">
-        <BoardArt board={board} className="h-full w-auto transition duration-500 group-hover:-rotate-3 group-hover:scale-[1.03]" />
+        <BoardImage board={board} className="h-full w-full transition duration-500 group-hover:scale-[1.04]" artClassName="h-full w-auto transition duration-500 group-hover:-rotate-3 group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="eyebrow text-reef">{CATEGORY_LABEL[board.category]}</p>

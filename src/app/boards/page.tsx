@@ -4,13 +4,17 @@ import { BoardCard } from "@/components/BoardCard";
 
 export const metadata: Metadata = { title: "The Quiver" };
 
+const VOLS = BOARDS.flatMap((b) => b.sizes.map((s) => s.volume));
+const VOL_MIN = Math.floor(Math.min(...VOLS));
+const VOL_MAX = Math.ceil(Math.max(...VOLS));
+
 export default function BoardsPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
       <p className="eyebrow text-reef">The quiver</p>
-      <h1 className="mt-3 font-display text-6xl leading-tight">Ten boards. Every condition.</h1>
+      <h1 className="mt-3 font-display text-6xl leading-tight">{BOARDS.length} boards. Every condition.</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink/70">
-        Premium shortboards from 28 to 38 litres, picked for the waves around Kuta. Each one arrives waxed, with fins and a leash.
+        Premium shortboards and grovelers from {VOL_MIN} to {VOL_MAX} litres, picked for the waves around Kuta. Each one arrives waxed, with fins and a leash.
       </p>
       <nav className="mt-10 flex flex-wrap gap-2">
         {(["groveler", "everyday", "indo"] as Category[]).map((c) => (

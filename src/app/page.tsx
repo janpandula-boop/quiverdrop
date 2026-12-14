@@ -7,6 +7,9 @@ import { BoardCard } from "@/components/BoardCard";
 import { DAY_RATE_IDR, DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
 
+const VOLS = BOARDS.flatMap((b) => b.sizes.map((s) => s.volume));
+const VOL_RANGE = `${Math.floor(Math.min(...VOLS))}–${Math.ceil(Math.max(...VOLS))} L`;
+
 const HERO = ["lost-rnf-96", "pyzel-phantom", "pyzel-ghost"].map((s) => getBoard(s)!);
 
 export default function Home() {
@@ -33,7 +36,7 @@ export default function Home() {
             </div>
             <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 text-sm">
               <div><dt className="text-foam/50">From</dt><dd className="mt-1 font-display text-2xl">{idrShort(DAY_RATE_IDR)}<span className="text-base text-foam/50">/day</span></dd></div>
-              <div><dt className="text-foam/50">Volume</dt><dd className="mt-1 font-display text-2xl">28–38 L</dd></div>
+              <div><dt className="text-foam/50">Volume</dt><dd className="mt-1 font-display text-2xl">{VOL_RANGE}</dd></div>
               <div><dt className="text-foam/50">Delivery</dt><dd className="mt-1 font-display text-2xl">Included</dd></div>
             </dl>
           </div>

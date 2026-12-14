@@ -3,6 +3,7 @@ import { stripe, toStripeIdr } from "./stripe";
 import { DEPOSIT_IDR, DEPOSIT_LEAD_HOURS, REMINDER_LEAD_HOURS } from "./config";
 import { sendWhatsAppTemplate, TEMPLATES } from "./whatsapp";
 import { fmtDateTime, idr } from "./format";
+import { syncDriverJobs, sendNewJobMessages, runDriverOps } from "./driver";
 
 export function makeRef() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -54,6 +55,13 @@ export async function confirmBooking(bookingId: string, sessionId: string) {
     await db`update bookings set confirm_msg_sent_at = now() where id = ${b.id}`;
   } catch (e) {
     console.error("confirm message failed", e);
+  }
+  // Driver: create the drop-off and pick-up jobs and send him the new-job messages now.
+  try {
+    await syncDriverJobs(b.id);
+    await sendNewJobMessages();
+  } catch (e) {
+    console.error("driver job setup failed", e);
   }
   // If drop-off is soon, place the deposit hold now.
   if (b.dropoff_at.getTime() - Date.now() <= DEPOSIT_LEAD_HOURS * 36e5) await placeDepositHold(b);
@@ -164,7 +172,14 @@ export async function runScheduledJobs() {
     }
   }
 
-  // 4. Expire stale unpaid bookings
+  // 4. Driver ops: new-job messages, run sheet, 60-min reminders, owner alerts
+  try {
+    await runDriverOps(log);
+  } catch (e) {
+    log.push(`driver-ops-failed:${(e as Error).message}`);
+  }
+
+  // 5. Expire stale unpaid bookings
   await db`update bookings set status = 'cancelled', updated_at = now()
            where status = 'pending' and created_at < now() - interval '2 hours'`;
 

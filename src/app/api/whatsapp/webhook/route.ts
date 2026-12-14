@@ -4,12 +4,13 @@ import { verifySignature } from "@/lib/whatsapp";
 import { handleInbound, type InboundMessage } from "@/lib/driver";
 
 // WhatsApp Cloud API webhook (Meta App → WhatsApp → Configuration → Webhook).
-// Callback URL: https://<site>/api/whatsapp/webhook · Verify token: $WHATSAPP_VERIFY_TOKEN · Subscribe to: messages
+// Callback URL: https://<site>/api/whatsapp/webhook · Verify token: $WHATSAPP_VERIFY_TOKEN (default "quiverdrop") · Subscribe to: messages
+// The verify token only guards Meta's one-time handshake; every POST is checked against WHATSAPP_APP_SECRET.
 
 // Meta's one-time verification handshake.
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const token = process.env.WHATSAPP_VERIFY_TOKEN;
+  const token = process.env.WHATSAPP_VERIFY_TOKEN || "quiverdrop";
   if (token && url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === token) {
     return new Response(url.searchParams.get("hub.challenge") ?? "", { status: 200 });
   }

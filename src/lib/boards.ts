@@ -200,27 +200,6 @@ export const BOARDS: Board[] = [
     photo: { src: "https://cdn.shopify.com/s/files/1/0406/8205/files/HYPTOKRYPTO-CLEAR-PU-1.jpg", sourceUrl: "https://www.haydenshapes.com/products/hypto-krypto-pu-3-fin" },
   },
   {
-    slug: "ci-fred-stubble",
-    brand: "Channel Islands",
-    model: "Fred Stubble",
-    category: "everyday",
-    tagline: "Shortboard DNA, everyday forgiveness",
-    description:
-      "Britt Merrick's step-down from the Fred Rubble: a little wider and flatter, with a soft rail. It's quick, smooth, and connects turns easily on regular days.",
-    fins: "Thruster",
-    finSystem: "fcs2",
-    waves: ["mawi", "gerupuk-outside", "air-guling"],
-    conditions: "2–5 ft",
-    rider: "Intermediate to advanced",
-    sizes: [
-      { unitId: "stubble-510", length: `5'10"`, dims: `19 5/8 x 2 1/2`, volume: 30.0 },
-      { unitId: "stubble-600", length: `6'0"`, dims: `19 7/8 x 2 9/16`, volume: 32.0 },
-      { unitId: "stubble-602", length: `6'2"`, dims: `20 1/8 x 2 5/8`, volume: 34.5 },
-    ],
-    shape: { width: 0.32, tail: "squash", nose: "point" },
-    color: "#F2EDE4",
-  },
-  {
     slug: "pyzel-ghost",
     brand: "Pyzel",
     model: "Ghost",

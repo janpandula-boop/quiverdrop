@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getBooking } from "@/lib/bookings";
 import { fmtDateTime, idr } from "@/lib/format";
 import { DEPOSIT_IDR } from "@/lib/config";
+import { getJobsAndLog } from "@/lib/driver";
 
 export default async function AdminBooking({ params, searchParams }: PageProps<"/admin/[id]">) {
   const { id } = await params;
@@ -11,6 +12,7 @@ export default async function AdminBooking({ params, searchParams }: PageProps<"
   const b = await getBooking(id);
   if (!b) notFound();
   const action = `/api/admin/bookings/${b.id}`;
+  const ops = await getJobsAndLog(b.id);
   const wa = `https://wa.me/${b.customer_phone.replace(/[^\d]/g, "")}`;
 
   return (
@@ -48,6 +50,38 @@ export default async function AdminBooking({ params, searchParams }: PageProps<"
           <p className="mt-2 text-xs text-ink/50">Reminder: {b.pickup_reminder_sent_at ? `sent ${fmtDateTime(b.pickup_reminder_sent_at)}` : "not yet"}</p>
         </div>
       </div>
+
+      <h2 className="mt-10 font-display text-3xl">Driver</h2>
+      <div className="mt-4 grid gap-6 md:grid-cols-2">
+        {ops.jobs.length === 0 && <p className="text-sm text-ink/60">No driver jobs yet (created when the booking is paid).</p>}
+        {ops.jobs.map((j) => (
+          <div key={j.id} className="rounded-3xl bg-sand/50 p-6 text-sm">
+            <h3 className="font-semibold">{j.kind === "dropoff" ? "Drop-off" : "Pick-up"} · <span className={j.status === "problem" ? "text-sun" : ""}>{j.status.replace(/_/g, " ")}</span></h3>
+            <p className="mt-1 text-ink/70">{fmtDateTime(j.scheduled_at)} · {j.driver_name || j.driver_phone || "driver not set"}</p>
+            <ul className="mt-3 space-y-0.5 text-xs text-ink/60">
+              <li>Job message: {j.assigned_msg_at ? fmtDateTime(j.assigned_msg_at) : "not sent"}</li>
+              <li>Acknowledged: {j.acked_at ? fmtDateTime(j.acked_at) : "–"}</li>
+              <li>1-hour reminder: {j.reminder_sent_at ? fmtDateTime(j.reminder_sent_at) : "–"}</li>
+              <li>On the way: {j.on_way_at ? fmtDateTime(j.on_way_at) : "–"} · Done: {j.done_at ? fmtDateTime(j.done_at) : "–"}</li>
+              <li>Customer replied: {j.customer_replied_at ? `${fmtDateTime(j.customer_replied_at)} “${j.customer_reply ?? ""}”` : "–"}</li>
+              {j.last_driver_msg && <li>Driver last said: “{j.last_driver_msg}”</li>}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {ops.log.length > 0 && (
+        <details className="mt-4 rounded-3xl bg-sand/30 p-6 text-xs">
+          <summary className="cursor-pointer text-sm font-semibold">WhatsApp log ({ops.log.length})</summary>
+          <ul className="mt-3 space-y-2">
+            {ops.log.map((m, i) => (
+              <li key={i}>
+                <span className="text-ink/50">{fmtDateTime(m.created_at)} · {m.direction === "in" ? "from" : "to"} {m.role} · {m.kind}{m.intent ? ` · ${m.intent}` : ""}</span>
+                <span className="block whitespace-pre-wrap">{m.body}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       <h2 className="mt-10 font-display text-3xl">Actions</h2>
       <div className="mt-4 flex flex-wrap gap-3">

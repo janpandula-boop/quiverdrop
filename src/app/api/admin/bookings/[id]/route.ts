@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { getBooking, placeDepositHold, releaseDeposit, captureDeposit, refundRental } from "@/lib/bookings";
+import { markJobDone, cancelDriverJobs } from "@/lib/driver";
 
 // Protected by src/proxy.ts (basic auth on /admin and /api/admin).
 export async function POST(req: Request, ctx: RouteContext<"/api/admin/bookings/[id]">) {
@@ -14,9 +15,12 @@ export async function POST(req: Request, ctx: RouteContext<"/api/admin/bookings/
   try {
     switch (action) {
       case "delivered":
+        await markJobDone(id, "dropoff");
         await db`update bookings set status = 'active', updated_at = now() where id = ${id}`;
         break;
       case "returned":
+        await markJobDone(id, "dropoff");
+        await markJobDone(id, "pickup");
         await db`update bookings set status = 'completed', updated_at = now() where id = ${id}`;
         break;
       case "hold":
@@ -32,6 +36,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/admin/bookings/
         if (b.deposit_status === "held") await releaseDeposit(b);
         await refundRental(b);
         await db`update bookings set status = 'cancelled', updated_at = now() where id = ${id}`;
+        await cancelDriverJobs(id);
         break;
       default:
         return NextResponse.json({ error: "unknown action" }, { status: 400 });

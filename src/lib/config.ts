@@ -20,3 +20,12 @@ export const SERVICE_AREA = "Kuta, Seger, Gerupuk, Mawun, Selong Belanak, Tanjun
 export function siteUrl() {
   return process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000";
 }
+
+// Driver ops (WhatsApp). Phone numbers come from env vars: DRIVER_PHONE, DRIVER_NAME, OWNER_PHONE.
+export const DRIVER_REMINDER_MIN = 60; // driver reminder + owner summary this long before each job
+export const DRIVER_ACK_ALERT_MIN = 15; // alert owner if driver hasn't replied this long after a job message / run sheet
+export const DRIVER_NOT_LEFT_MIN = 20; // alert owner if driver silent since the reminder this long before the slot
+export const DRIVER_NOT_DONE_MIN = 30; // alert owner if no "done" this long after the slot
+export const CUSTOMER_CONFIRM_ALERT_MIN = 30; // alert owner if customer hasn't replied to their reminder by this long before
+export const RUN_SHEET_HOUR = 19; // 7 PM WITA: send tomorrow's run sheet
+export const QUIET_HOURS = { start: 21, end: 6 }; // no new-job messages or "silent driver" alerts at night (WITA)

@@ -29,3 +29,10 @@ export const DRIVER_NOT_DONE_MIN = 30; // alert owner if no "done" this long aft
 export const CUSTOMER_CONFIRM_ALERT_MIN = 30; // alert owner if customer hasn't replied to their reminder by this long before
 export const RUN_SHEET_HOUR = 19; // 7 PM WITA: send tomorrow's run sheet
 export const QUIET_HOURS = { start: 21, end: 6 }; // no new-job messages or "silent driver" alerts at night (WITA)
+
+// Customer-facing WhatsApp Business number (click-to-chat button + footer).
+export const WHATSAPP_NUMBER = "6282144827416"; // digits only, for wa.me links
+export const WHATSAPP_DISPLAY = "+62 821-4482-7416";
+export function whatsappLink(message?: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}

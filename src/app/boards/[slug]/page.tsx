@@ -7,6 +7,7 @@ import { BoardImage } from "@/components/BoardImage";
 import { BoardCard } from "@/components/BoardCard";
 import { DAY_RATE_IDR } from "@/lib/config";
 import { idrShort } from "@/lib/format";
+import { TrackBoardView } from "@/components/TrackEvent";
 
 export function generateStaticParams() {
   return BOARDS.map((b) => ({ slug: b.slug }));
@@ -24,6 +25,7 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
 
   return (
     <>
+      <TrackBoardView item={{ item_id: board.slug, item_name: `${board.brand} ${board.model}`, item_brand: board.brand, item_category: CATEGORY_LABEL[board.category], price: DAY_RATE_IDR }} />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-[1fr_1.1fr] md:px-8">
         <div className="flex items-center justify-center rounded-[2rem] bg-sand/60 p-10 ring-1 ring-black/5">
           <BoardImage board={board} className="h-[34rem] w-full" artClassName="h-[34rem] w-auto" />

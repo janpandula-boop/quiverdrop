@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./SiteHeader";
+import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
 
 export function SiteFooter() {
   return (
@@ -27,7 +28,8 @@ export function SiteFooter() {
         <div className="text-sm">
           <p className="eyebrow text-foam/50">Contact</p>
           <ul className="mt-4 space-y-2">
-            <li>WhatsApp: {process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+62 — coming soon"}</li>
+            <li>WhatsApp: <a href={whatsappLink("Hi Quiverdrop! I'd like to rent a surfboard in Kuta Lombok.")} target="_blank" rel="noopener noreferrer" className="underline hover:text-foam">{WHATSAPP_DISPLAY}</a></li>
+            <li><a href="mailto:support@quiverdrop.com" className="hover:text-foam">support@quiverdrop.com</a></li>
             <li>Kuta, Lombok Tengah, NTB</li>
             <li>Drop-offs 06:00–18:00 WITA</li>
           </ul>

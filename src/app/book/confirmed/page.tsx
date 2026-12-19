@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getBooking } from "@/lib/bookings";
 import { fmtDateTime, idr } from "@/lib/format";
 import { DEPOSIT_IDR } from "@/lib/config";
+import { TrackPurchase } from "@/components/TrackEvent";
 
 export const metadata = { title: "Booking confirmed" };
 
@@ -14,6 +15,13 @@ export default async function Confirmed({ searchParams }: PageProps<"/book/confi
     <div className="mx-auto max-w-3xl px-5 py-20 text-center md:px-8">
       <p className="eyebrow text-reef">You&apos;re booked</p>
       <h1 className="mt-4 font-display text-6xl leading-tight">Boards are <span className="italic">on the way.</span></h1>
+      {booking && booking.status !== "cancelled" && (
+        <TrackPurchase
+          bookingRef={booking.ref}
+          value={Number(booking.rental_total_idr)}
+          items={booking.items.map((i) => ({ item_id: i.board_slug, item_name: i.label, price: Number(i.price_idr), quantity: 1 }))}
+        />
+      )}
       {booking ? (
         <div className="mx-auto mt-10 max-w-xl rounded-[2rem] bg-sand/60 p-8 text-left ring-1 ring-black/5">
           <p className="text-sm text-ink/60">Booking reference</p>

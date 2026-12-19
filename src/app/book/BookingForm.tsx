@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Board } from "@/lib/boards";
 import { CATEGORY_LABEL } from "@/lib/boards";
 import { FIN_SETS, FIN_SYSTEM_LABEL } from "@/lib/fins";
+import { trackAddBoard, trackBeginCheckout } from "@/lib/analytics";
 
 type Config = {
   DAY_RATE_IDR: number;
@@ -67,8 +68,15 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
   const rate = days >= 7 ? config.WEEK_DAY_RATE_IDR : config.DAY_RATE_IDR;
   const total = days * rate * selected.length;
 
+  const itemFor = (unitId: string) => {
+    const b = boards.find((x) => x.sizes.some((s) => s.unitId === unitId));
+    const s = b?.sizes.find((x) => x.unitId === unitId);
+    return { item_id: b?.slug ?? unitId, item_name: b ? `${b.brand} ${b.model} ${s?.length ?? ""}`.trim() : unitId, item_brand: b?.brand, item_category: b ? CATEGORY_LABEL[b.category] : undefined, price: days ? days * rate : rate, quantity: 1 };
+  };
+
   function toggle(unitId: string) {
     setError(null);
+    if (!selected.includes(unitId) && selected.length < config.MAX_BOARDS_PER_BOOKING) trackAddBoard(itemFor(unitId));
     setSelected((s) => {
       if (s.includes(unitId)) return s.filter((x) => x !== unitId);
       if (s.length >= config.MAX_BOARDS_PER_BOOKING) {
@@ -91,6 +99,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
     if (!days) return setError("Pick-up must be after drop-off.");
     if (unavailableSelected.length) return setError("One of your boards isn't available for those dates.");
     setBusy(true);
+    trackBeginCheckout(selected.map(itemFor), total);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",

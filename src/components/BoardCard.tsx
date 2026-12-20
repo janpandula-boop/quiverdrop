@@ -20,7 +20,7 @@ export function BoardCard({ board }: { board: Board }) {
         </h3>
         <p className="mt-1 text-sm text-ink/70">{board.tagline}</p>
         <div className="mt-auto flex items-center justify-between pt-6 text-sm">
-          <span className="text-ink/60">{Math.min(...vols)}–{Math.max(...vols)} L · {board.sizes.length} sizes</span>
+          <span className="text-ink/60">{Math.min(...vols) === Math.max(...vols) ? Math.min(...vols) : `${Math.min(...vols)}–${Math.max(...vols)}`} L · {board.sizes.length === 1 ? board.sizes[0].length : `${board.sizes.length} sizes`}</span>
           <span className="font-semibold text-ink group-hover:text-sun">View →</span>
         </div>
       </div>

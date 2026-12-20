@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { BOARDS, CATEGORY_BLURB, CATEGORY_LABEL, type Category, getBoard } from "@/lib/boards";
+import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { SPOTS } from "@/lib/spots";
 import { BoardCard } from "@/components/BoardCard";
 import { DAY_RATE_IDR, DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
 
-const VOLS = BOARDS.flatMap((b) => b.sizes.map((s) => s.volume));
+const VOLS = BOARDS.filter((b) => b.category !== "longboard").flatMap((b) => b.sizes.map((s) => s.volume));
 const VOL_RANGE = `${Math.floor(Math.min(...VOLS))}–${Math.ceil(Math.max(...VOLS))} L`;
 
 const HERO = ["lost-rnf-96", "pyzel-phantom", "pyzel-ghost"].map((s) => getBoard(s)!);
@@ -87,7 +87,7 @@ export default function Home() {
             </div>
             <Link href="/boards" className="btn btn-primary">See all {BOARDS.length} boards</Link>
           </div>
-          {(["groveler", "everyday", "indo"] as Category[]).map((cat) => (
+          {CATEGORIES.map((cat) => (
             <div key={cat} className="mt-16">
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
                 <h3 className="font-display text-3xl">{CATEGORY_LABEL[cat]}</h3>

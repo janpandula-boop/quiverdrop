@@ -3,7 +3,9 @@
 
 import type { FinSystem } from "./fins";
 
-export type Category = "groveler" | "everyday" | "indo";
+export type Category = "groveler" | "everyday" | "indo" | "longboard";
+
+export const CATEGORIES: Category[] = ["groveler", "everyday", "indo", "longboard"];
 
 export type BoardSize = {
   unitId: string; // unique physical board id, e.g. "phantom-600"
@@ -40,12 +42,14 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   groveler: "Grovelers",
   everyday: "Everyday performance",
   indo: "Indo / quality waves",
+  longboard: "Longboards",
 };
 
 export const CATEGORY_BLURB: Record<Category, string> = {
   groveler: "Small, soft, weak days. Extra foam and flat rocker that keep you flying when the swell drops.",
   everyday: "The workhorses. Forgiving enough for average days, sharp enough when it turns on.",
   indo: "For when it's pumping. Pulled-in rails and rocker for steep drops and long reef walls.",
+  longboard: "Classic logs for glassy, peeling days. Walk to the nose and hang ten on Lombok's softer points.",
 };
 
 export const BOARDS: Board[] = [
@@ -282,6 +286,25 @@ export const BOARDS: Board[] = [
     shape: { width: 0.29, tail: "round", nose: "point" },
     color: "#B8C9D6",
     photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/lost-driver-3-0-squash-pu-clear-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/driver-3-0-squash/" },
+  },
+  {
+    slug: "native-noserider",
+    brand: "Native",
+    model: "Noserider",
+    category: "longboard",
+    tagline: "Walk the board, hang ten",
+    description:
+      "A classic single-fin log built for trimming and nose riding. A wide, stable outline and soft rails let you cross-step to the tip on clean, peeling walls. Bring it to Tanjung Aan on a small, glassy morning or to Ekas inside on a mellow day.",
+    fins: "Single fin",
+    finSystem: "single",
+    waves: ["ekas"],
+    conditions: "1–4 ft, clean and peeling",
+    rider: "All levels; nose riding for the stylish",
+    // Dims are placeholders until we measure Jan's board.
+    sizes: [{ unitId: "noserider-902", length: `9'2"`, dims: `23 x 3`, volume: 68 }],
+    shape: { width: 0.3, tail: "squash", nose: "round" },
+    color: "#C9CDA8",
+    photo: { src: "/boards/native-noserider.png", sourceUrl: "Jan's own photo (uploaded 2026-12-20)" },
   },
 ];
 

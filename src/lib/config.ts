@@ -36,3 +36,7 @@ export const WHATSAPP_DISPLAY = "+62 821-4482-7416";
 export function whatsappLink(message?: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
+
+// Social profiles (footer). PLACEHOLDERS: swap in the real profile URLs once the accounts exist.
+export const INSTAGRAM_URL = "https://www.instagram.com/quiverdrop";
+export const FACEBOOK_URL = "https://www.facebook.com/quiverdrop";

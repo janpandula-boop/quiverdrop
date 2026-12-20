@@ -58,6 +58,25 @@ export const SPOTS: Spot[] = [
     },
   },
   {
+    slug: "tanjung-aan",
+    name: "Tanjung Aan",
+    distance: "10 min east",
+    wave: "Soft, peeling waves in a wide bay",
+    bestFor: "Small, clean days on a longboard",
+    swell: "Small S–SW",
+    wind: "Light or early morning",
+    tide: "Mid to high",
+    level: "All levels",
+    description:
+      "A wide, sheltered bay just east of Kuta. On small, clean days the waves peel softly along the reef edges, which makes it one of the best longboard spots in the area.",
+    photo: {
+      src: unsplash("1686642360935-26c4135dfd30"),
+      alt: "Aerial view of a surfer paddling over clear turquoise water by a sandy beach in Lombok",
+      credit: "Johnny Africa",
+      creditUrl: profile("johnnyafrica"),
+    },
+  },
+  {
     slug: "gerupuk-inside",
     name: "Gerupuk Inside (Kiri)",
     distance: "20 min + boat",
@@ -164,7 +183,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid to high",
     level: "Inside: intermediate. Outside: advanced",
     description:
-      "Across the bay on the east side. Inside is a playful left and right, while Outside turns into a heavy, long right on a big swell.",
+      "Across the bay on the east side. Inside is a playful left and right, and on mellow days it's a lovely longboard wave. Outside turns into a heavy, long right on a big swell.",
     photo: {
       src: unsplash("1735637042701-5ef24abee944"),
       alt: "Aerial view of a peninsula and sheltered bays on the Lombok coast",

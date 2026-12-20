@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DAMAGE_TABLE, TERMS_VERSION } from "@/lib/terms";
-import { DEPOSIT_IDR } from "@/lib/config";
+import { DEPOSIT_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
 import { idr } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Rental terms" };
@@ -20,7 +20,7 @@ export default function TermsPage() {
 
       <Section n="2" title="Payment and deposit">
         <p>You pay the rental in full when you book. We also keep your card on file for the damage deposit.</p>
-        <p>The day before drop-off we place a <b>hold of {idr(DEPOSIT_IDR)}</b> on that card. A hold is not a charge: the money stays in your account but is reserved. When we collect the boards in good condition, we release the hold the same day. Your bank may take a few days to show it as released.</p>
+        <p>The day before drop-off we place a <b>hold of {idr(DEPOSIT_IDR)}</b> on that card, or <b>{idr(LONGBOARD_DEPOSIT_IDR)} if your booking includes a longboard</b>. A hold is not a charge: the money stays in your account but is reserved. When we collect the boards in good condition, we release the hold the same day. Your bank may take a few days to show it as released.</p>
         <p>If there is damage or loss, we deduct only the amount from the table below, release the rest of the hold straight away, and send you an itemised breakdown with photos on WhatsApp or email.</p>
       </Section>
 
@@ -42,7 +42,7 @@ export default function TermsPage() {
             </tbody>
           </table>
         </div>
-        <p>Charges for several items add up, but the total taken from the deposit is never more than {idr(DEPOSIT_IDR)}. Anything above that (only a lost or stolen board) is invoiced separately, and we&apos;ll agree it with you first.</p>
+        <p>Charges for several items add up, but the total taken from the deposit is never more than the deposit you were held for ({idr(DEPOSIT_IDR)}, or {idr(LONGBOARD_DEPOSIT_IDR)} with a longboard). Anything above that (only a lost or stolen board) is invoiced separately, and we&apos;ll agree it with you first.</p>
       </Section>
 
       <Section n="4" title="Cancellations and changes">

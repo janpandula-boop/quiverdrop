@@ -5,6 +5,7 @@ import type { Board } from "@/lib/boards";
 import { CATEGORY_LABEL } from "@/lib/boards";
 import { FIN_SETS, FIN_SYSTEM_LABEL } from "@/lib/fins";
 import { trackAddBoard, trackBeginCheckout } from "@/lib/analytics";
+import { dayRate, depositFor } from "@/lib/pricing";
 
 type Config = {
   DAY_RATE_IDR: number;
@@ -65,13 +66,18 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
     return Math.max(1, day(b) - day(a));
   }, [dropoffDate, dropoffTime, pickupDate, pickupTime]);
 
-  const rate = days >= 7 ? config.WEEK_DAY_RATE_IDR : config.DAY_RATE_IDR;
-  const total = days * rate * selected.length;
+  const unitRate = (unitId: string) => {
+    const b = boards.find((x) => x.sizes.some((s) => s.unitId === unitId));
+    return b ? dayRate(b.category, Math.max(days, 1)) : config.DAY_RATE_IDR;
+  };
+  const total = selected.reduce((sum, u) => sum + days * unitRate(u), 0);
+  const deposit = depositFor(selected.map((u) => boards.find((x) => x.sizes.some((s) => s.unitId === u))?.category ?? "everyday"));
+  const hasLongboard = deposit !== config.DEPOSIT_IDR;
 
   const itemFor = (unitId: string) => {
     const b = boards.find((x) => x.sizes.some((s) => s.unitId === unitId));
     const s = b?.sizes.find((x) => x.unitId === unitId);
-    return { item_id: b?.slug ?? unitId, item_name: b ? `${b.brand} ${b.model} ${s?.length ?? ""}`.trim() : unitId, item_brand: b?.brand, item_category: b ? CATEGORY_LABEL[b.category] : undefined, price: days ? days * rate : rate, quantity: 1 };
+    return { item_id: b?.slug ?? unitId, item_name: b ? `${b.brand} ${b.model} ${s?.length ?? ""}`.trim() : unitId, item_brand: b?.brand, item_category: b ? CATEGORY_LABEL[b.category] : undefined, price: days ? days * unitRate(unitId) : unitRate(unitId), quantity: 1 };
   };
 
   function toggle(unitId: string) {
@@ -116,7 +122,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
       });
       const j = await res.json();
       if (!res.ok || !j.url) throw new Error(j.error || "Something went wrong");
-      window.location.href = j.url;
+      window.location.assign(j.url);
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
@@ -162,7 +168,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
               <div key={b.slug} className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-medium">{b.brand} {b.model}</p>
-                  <p className="text-xs text-ink/50">{CATEGORY_LABEL[b.category]} · {b.conditions}</p>
+                  <p className="text-xs text-ink/50">{CATEGORY_LABEL[b.category]} · {b.conditions}{b.category === "longboard" && <b className="font-medium text-ink/70"> · {fmt(dayRate("longboard", 1))}/day, {fmt(depositFor(["longboard"]))} deposit</b>}</p>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {b.sizes.map((s) => {
@@ -285,7 +291,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                       {b?.brand} {b?.model} {s?.length}
                       <span className="block text-xs text-foam/50">{s?.volume} L · Fins: {fin?.name ?? "our pick"} {booked.has(u) && <b className="text-sun">· not available</b>}</span>
                     </span>
-                    <span className="shrink-0">{days ? fmt(days * rate) : "–"}</span>
+                    <span className="shrink-0">{days ? fmt(days * unitRate(u)) : "–"}</span>
                   </li>
                 );
               })}
@@ -298,7 +304,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
           <p className="mt-1 text-right text-xs text-foam/50">Delivery & collection included</p>
 
           <div className="mt-6 rounded-2xl bg-white/5 p-4 text-xs leading-relaxed text-foam/70 ring-1 ring-white/10">
-            <b className="text-foam">Damage deposit: {fmt(config.DEPOSIT_IDR)} hold.</b> Your card is saved securely by Stripe. We place a hold (not a charge) the day before drop-off and release it once your boards are collected in good condition.
+            <b className="text-foam">Damage deposit: {fmt(deposit)} hold{hasLongboard ? " (longboard deposit)" : ""}.</b> Your card is saved securely by Stripe. We place a hold (not a charge) the day before drop-off and release it once your boards are collected in good condition.
           </div>
 
           <label className="mt-6 flex items-start gap-3 text-xs text-foam/80">

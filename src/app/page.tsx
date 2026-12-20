@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { SPOTS } from "@/lib/spots";
 import { BoardCard } from "@/components/BoardCard";
-import { DAY_RATE_IDR, DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
 
 const VOLS = BOARDS.filter((b) => b.category !== "longboard").flatMap((b) => b.sizes.map((s) => s.volume));
@@ -133,7 +133,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-16 px-5 md:grid-cols-2 md:px-8">
           <div>
             <p className="eyebrow text-sand/60">Simple pricing</p>
-            <h2 className="mt-3 font-display text-5xl leading-tight">One price per board. Delivery included.</h2>
+            <h2 className="mt-3 font-display text-5xl leading-tight">Per-board pricing. Delivery included.</h2>
             <div className="mt-10 grid grid-cols-2 gap-4">
               <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
                 <p className="text-sm text-foam/60">1–6 days</p>
@@ -146,8 +146,15 @@ export default function Home() {
                 <p className="text-sm text-foam/60">per board / day</p>
               </div>
             </div>
+            <div className="mt-4 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="text-sm text-foam/60">Longboards, any length of rental</p>
+                <p className="font-display text-3xl">{idrShort(LONGBOARD_DAY_RATE_IDR)}<span className="text-sm text-foam/60"> / day</span></p>
+              </div>
+              <p className="mt-2 text-sm text-foam/60">Longboards carry a bigger deposit: {idr(LONGBOARD_DEPOSIT_IDR)}.</p>
+            </div>
             <p className="mt-6 text-sm text-foam/60">
-              A {idr(DEPOSIT_IDR)} damage deposit is held on your card (not charged) from the day before drop-off and released after collection.
+              A {idr(DEPOSIT_IDR)} damage deposit is held on your card (not charged) from the day before drop-off and released after collection. If your booking includes a longboard, the hold is {idr(LONGBOARD_DEPOSIT_IDR)} instead.
             </p>
           </div>
           <div className="space-y-3">
@@ -175,6 +182,7 @@ export default function Home() {
 const FAQ: [string, string][] = [
   ["Where do you deliver?", "Anywhere around Kuta Lombok, including Kuta town, Seger, Gerupuk, Mawun, Selong Belanak and Tanjung Aan. Further out (Ekas, Desert Point)? Message us and we'll make it work."],
   ["How does the deposit work?", `We place a ${idr(DEPOSIT_IDR)} hold on the card you booked with the day before drop-off. It's not a charge. It's released as soon as we collect your boards in good shape. Dings beyond normal wear are deducted at repair cost.`],
+  ["Is the deposit different for longboards?", `Yes. Longboards are bigger and cost more to repair or replace, so a booking that includes a longboard has a ${idr(LONGBOARD_DEPOSIT_IDR)} hold instead of ${idr(DEPOSIT_IDR)}. It's still one hold per booking, placed and released the same way. Longboards rent at ${idrShort(LONGBOARD_DAY_RATE_IDR)} a day.`],
   ["What comes with the board?", "Every board arrives waxed, with a leash and your choice of fins. Pick from our FCS II and Futures sets when you book, or leave it to us. Board bags and roof pads are available on request."],
   ["Can I swap boards mid-rental?", "Yes. If the swell jumps, message us on WhatsApp and we'll swap in a step-up, subject to availability."],
   ["What if I'm not home at drop-off?", "We send a WhatsApp reminder before each drop-off and pick-up. Leave the boards with your villa staff, or let us know a safe spot."],

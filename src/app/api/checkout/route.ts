@@ -5,8 +5,8 @@ import { getFinSet, FIN_SYSTEM_LABEL } from "@/lib/fins";
 import { TERMS_VERSION } from "@/lib/terms";
 import { stripe, toStripeIdr } from "@/lib/stripe";
 import { findUnit } from "@/lib/boards";
-import { localToDate, rentalDays, pricePerBoard } from "@/lib/pricing";
-import { DEPOSIT_IDR, MAX_BOARDS_PER_BOOKING, PENDING_HOLD_MINUTES, siteUrl } from "@/lib/config";
+import { localToDate, rentalDays, pricePerBoard, depositFor } from "@/lib/pricing";
+import { MAX_BOARDS_PER_BOOKING, PENDING_HOLD_MINUTES, siteUrl } from "@/lib/config";
 import { makeRef } from "@/lib/bookings";
 import { idr } from "@/lib/format";
 
@@ -60,8 +60,9 @@ export async function POST(req: Request) {
   }
 
   const days = rentalDays(dropoff, pickup);
-  const perBoard = pricePerBoard(days);
-  const total = perBoard * units.length;
+  const priceOf = (u: (typeof units)[number]) => pricePerBoard(days, u.found!.board.category);
+  const total = units.reduce((sum, u) => sum + priceOf(u), 0);
+  const deposit = depositFor(units.map((u) => u.found!.board.category));
   const phone = "+" + d.phone.replace(/[^\d]/g, "");
 
   const db = sql();
@@ -85,16 +86,16 @@ export async function POST(req: Request) {
       const r = makeRef();
       const [b] = await tx<{ id: string }[]>`
         insert into bookings (ref, customer_name, customer_email, customer_phone, dropoff_at, dropoff_address,
-                              pickup_at, pickup_address, notes, days, rental_total_idr, terms_version, whatsapp_consent)
+                              pickup_at, pickup_address, notes, days, rental_total_idr, terms_version, whatsapp_consent, deposit_idr)
         values (${r}, ${d.name}, ${d.email}, ${phone}, ${dropoff}, ${d.dropoffAddress},
-                ${pickup}, ${d.pickupAddress}, ${d.notes ?? null}, ${days}, ${total}, ${TERMS_VERSION}, ${!!d.whatsappConsent})
+                ${pickup}, ${d.pickupAddress}, ${d.notes ?? null}, ${days}, ${total}, ${TERMS_VERSION}, ${!!d.whatsappConsent}, ${deposit})
         returning id`;
       for (const u of units) {
         const { board, size } = u.found!;
         const label = `${board.brand} ${board.model} ${size.length} (${size.volume} L)`;
         const fin = finFor.get(u.id);
         await tx`insert into booking_items (booking_id, unit_id, board_slug, label, price_idr, fin_id, fin_label)
-                 values (${b.id}, ${u.id}, ${board.slug}, ${label}, ${perBoard}, ${fin?.id ?? null}, ${fin?.name ?? null})`;
+                 values (${b.id}, ${u.id}, ${board.slug}, ${label}, ${priceOf(u)}, ${fin?.id ?? null}, ${fin?.name ?? null})`;
       }
       return { id: b.id, ref: r };
     });
@@ -121,7 +122,7 @@ export async function POST(req: Request) {
         quantity: 1,
         price_data: {
           currency: "idr",
-          unit_amount: toStripeIdr(perBoard),
+          unit_amount: toStripeIdr(priceOf(u)),
           product_data: {
             name: `${u.found!.board.brand} ${u.found!.board.model} ${u.found!.size.length}`,
             description: `${days} day${days > 1 ? "s" : ""} incl. drop-off & pick-up · Fins: ${finFor.get(u.id)?.name ?? "we'll choose"}`,
@@ -136,7 +137,7 @@ export async function POST(req: Request) {
       },
       custom_text: {
         submit: {
-          message: `Your card is saved for the ${idr(DEPOSIT_IDR)} damage deposit. It's a hold only (not a charge), placed the day before drop-off and released after we collect the boards.`,
+          message: `Your card is saved for the ${idr(deposit)} damage deposit. It's a hold only (not a charge), placed the day before drop-off and released after we collect the boards.`,
         },
       },
       metadata: { booking_id: bookingId, ref },

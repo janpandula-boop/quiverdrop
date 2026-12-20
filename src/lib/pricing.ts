@@ -1,4 +1,5 @@
-import { DAY_RATE_IDR, WEEK_DAY_RATE_IDR, TZ_OFFSET } from "./config";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WEEK_DAY_RATE_IDR, TZ_OFFSET } from "./config";
+import type { Category } from "./boards";
 
 /** Build a Date from a local (WITA) date "YYYY-MM-DD" and time "HH:MM". */
 export function localToDate(date: string, time: string) {
@@ -12,6 +13,17 @@ export function rentalDays(dropoff: Date, pickup: Date) {
   return Math.max(1, day(pickup) - day(dropoff));
 }
 
-export function pricePerBoard(days: number) {
-  return days * (days >= 7 ? WEEK_DAY_RATE_IDR : DAY_RATE_IDR);
+/** Per-day rate for one board. Longboards have their own rate. */
+export function dayRate(category: Category, days: number) {
+  if (category === "longboard") return LONGBOARD_DAY_RATE_IDR;
+  return days >= 7 ? WEEK_DAY_RATE_IDR : DAY_RATE_IDR;
+}
+
+export function pricePerBoard(days: number, category: Category) {
+  return days * dayRate(category, days);
+}
+
+/** One deposit hold per booking: the longboard deposit if any board in it is a longboard. */
+export function depositFor(categories: Category[]) {
+  return categories.includes("longboard") ? LONGBOARD_DEPOSIT_IDR : DEPOSIT_IDR;
 }

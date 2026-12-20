@@ -6,6 +6,10 @@ export const TZ_OFFSET = "+08:00";
 export const DAY_RATE_IDR = 300_000;
 export const WEEK_DAY_RATE_IDR = 250_000; // per-day rate applied for rentals of 7+ days
 export const DEPOSIT_IDR = 5_000_000; // card hold per booking, placed ~24h before drop-off
+// Longboards (Jan, 2026-12-20): own day rate (no 7+ day discount yet), and a bigger deposit.
+// A booking with any longboard in it gets the longboard deposit (one hold per booking).
+export const LONGBOARD_DAY_RATE_IDR = 400_000;
+export const LONGBOARD_DEPOSIT_IDR = 8_000_000;
 
 export const MAX_BOARDS_PER_BOOKING = 4;
 export const PENDING_HOLD_MINUTES = 30; // unpaid bookings reserve boards this long

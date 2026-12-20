@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBooking } from "@/lib/bookings";
+import { bookingDeposit, getBooking } from "@/lib/bookings";
 import { fmtDateTime, idr } from "@/lib/format";
 import { DEPOSIT_IDR } from "@/lib/config";
 import { TrackPurchase } from "@/components/TrackEvent";
@@ -38,7 +38,7 @@ export default async function Confirmed({ searchParams }: PageProps<"/book/confi
         </div>
       ) : null}
       <p className="mx-auto mt-8 max-w-xl text-ink/70">
-        We&apos;ve sent your confirmation on WhatsApp. We&apos;ll message again before drop-off and before pick-up. A {idr(DEPOSIT_IDR)} hold will be placed on your card the day before drop-off.
+        We&apos;ve sent your confirmation on WhatsApp. We&apos;ll message again before drop-off and before pick-up. A {idr(booking ? bookingDeposit(booking) : DEPOSIT_IDR)} hold will be placed on your card the day before drop-off.
       </p>
       <Link href="/waves" className="btn btn-primary mt-10">Read the wave guide</Link>
     </div>

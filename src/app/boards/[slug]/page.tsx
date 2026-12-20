@@ -5,7 +5,7 @@ import { BOARDS, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { getSpot } from "@/lib/spots";
 import { BoardImage } from "@/components/BoardImage";
 import { BoardCard } from "@/components/BoardCard";
-import { DAY_RATE_IDR } from "@/lib/config";
+import { DAY_RATE_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
 import { idrShort } from "@/lib/format";
 import { TrackBoardView } from "@/components/TrackEvent";
 
@@ -25,7 +25,7 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
 
   return (
     <>
-      <TrackBoardView item={{ item_id: board.slug, item_name: `${board.brand} ${board.model}`, item_brand: board.brand, item_category: CATEGORY_LABEL[board.category], price: DAY_RATE_IDR }} />
+      <TrackBoardView item={{ item_id: board.slug, item_name: `${board.brand} ${board.model}`, item_brand: board.brand, item_category: CATEGORY_LABEL[board.category], price: board.category === "longboard" ? LONGBOARD_DAY_RATE_IDR : DAY_RATE_IDR }} />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-[1fr_1.1fr] md:px-8">
         <div className="flex items-center justify-center rounded-[2rem] bg-sand/60 p-10 ring-1 ring-black/5">
           <BoardImage board={board} className="h-[34rem] w-full" artClassName="h-[34rem] w-auto" />
@@ -43,7 +43,8 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
             <div><dt className="text-ink/50">Conditions</dt><dd className="mt-1 font-medium">{board.conditions}</dd></div>
             <div><dt className="text-ink/50">Rider</dt><dd className="mt-1 font-medium">{board.rider}</dd></div>
             <div><dt className="text-ink/50">Fins</dt><dd className="mt-1 font-medium">{board.fins}</dd></div>
-            <div><dt className="text-ink/50">Price</dt><dd className="mt-1 font-medium">{idrShort(DAY_RATE_IDR)} / day, delivered</dd></div>
+            <div><dt className="text-ink/50">Price</dt><dd className="mt-1 font-medium">{idrShort(board.category === "longboard" ? LONGBOARD_DAY_RATE_IDR : DAY_RATE_IDR)} / day, delivered</dd>
+              {board.category === "longboard" && <dd className="mt-1 text-xs text-ink/60">{idrShort(LONGBOARD_DEPOSIT_IDR)} deposit hold</dd>}</div>
           </dl>
 
           <h2 className="mt-8 text-sm font-semibold">Sizes in stock</h2>

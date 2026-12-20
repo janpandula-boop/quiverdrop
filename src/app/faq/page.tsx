@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQ } from "@/lib/faq";
-import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
 import { dayRate } from "@/lib/pricing";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
 import { Arrow } from "@/components/Arrow";
 
@@ -34,7 +34,7 @@ export default function FaqPage() {
               ["Shortboards, 1–2 days", `${idrShort(DAY_RATE_IDR)} / day`],
               ["Shortboards, 3–6 days (10% off)", `${idrShort(dayRate("everyday", 3))} / day`],
               ["Shortboards, 7+ days (20% off)", `${idrShort(dayRate("everyday", 7))} / day`],
-              ["Longboards (same discounts)", `${idrShort(LONGBOARD_DAY_RATE_IDR)} / day`],
+              ["Longboards", `${idrShort(LONGBOARD_DAY_RATE_IDR)} / day, same discounts`],
               ["Deposit hold", idr(DEPOSIT_IDR)],
               ["Deposit hold with a longboard", idr(LONGBOARD_DEPOSIT_IDR)],
               ["Delivery and collection", "Included"],

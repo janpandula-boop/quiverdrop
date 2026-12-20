@@ -1,6 +1,6 @@
 import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "./config";
-import { idr, idrShort } from "./format";
 import { dayRate } from "./pricing";
+import { idr, idrShort } from "./format";
 
 export const FAQ: [string, string][] = [
   ["Where do you deliver?", "Anywhere around Kuta Lombok, including Kuta town, Seger, Gerupuk, Mawun, Selong Belanak and Tanjung Aan. Further out (Ekas, Desert Point)? Message us and we'll make it work."],

@@ -64,14 +64,21 @@ export default function Home() {
         <h2 className="mt-3 max-w-2xl font-display text-5xl leading-tight">Concierge board rental. Zero hassle.</h2>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {[
-            ["01", "Choose your boards", "Browse the quiver, filter by wave and volume, and pick up to four boards per booking."],
-            ["02", "Pick your times", "Tell us where and when. We deliver to your villa, homestay or hotel anywhere around Kuta, 6am to 6pm."],
-            ["03", "Surf. We collect.", "We'll WhatsApp you before drop-off and pick-up so nobody waits. Leave the boards, and we'll handle the rest."],
-          ].map(([n, t, d]) => (
-            <div key={n} className="rounded-3xl bg-sand/50 p-8 ring-1 ring-black/5">
-              <span className="font-display text-5xl text-sun">{n}</span>
-              <h3 className="mt-6 text-xl font-semibold">{t}</h3>
-              <p className="mt-3 leading-relaxed text-ink/70">{d}</p>
+            ["01", "Choose your boards", "Browse the quiver, filter by wave and volume, and pick up to four boards per booking.", "/how/choose.jpg", "Premium shortboards lined up on a wooden wall rack"],
+            ["02", "Pick your times", "Tell us where and when. We deliver to your villa, homestay or hotel anywhere around Kuta, 6am to 6pm.", "/how/deliver.jpg", "Scooter rider carrying a surfboard down a jungle road"],
+            ["03", "Surf. We collect.", "We'll WhatsApp you before drop-off and pick-up so nobody waits. Leave the boards, and we'll handle the rest.", "/how/surf.jpg", "Surfer carving a turn on a blue reef wave"],
+          ].map(([n, t, d, img, alt]) => (
+            <div key={n} className="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5">
+              <div className="relative aspect-[5/4] overflow-hidden">
+                {/* Unsplash photos (free licence), cropped to 1000x800 in /public/how. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img} alt={alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <span className="absolute bottom-4 left-4 rounded-2xl bg-sun px-4 py-2 font-display text-3xl leading-none text-white shadow-lg">{n}</span>
+              </div>
+              <div className="p-8">
+                <h3 className="text-xl font-semibold">{t}</h3>
+                <p className="mt-3 leading-relaxed text-ink/70">{d}</p>
+              </div>
             </div>
           ))}
         </div>

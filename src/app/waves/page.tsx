@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SPOTS, WAVE_GUIDE_HERO, type SpotPhoto } from "@/lib/spots";
 import { boardsForSpot } from "@/lib/boards";
+import { Arrow } from "@/components/Arrow";
+import { HaveQuestions } from "@/components/HaveQuestions";
 
 export const metadata: Metadata = {
   title: "Wave Guide",
@@ -47,7 +49,7 @@ export default function WavesPage() {
           </p>
           <div className="mt-10 flex flex-wrap gap-2">
             {SPOTS.map((s) => (
-              <a key={s.slug} href={`#${s.slug}`} className="rounded-full bg-white/10 px-4 py-2 text-sm hover:bg-white/20">{s.name}</a>
+              <a key={s.slug} href={`#${s.slug}`} className="rounded-full bg-white/10 px-4 py-2 text-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white/25">{s.name}</a>
             ))}
           </div>
         </div>
@@ -58,15 +60,15 @@ export default function WavesPage() {
           {SPOTS.map((s, i) => {
             const boards = boardsForSpot(s.slug);
             return (
-              <article key={s.slug} id={s.slug} className="scroll-mt-24 overflow-hidden rounded-[2rem] bg-sand/50 ring-1 ring-black/5">
-                <figure className="relative">
+              <article key={s.slug} id={s.slug} className="group/spot scroll-mt-24 overflow-hidden rounded-[2rem] bg-sand/50 ring-1 ring-black/5" data-reveal>
+                <figure className="relative overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element -- hot-linked from Unsplash's CDN */}
                   <img
                     src={s.photo.src}
                     alt={s.photo.alt}
                     loading={i < 2 ? "eager" : "lazy"}
                     style={{ objectPosition: s.photo.position ?? "center" }}
-                    className="aspect-[16/9] w-full object-cover md:aspect-[21/8]"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover/spot:scale-105 md:aspect-[21/8]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/0 to-ink/0" />
                   <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-6 text-foam md:p-10">
@@ -84,7 +86,7 @@ export default function WavesPage() {
                   <p className="mt-5 leading-relaxed text-ink/80">{s.description}</p>
                   <dl className="mt-6 grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
                     {[["Swell", s.swell], ["Wind", s.wind], ["Tide", s.tide], ["Level", s.level]].map(([k, v]) => (
-                      <div key={k} className="rounded-2xl bg-white/70 p-3">
+                      <div key={k} className="rounded-2xl bg-white/70 p-3 transition duration-300 hover:-translate-y-0.5 hover:bg-white">
                         <dt className="text-xs text-ink/50">{k}</dt>
                         <dd className="mt-1 font-medium">{v}</dd>
                       </div>
@@ -97,12 +99,12 @@ export default function WavesPage() {
                   <ul className="mt-4 space-y-2">
                     {boards.map((b) => (
                       <li key={b.slug}>
-                        <Link href={`/boards/${b.slug}`} className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 ring-1 ring-black/5 hover:ring-ink">
+                        <Link href={`/boards/${b.slug}`} className="group flex items-center justify-between rounded-2xl bg-white px-4 py-3 ring-1 ring-black/5 transition duration-300 hover:translate-x-1 hover:shadow-md hover:ring-ink">
                           <span>
                             <span className="font-medium">{b.brand} {b.model}</span>
                             <span className="block text-xs text-ink/50">{b.tagline}</span>
                           </span>
-                          <span className="text-ink/40">→</span>
+                          <Arrow className="text-ink/40 group-hover:text-sun" />
                         </Link>
                       </li>
                     ))}
@@ -118,6 +120,7 @@ export default function WavesPage() {
           <br />
           Photos show the south Lombok coast and are representative of each area.
         </p>
+        <HaveQuestions className="mt-16" />
       </div>
     </>
   );

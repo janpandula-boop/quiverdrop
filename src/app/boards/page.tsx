@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL } from "@/lib/boards";
 import { BoardCard } from "@/components/BoardCard";
+import { HaveQuestions } from "@/components/HaveQuestions";
 
 export const metadata: Metadata = { title: "The Quiver" };
 
@@ -18,7 +19,7 @@ export default function BoardsPage() {
       </p>
       <nav className="mt-10 flex flex-wrap gap-2">
         {CATEGORIES.map((c) => (
-          <a key={c} href={`#${c}`} className="rounded-full bg-sand px-4 py-2 text-sm font-medium hover:bg-ink hover:text-foam">
+          <a key={c} href={`#${c}`} className="rounded-full bg-sand px-4 py-2 text-sm font-medium transition duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-foam">
             {CATEGORY_LABEL[c]}
           </a>
         ))}
@@ -28,10 +29,11 @@ export default function BoardsPage() {
           <h2 className="font-display text-4xl">{CATEGORY_LABEL[cat]}</h2>
           <p className="mt-2 max-w-xl text-ink/60">{CATEGORY_BLURB[cat]}</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {BOARDS.filter((b) => b.category === cat).map((b) => <BoardCard key={b.slug} board={b} />)}
+            {BOARDS.filter((b) => b.category === cat).map((b, i) => <BoardCard key={b.slug} board={b} index={i} />)}
           </div>
         </section>
       ))}
+      <HaveQuestions className="mt-24" />
     </div>
   );
 }

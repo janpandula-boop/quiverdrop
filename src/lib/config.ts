@@ -14,6 +14,8 @@ export const DEPOSIT_IDR = 5_000_000; // card hold per booking, placed ~24h befo
 // A booking with any longboard in it gets the longboard deposit (one hold per booking).
 export const LONGBOARD_DAY_RATE_IDR = 400_000;
 export const LONGBOARD_DEPOSIT_IDR = 8_000_000;
+// Lower card hold if the customer leaves their passport at drop-off (Jan, 2026-12-20). Arranged by WhatsApp; not automated yet.
+export const PASSPORT_DEPOSIT_IDR = 2_000_000;
 
 export const MAX_BOARDS_PER_BOOKING = 4;
 export const PENDING_HOLD_MINUTES = 30; // unpaid bookings reserve boards this long

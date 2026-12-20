@@ -9,7 +9,8 @@ Next.js 16 (App Router) · Tailwind 4 · Postgres (Neon) · Stripe · WhatsApp C
 - **Wave guide**: Kuta-area spots matched to boards (`src/lib/spots.ts`).
 - **Booking**: pick dates and times (WITA), up to 4 boards, address and WhatsApp number. Live availability, with a 3-hour turnaround buffer between bookings of the same board.
 - **Payment**: Stripe Checkout (cards only). The card is saved for off-session use.
-- **Deposit**: IDR 5,000,000 **hold** (IDR 8,000,000 if the booking includes a longboard; longboards also rent at 400k/day) (manual-capture PaymentIntent) placed automatically ~24h before drop-off. The admin releases it or charges damage from it. Stripe holds last ~7 days. Rentals longer than that need a renewal strategy (to do).
+- **Prices**: 300k/day, longboards 400k/day; 10% off 3+ days, 20% off 7+ days (all boards).
+- **Deposit**: IDR 5,000,000 **hold** (IDR 8,000,000 if the booking includes a longboard) (manual-capture PaymentIntent) placed automatically ~24h before drop-off. The admin releases it or charges damage from it. Stripe holds last ~7 days. Rentals longer than that need a renewal strategy (to do).
 - **WhatsApp**: a confirmation on payment, plus reminders ~2h before drop-off and pick-up.
 - **Driver ops (WhatsApp)**: the driver gets each new job, a 7 PM run sheet for tomorrow and a reminder 1 hour before each job, all in Bahasa Indonesia. Any reply counts as acknowledging. Claude reads his replies (ok / on the way / done / problem / unclear) and a problem goes straight to the owner. The owner also gets a summary 1 hour before each drop-off and alerts when the driver goes quiet, hasn't finished 30 min after the slot, or a customer hasn't replied. See "Driver ops" below.
 - **Admin** (`/admin`, basic auth): bookings list, mark delivered or returned, place, release or capture the deposit, and cancel with a refund.

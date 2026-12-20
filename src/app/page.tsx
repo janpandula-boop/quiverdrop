@@ -2,7 +2,8 @@ import Link from "next/link";
 import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { SPOTS } from "@/lib/spots";
 import { BoardCard } from "@/components/BoardCard";
-import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
+import { dayRate } from "@/lib/pricing";
 import { idr, idrShort } from "@/lib/format";
 
 const VOLS = BOARDS.filter((b) => b.category !== "longboard").flatMap((b) => b.sizes.map((s) => s.volume));
@@ -134,22 +135,24 @@ export default function Home() {
           <div>
             <p className="eyebrow text-sand/60">Simple pricing</p>
             <h2 className="mt-3 font-display text-5xl leading-tight">Per-board pricing. Delivery included.</h2>
-            <div className="mt-10 grid grid-cols-2 gap-4">
-              <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
-                <p className="text-sm text-foam/60">1–6 days</p>
-                <p className="mt-2 font-display text-4xl">{idrShort(DAY_RATE_IDR)}</p>
-                <p className="text-sm text-foam/60">per board / day</p>
-              </div>
-              <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
-                <p className="text-sm text-foam/60">7+ days</p>
-                <p className="mt-2 font-display text-4xl">{idrShort(WEEK_DAY_RATE_IDR)}</p>
-                <p className="text-sm text-foam/60">per board / day</p>
-              </div>
+            <p className="mt-4 text-foam/70">The longer you rent, the less you pay: <b className="text-foam">10% off from 3 days, 20% off from 7 days.</b></p>
+            <div className="mt-8 grid grid-cols-3 gap-3">
+              {([[1, "1–2 days", ""], [3, "3–6 days", "10% off"], [7, "7+ days", "20% off"]] as const).map(([d, label, off]) => (
+                <div key={label} className="rounded-3xl bg-white/5 p-5 ring-1 ring-white/10">
+                  <p className="text-sm text-foam/60">{label}</p>
+                  <p className="mt-2 font-display text-3xl md:text-4xl">{idrShort(dayRate("everyday", d))}</p>
+                  <p className="text-sm text-foam/60">per board / day</p>
+                  {off && <p className="mt-2 inline-block rounded-full bg-sun/20 px-2 py-0.5 text-xs font-semibold text-sun">{off}</p>}
+                </div>
+              ))}
             </div>
-            <div className="mt-4 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
+            <div className="mt-3 rounded-3xl bg-white/5 p-5 ring-1 ring-white/10">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-sm text-foam/60">Longboards, any length of rental</p>
-                <p className="font-display text-3xl">{idrShort(LONGBOARD_DAY_RATE_IDR)}<span className="text-sm text-foam/60"> / day</span></p>
+                <p className="text-sm text-foam/60">Longboards</p>
+                <p className="text-sm text-foam/80">
+                  <b className="font-display text-2xl font-normal text-foam">{idrShort(LONGBOARD_DAY_RATE_IDR)}</b> / day ·{" "}
+                  {idrShort(dayRate("longboard", 3))} from 3 days · {idrShort(dayRate("longboard", 7))} from 7 days
+                </p>
               </div>
               <p className="mt-2 text-sm text-foam/60">Longboards carry a bigger deposit: {idr(LONGBOARD_DEPOSIT_IDR)}.</p>
             </div>
@@ -182,7 +185,8 @@ export default function Home() {
 const FAQ: [string, string][] = [
   ["Where do you deliver?", "Anywhere around Kuta Lombok, including Kuta town, Seger, Gerupuk, Mawun, Selong Belanak and Tanjung Aan. Further out (Ekas, Desert Point)? Message us and we'll make it work."],
   ["How does the deposit work?", `We place a ${idr(DEPOSIT_IDR)} hold on the card you booked with the day before drop-off. It's not a charge. It's released as soon as we collect your boards in good shape. Dings beyond normal wear are deducted at repair cost.`],
-  ["Is the deposit different for longboards?", `Yes. Longboards are bigger and cost more to repair or replace, so a booking that includes a longboard has a ${idr(LONGBOARD_DEPOSIT_IDR)} hold instead of ${idr(DEPOSIT_IDR)}. It's still one hold per booking, placed and released the same way. Longboards rent at ${idrShort(LONGBOARD_DAY_RATE_IDR)} a day.`],
+  ["Is it cheaper to rent for longer?", `Yes. Rent for 3 days or more and you get 10% off every board (${idrShort(dayRate("everyday", 3))} a day instead of ${idrShort(DAY_RATE_IDR)}). From 7 days it's 20% off (${idrShort(dayRate("everyday", 7))} a day). The same discounts apply to longboards. The discount is applied automatically when you book.`],
+  ["Is the deposit different for longboards?", `Yes. Longboards are bigger and cost more to repair or replace, so a booking that includes a longboard has a ${idr(LONGBOARD_DEPOSIT_IDR)} hold instead of ${idr(DEPOSIT_IDR)}. It's still one hold per booking, placed and released the same way. Longboards rent at ${idrShort(LONGBOARD_DAY_RATE_IDR)} a day, with the same 3+ and 7+ day discounts.`],
   ["What comes with the board?", "Every board arrives waxed, with a leash and your choice of fins. Pick from our FCS II and Futures sets when you book, or leave it to us. Board bags and roof pads are available on request."],
   ["Can't find a board that works for you?", "Message us on WhatsApp or email support@quiverdrop.com with your height, weight, the boards you ride at home and the waves you're after. We'll suggest the best fit from the quiver, or try to source something that works for you."],
   ["Can I swap boards mid-rental?", "Yes. If the swell jumps, message us on WhatsApp and we'll swap in a step-up, subject to availability."],

@@ -13,7 +13,7 @@ export default async function Confirmed({ searchParams }: PageProps<"/book/confi
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-20 text-center md:px-8">
-      <p className="eyebrow text-reef">You&apos;re booked</p>
+      <p className="eyebrow text-reef">You&apos;re in</p>
       <h1 className="mt-4 font-display text-6xl leading-tight">Boards are <span className="italic">on the way.</span></h1>
       {booking && booking.status !== "cancelled" && (
         <TrackPurchase
@@ -38,9 +38,9 @@ export default async function Confirmed({ searchParams }: PageProps<"/book/confi
         </div>
       ) : null}
       <p className="mx-auto mt-8 max-w-xl text-ink/70">
-        We&apos;ve sent your confirmation on WhatsApp. We&apos;ll message again before drop-off and before pick-up. A {idr(booking ? bookingDeposit(booking) : DEPOSIT_IDR)} hold will be placed on your card the day before drop-off.
+        Your confirmation&apos;s on WhatsApp. We&apos;ll ping you again before drop-off and before pick-up. A {idr(booking ? bookingDeposit(booking) : DEPOSIT_IDR)} hold will be placed on your card the day before drop-off.
       </p>
-      <Link href="/waves" className="btn btn-primary mt-10">Read the wave guide</Link>
+      <Link href="/waves" className="btn btn-primary mt-10">Scope out the waves</Link>
     </div>
   );
 }

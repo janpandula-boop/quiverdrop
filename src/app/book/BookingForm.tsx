@@ -95,7 +95,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
     setSelected((s) => {
       if (s.includes(unitId)) return s.filter((x) => x !== unitId);
       if (s.length >= config.MAX_BOARDS_PER_BOOKING) {
-        setError(`Up to ${config.MAX_BOARDS_PER_BOOKING} boards per booking.`);
+        setError(`Easy, tiger. Up to ${config.MAX_BOARDS_PER_BOOKING} boards per booking.`);
         return s;
       }
       return [...s, unitId];
@@ -110,7 +110,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!selected.length) return setError("Pick at least one board.");
+    if (!selected.length) return setError("Pick at least one board first.");
     if (!days) return setError("Pick-up must be after drop-off.");
     if (unavailableSelected.length) return setError("One of your boards isn't available for those dates.");
     setBusy(true);
@@ -327,7 +327,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
         <div className="rounded-[2rem] bg-ink p-8 text-foam">
           <p className="eyebrow text-sand/60">Your booking</p>
           {selected.length === 0 ? (
-            <p className="mt-6 text-foam/60">No boards selected yet.</p>
+            <p className="mt-6 text-foam/60">Your quiver&apos;s looking a bit empty.</p>
           ) : (
             <ul className="mt-6 space-y-3 text-sm">
               {selected.map((u) => {

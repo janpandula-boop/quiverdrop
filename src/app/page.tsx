@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { BOARDS, CATEGORY_BLURB, CATEGORY_LABEL, type Category, getBoard } from "@/lib/boards";
 import { SPOTS } from "@/lib/spots";
-import { BoardArt } from "@/components/BoardArt";
-import { BoardImage } from "@/components/BoardImage";
 import { BoardCard } from "@/components/BoardCard";
 import { DAY_RATE_IDR, DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
@@ -45,15 +43,15 @@ export default function Home() {
               <div
                 key={b.slug}
                 className="absolute bottom-0 h-full"
-                style={{ transform: `translateX(${(i - 1) * 34}%) rotate(${(i - 1) * 9}deg)`, transformOrigin: "50% 100%" }}
+                style={{ transform: `translateX(${(i - 1) * 46}%) rotate(${(i - 1) * 14}deg)`, transformOrigin: "50% 100%" }}
               >
-                {b.photo ? (
-                  <div className="h-[92%] w-48 translate-y-[8%] overflow-hidden rounded-[2rem] bg-white p-4 shadow-2xl md:w-56">
-                    <BoardImage board={b} className="h-full w-full" />
-                  </div>
-                ) : (
-                  <BoardArt board={b} className="h-[92%] w-auto translate-y-[8%] drop-shadow-2xl" />
-                )}
+                {/* Transparent cut-outs in /public/hero, so the boards sit straight on the dark hero. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/hero/${b.slug}.png`}
+                  alt={`${b.brand} ${b.model} surfboard`}
+                  className="h-[80%] w-auto max-w-none translate-y-[8%] md:h-[92%] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
+                />
               </div>
             ))}
           </div>

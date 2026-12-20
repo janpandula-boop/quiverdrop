@@ -1,11 +1,12 @@
 // Fin sets in stock. Each set is one physical item that bookings reserve.
 // Images are cropped from Jan's own photos (public/fins).
 
-export type FinSystem = "fcs2" | "futures";
+export type FinSystem = "fcs2" | "futures" | "single";
 
 export const FIN_SYSTEM_LABEL: Record<FinSystem, string> = {
   fcs2: "FCS II",
   futures: "Futures",
+  single: "Single fin box",
 };
 
 export type FinSet = {

@@ -185,7 +185,12 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                     );
                   })}
                 </div>
-                {b.sizes.filter((s) => selected.includes(s.unitId)).map((s) => (
+                {!FIN_SETS.some((f) => f.system === b.finSystem) && b.sizes.some((s) => selected.includes(s.unitId)) && (
+                  <p className="mt-4 border-t border-black/5 pt-4 text-xs text-ink/60">
+                    Comes with its single fin fitted, included free.
+                  </p>
+                )}
+                {b.sizes.filter((s) => selected.includes(s.unitId) && FIN_SETS.some((f) => f.system === b.finSystem)).map((s) => (
                   <div key={s.unitId} className="mt-4 border-t border-black/5 pt-4">
                     <p className="text-xs font-semibold text-ink/70">
                       Fins for the {s.length} <span className="font-normal text-ink/50">({FIN_SYSTEM_LABEL[b.finSystem]} boxes, included free)</span>

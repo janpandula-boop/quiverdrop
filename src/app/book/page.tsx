@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { BookingForm } from "./BookingForm";
 import { BOARDS } from "@/lib/boards";
-import { DAY_RATE_IDR, WEEK_DAY_RATE_IDR, DEPOSIT_IDR, MAX_BOARDS_PER_BOOKING, TIME_SLOTS, SERVICE_AREA } from "@/lib/config";
+import { dayRate } from "@/lib/pricing";
+import { DAY_RATE_IDR, DEPOSIT_IDR, MAX_BOARDS_PER_BOOKING, TIME_SLOTS, SERVICE_AREA } from "@/lib/config";
 
 export const metadata: Metadata = { title: "Book" };
 
@@ -20,7 +21,7 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
       <BookingForm
         boards={BOARDS}
         initialUnit={unit}
-        config={{ DAY_RATE_IDR, WEEK_DAY_RATE_IDR, DEPOSIT_IDR, MAX_BOARDS_PER_BOOKING, TIME_SLOTS, SERVICE_AREA }}
+        config={{ DAY_RATE_IDR, WEEK_DAY_RATE_IDR: dayRate("everyday", 7), DEPOSIT_IDR, MAX_BOARDS_PER_BOOKING, TIME_SLOTS, SERVICE_AREA }}
       />
     </div>
   );

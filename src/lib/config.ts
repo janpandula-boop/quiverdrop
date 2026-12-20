@@ -17,7 +17,10 @@ export const PENDING_HOLD_MINUTES = 30; // unpaid bookings reserve boards this l
 export const DEPOSIT_LEAD_HOURS = 24; // place deposit hold this long before drop-off
 export const REMINDER_LEAD_HOURS = 2; // WhatsApp reminder before drop-off / pick-up
 
-export const TIME_SLOTS = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+// Delivery / collection windows (Jan, 2026-12-20): mornings 8–11am and evenings 4–7pm, in 1-hour windows.
+// Each value is the window's start time; the driver jobs and reminders are scheduled against it.
+export const SLOT_MINUTES = 60;
+export const TIME_SLOTS = ["08:00", "09:00", "10:00", "16:00", "17:00", "18:00"];
 
 export const SERVICE_AREA = "Kuta, Seger, Gerupuk, Mawun, Selong Belanak, Tanjung Aan and nearby villas";
 

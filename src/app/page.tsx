@@ -65,7 +65,7 @@ export default function Home() {
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {[
             ["01", "Choose your boards", "Browse the quiver, filter by wave and volume, and pick up to four boards per booking."],
-            ["02", "Pick your times", "Tell us where and when. We deliver to your villa, homestay or hotel anywhere around Kuta, 6am to 6pm."],
+            ["02", "Choose your delivery time", "Tell us where, and pick a one-hour window: mornings 8–11am or evenings 4–7pm. We deliver to your villa, homestay or hotel anywhere around Kuta."],
             ["03", "Surf. We collect.", "We'll WhatsApp you before drop-off and pick-up so nobody waits. Leave the boards, and we'll handle the rest."],
           ].map(([n, t, d]) => (
             <div key={n} className="rounded-3xl bg-sand/50 p-8 ring-1 ring-black/5">

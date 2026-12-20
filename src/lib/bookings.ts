@@ -2,7 +2,7 @@ import { sql, ensureSchema, type BookingRow, type BookingItemRow } from "./db";
 import { stripe, toStripeIdr } from "./stripe";
 import { DEPOSIT_IDR, DEPOSIT_LEAD_HOURS, REMINDER_LEAD_HOURS } from "./config";
 import { sendWhatsAppTemplate, TEMPLATES } from "./whatsapp";
-import { fmtDateTime, idr } from "./format";
+import { fmtWindow, idr } from "./format";
 import { syncDriverJobs, sendNewJobMessages, runDriverOps } from "./driver";
 
 export function makeRef() {
@@ -49,8 +49,8 @@ export async function confirmBooking(bookingId: string, sessionId: string) {
       b.customer_name.split(" ")[0],
       b.ref,
       boardsList(booking.items),
-      fmtDateTime(b.dropoff_at),
-      fmtDateTime(b.pickup_at),
+      fmtWindow(b.dropoff_at),
+      fmtWindow(b.pickup_at),
     ]);
     await db`update bookings set confirm_msg_sent_at = now() where id = ${b.id}`;
   } catch (e) {
@@ -148,7 +148,7 @@ export async function runScheduledJobs() {
     try {
       await sendWhatsAppTemplate(b.customer_phone, TEMPLATES.dropoff, [
         b.customer_name.split(" ")[0],
-        fmtDateTime(b.dropoff_at),
+        fmtWindow(b.dropoff_at),
         b.dropoff_address,
       ]);
       await db`update bookings set dropoff_reminder_sent_at = now() where id = ${b.id}`;
@@ -167,7 +167,7 @@ export async function runScheduledJobs() {
     try {
       await sendWhatsAppTemplate(b.customer_phone, TEMPLATES.pickup, [
         b.customer_name.split(" ")[0],
-        fmtDateTime(b.pickup_at),
+        fmtWindow(b.pickup_at),
         b.pickup_address,
       ]);
       await db`update bookings set pickup_reminder_sent_at = now() where id = ${b.id}`;

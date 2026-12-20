@@ -6,6 +6,7 @@ import { CATEGORY_LABEL } from "@/lib/boards";
 import { FIN_SETS, FIN_SYSTEM_LABEL } from "@/lib/fins";
 import { trackAddBoard, trackBeginCheckout } from "@/lib/analytics";
 import { dayRate, depositFor } from "@/lib/pricing";
+import { slotLabel } from "@/lib/format";
 
 type Config = {
   DAY_RATE_IDR: number;
@@ -27,9 +28,9 @@ function todayPlus(days: number) {
 export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; initialUnit?: string; config: Config }) {
   const [selected, setSelected] = useState<string[]>(initialUnit ? [initialUnit] : []);
   const [dropoffDate, setDropoffDate] = useState(todayPlus(1));
-  const [dropoffTime, setDropoffTime] = useState("07:00");
+  const [dropoffTime, setDropoffTime] = useState("08:00");
   const [pickupDate, setPickupDate] = useState(todayPlus(4));
-  const [pickupTime, setPickupTime] = useState("17:00");
+  const [pickupTime, setPickupTime] = useState("16:00");
   const [sameAddress, setSameAddress] = useState(true);
   const [dropoffAddress, setDropoffAddress] = useState("");
   const [pickupAddress, setPickupAddress] = useState("");
@@ -135,28 +136,28 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
         {/* Step 1: dates */}
         <fieldset className="rounded-[2rem] bg-sand/50 p-6 ring-1 ring-black/5 md:p-8">
           <legend className="sr-only">When</legend>
-          <Step n={1} title="When" />
+          <Step n={1} title="Choose your delivery time" />
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div>
-              <p className="text-sm font-semibold">Drop-off</p>
+              <p className="text-sm font-semibold">Drop-off date &amp; window</p>
               <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-2">
                 <input type="date" className="field" min={todayPlus(0)} value={dropoffDate} onChange={(e) => setDropoffDate(e.target.value)} required />
                 <select className="field" value={dropoffTime} onChange={(e) => setDropoffTime(e.target.value)}>
-                  {config.TIME_SLOTS.map((t) => <option key={t}>{t}</option>)}
+                  <SlotOptions slots={config.TIME_SLOTS} />
                 </select>
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold">Pick-up</p>
+              <p className="text-sm font-semibold">Pick-up date &amp; window</p>
               <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-2">
                 <input type="date" className="field" min={dropoffDate} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} required />
                 <select className="field" value={pickupTime} onChange={(e) => setPickupTime(e.target.value)}>
-                  {config.TIME_SLOTS.map((t) => <option key={t}>{t}</option>)}
+                  <SlotOptions slots={config.TIME_SLOTS} />
                 </select>
               </div>
             </div>
           </div>
-          <p className="mt-3 text-xs text-ink/50">All times are Lombok time (WITA). {days > 0 && <>Rental: <b>{days} day{days > 1 ? "s" : ""}</b>{days >= 7 && " (weekly rate applied)"}</>}</p>
+          <p className="mt-3 text-xs text-ink/50">We deliver and collect in one-hour windows, mornings 8–11am or evenings 4–7pm (Lombok time, WITA). {days > 0 && <>Rental: <b>{days} day{days > 1 ? "s" : ""}</b>{days >= 7 && " (weekly rate applied)"}</>}</p>
         </fieldset>
 
         {/* Step 2: boards */}
@@ -328,6 +329,17 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
         </div>
       </aside>
     </form>
+  );
+}
+
+function SlotOptions({ slots }: { slots: string[] }) {
+  const morning = slots.filter((t) => Number(t.slice(0, 2)) < 12);
+  const evening = slots.filter((t) => Number(t.slice(0, 2)) >= 12);
+  return (
+    <>
+      <optgroup label="Morning">{morning.map((t) => <option key={t} value={t}>{slotLabel(t)}</option>)}</optgroup>
+      <optgroup label="Evening">{evening.map((t) => <option key={t} value={t}>{slotLabel(t)}</option>)}</optgroup>
+    </>
   );
 }
 

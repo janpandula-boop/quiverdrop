@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { bookingDeposit, getBooking } from "@/lib/bookings";
-import { fmtDateTime, idr } from "@/lib/format";
+import { fmtWindow, idr } from "@/lib/format";
 import { DEPOSIT_IDR } from "@/lib/config";
 import { TrackPurchase } from "@/components/TrackEvent";
 
@@ -30,8 +30,8 @@ export default async function Confirmed({ searchParams }: PageProps<"/book/confi
             {booking.items.map((i) => <li key={i.id}>• {i.label}{i.fin_label ? ` · ${i.fin_label} fins` : " · fins: our pick"}</li>)}
           </ul>
           <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
-            <div><dt className="text-ink/50">Drop-off</dt><dd className="font-medium">{fmtDateTime(booking.dropoff_at)}</dd><dd className="text-ink/60">{booking.dropoff_address}</dd></div>
-            <div><dt className="text-ink/50">Pick-up</dt><dd className="font-medium">{fmtDateTime(booking.pickup_at)}</dd><dd className="text-ink/60">{booking.pickup_address}</dd></div>
+            <div><dt className="text-ink/50">Drop-off</dt><dd className="font-medium">{fmtWindow(booking.dropoff_at)}</dd><dd className="text-ink/60">{booking.dropoff_address}</dd></div>
+            <div><dt className="text-ink/50">Pick-up</dt><dd className="font-medium">{fmtWindow(booking.pickup_at)}</dd><dd className="text-ink/60">{booking.pickup_address}</dd></div>
           </dl>
           <p className="mt-6 text-sm text-ink/70">Paid: <b>{idr(Number(booking.rental_total_idr))}</b></p>
           {booking.status === "pending" && <p className="mt-2 text-xs text-ink/50">Confirming your payment… this can take a few seconds.</p>}

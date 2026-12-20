@@ -4,9 +4,13 @@ export const TIMEZONE = "Asia/Makassar"; // WITA, UTC+8
 export const TZ_OFFSET = "+08:00";
 
 export const DAY_RATE_IDR = 300_000;
-export const WEEK_DAY_RATE_IDR = 250_000; // per-day rate applied for rentals of 7+ days
+// Length-of-rental discounts (Jan, 2026-12-20), on every board incl. longboards. Highest matching tier wins.
+export const LENGTH_DISCOUNTS = [
+  { minDays: 7, pct: 20 },
+  { minDays: 3, pct: 10 },
+];
 export const DEPOSIT_IDR = 5_000_000; // card hold per booking, placed ~24h before drop-off
-// Longboards (Jan, 2026-12-20): own day rate (no 7+ day discount yet), and a bigger deposit.
+// Longboards (Jan, 2026-12-20): own base day rate (same length discounts), and a bigger deposit.
 // A booking with any longboard in it gets the longboard deposit (one hold per booking).
 export const LONGBOARD_DAY_RATE_IDR = 400_000;
 export const LONGBOARD_DEPOSIT_IDR = 8_000_000;

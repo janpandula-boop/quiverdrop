@@ -45,6 +45,7 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
             <div><dt className="text-ink/50">Rider</dt><dd className="mt-1 font-medium">{board.rider}</dd></div>
             <div><dt className="text-ink/50">Fins</dt><dd className="mt-1 font-medium">{board.fins}</dd></div>
             <div><dt className="text-ink/50">Price</dt><dd className="mt-1 font-medium">{idrShort(board.category === "longboard" ? LONGBOARD_DAY_RATE_IDR : DAY_RATE_IDR)} / day, delivered</dd>
+              <dd className="mt-1 text-xs text-ink/60">10% off 3+ days, 20% off 7+ days</dd>
               {board.category === "longboard" && <dd className="mt-1 text-xs text-ink/60">{idrShort(LONGBOARD_DEPOSIT_IDR)} deposit hold</dd>}</div>
           </dl>
 

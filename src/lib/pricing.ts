@@ -1,4 +1,4 @@
-import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WEEK_DAY_RATE_IDR, TZ_OFFSET } from "./config";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LENGTH_DISCOUNTS, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, TZ_OFFSET } from "./config";
 import type { Category } from "./boards";
 
 /** Build a Date from a local (WITA) date "YYYY-MM-DD" and time "HH:MM". */
@@ -13,10 +13,19 @@ export function rentalDays(dropoff: Date, pickup: Date) {
   return Math.max(1, day(pickup) - day(dropoff));
 }
 
-/** Per-day rate for one board. Longboards have their own rate. */
+/** Undiscounted per-day rate. Longboards have their own rate. */
+export function baseDayRate(category: Category) {
+  return category === "longboard" ? LONGBOARD_DAY_RATE_IDR : DAY_RATE_IDR;
+}
+
+/** Length-of-rental discount in percent (0, 10 or 20). */
+export function discountPct(days: number) {
+  return LENGTH_DISCOUNTS.find((t) => days >= t.minDays)?.pct ?? 0;
+}
+
+/** Per-day rate for one board after the length-of-rental discount (rounded to IDR 1,000). */
 export function dayRate(category: Category, days: number) {
-  if (category === "longboard") return LONGBOARD_DAY_RATE_IDR;
-  return days >= 7 ? WEEK_DAY_RATE_IDR : DAY_RATE_IDR;
+  return Math.round((baseDayRate(category) * (100 - discountPct(days))) / 100 / 1000) * 1000;
 }
 
 export function pricePerBoard(days: number, category: Category) {

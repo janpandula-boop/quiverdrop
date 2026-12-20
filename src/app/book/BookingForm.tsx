@@ -5,7 +5,7 @@ import type { Board } from "@/lib/boards";
 import { CATEGORY_LABEL } from "@/lib/boards";
 import { FIN_SETS, FIN_SYSTEM_LABEL } from "@/lib/fins";
 import { trackAddBoard, trackBeginCheckout } from "@/lib/analytics";
-import { dayRate, depositFor } from "@/lib/pricing";
+import { baseDayRate, dayRate, depositFor, discountPct } from "@/lib/pricing";
 import { slotLabel } from "@/lib/format";
 import { SPOTS } from "@/lib/spots";
 import { BoardImage } from "@/components/BoardImage";
@@ -165,7 +165,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
               </div>
             </div>
           </div>
-          <p className="mt-3 text-xs text-ink/50">We deliver and collect in one-hour windows, mornings 8–11am or evenings 4–7pm (Lombok time, WITA). {days > 0 && <>Rental: <b>{days} day{days > 1 ? "s" : ""}</b>{days >= 7 && " (weekly rate applied)"}</>}</p>
+          <p className="mt-3 text-xs text-ink/50">We deliver and collect in one-hour windows, mornings 8–11am or evenings 4–7pm (Lombok time, WITA). {days > 0 && <>Rental: <b>{days} day{days > 1 ? "s" : ""}</b>{days >= 7 ? " (20% off)" : days >= 3 ? " (10% off)" : ""}</>}</p>
         </fieldset>
 
         {/* Step 2: boards */}
@@ -350,6 +350,15 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
             <span className="text-foam/70">Total today</span>
             <span className="font-display text-4xl">{fmt(total)}</span>
           </div>
+          {days > 0 && selected.length > 0 && discountPct(days) > 0 && (
+            <p className="mt-1 text-right text-xs font-semibold text-sun">
+              Includes {discountPct(days)}% off for {days >= 7 ? "7+" : "3+"} days: you save{" "}
+              {fmt(selected.reduce((sum, u) => sum + days * (baseDayRate(boardOf(u)?.category ?? "everyday") - unitRate(u)), 0))}
+            </p>
+          )}
+          {days > 0 && days < 7 && selected.length > 0 && (
+            <p className="mt-1 text-right text-xs text-foam/50">{days < 3 ? "Rent 3+ days for 10% off" : "Rent 7+ days for 20% off"}</p>
+          )}
           <p className="mt-1 text-right text-xs text-foam/50">Delivery & collection included</p>
 
           <div className="mt-6 rounded-2xl bg-white/5 p-4 text-xs leading-relaxed text-foam/70 ring-1 ring-white/10">

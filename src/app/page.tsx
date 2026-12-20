@@ -5,7 +5,8 @@ import { BoardCard } from "@/components/BoardCard";
 import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
 import { FAQ } from "@/lib/faq";
-import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
+import { dayRate } from "@/lib/pricing";
 import { idr, idrShort } from "@/lib/format";
 
 const VOLS = BOARDS.filter((b) => b.category !== "longboard").flatMap((b) => b.sizes.map((s) => s.volume));
@@ -157,22 +158,24 @@ export default function Home() {
           <div>
             <p className="eyebrow text-sand/60">Simple pricing</p>
             <h2 className="mt-3 font-display text-5xl leading-tight">Per-board pricing. Delivery included.</h2>
-            <div className="mt-10 grid grid-cols-2 gap-4">
-              <div className="lift rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
-                <p className="text-sm text-foam/60">1–6 days</p>
-                <p className="mt-2 font-display text-4xl">{idrShort(DAY_RATE_IDR)}</p>
-                <p className="text-sm text-foam/60">per board / day</p>
-              </div>
-              <div className="lift rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
-                <p className="text-sm text-foam/60">7+ days</p>
-                <p className="mt-2 font-display text-4xl">{idrShort(WEEK_DAY_RATE_IDR)}</p>
-                <p className="text-sm text-foam/60">per board / day</p>
-              </div>
+            <p className="mt-4 text-foam/70">The longer you rent, the less you pay: <b className="text-foam">10% off from 3 days, 20% off from 7 days.</b></p>
+            <div className="mt-8 grid grid-cols-3 gap-3">
+              {([[1, "1–2 days", ""], [3, "3–6 days", "10% off"], [7, "7+ days", "20% off"]] as const).map(([d, label, off]) => (
+                <div key={label} className="lift rounded-3xl bg-white/5 p-5 ring-1 ring-white/10 hover:bg-white/10">
+                  <p className="text-sm text-foam/60">{label}</p>
+                  <p className="mt-2 font-display text-3xl md:text-4xl">{idrShort(dayRate("everyday", d))}</p>
+                  <p className="text-sm text-foam/60">per board / day</p>
+                  {off && <p className="mt-2 inline-block rounded-full bg-sun/20 px-2 py-0.5 text-xs font-semibold text-sun">{off}</p>}
+                </div>
+              ))}
             </div>
-            <div className="lift mt-4 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
+            <div className="lift mt-3 rounded-3xl bg-white/5 p-5 ring-1 ring-white/10 hover:bg-white/10">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-sm text-foam/60">Longboards, any length of rental</p>
-                <p className="font-display text-3xl">{idrShort(LONGBOARD_DAY_RATE_IDR)}<span className="text-sm text-foam/60"> / day</span></p>
+                <p className="text-sm text-foam/60">Longboards</p>
+                <p className="text-sm text-foam/80">
+                  <b className="font-display text-2xl font-normal text-foam">{idrShort(LONGBOARD_DAY_RATE_IDR)}</b> / day ·{" "}
+                  {idrShort(dayRate("longboard", 3))} from 3 days · {idrShort(dayRate("longboard", 7))} from 7 days
+                </p>
               </div>
               <p className="mt-2 text-sm text-foam/60">Longboards carry a bigger deposit: {idr(LONGBOARD_DEPOSIT_IDR)}.</p>
             </div>

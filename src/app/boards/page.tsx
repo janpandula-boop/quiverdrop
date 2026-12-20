@@ -15,9 +15,9 @@ export default function BoardsPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
       <p className="eyebrow text-reef">The quiver</p>
-      <h1 className="mt-3 font-display text-6xl leading-tight">{BOARDS.length} boards. Every condition.</h1>
+      <h1 className="mt-3 font-display text-6xl leading-tight">{BOARDS.length} boards. Mush to pits.</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink/70">
-        Premium shortboards and grovelers from {VOL_MIN} to {VOL_MAX} litres, plus a classic log, picked for the waves around Kuta. Each one arrives waxed, with fins and a leash.
+        Premium shortboards and grovelers from {VOL_MIN} to {VOL_MAX} litres, plus a classic log, all picked for the waves around Kuta. Every one turns up waxed, with fins and a leash.
       </p>
       <nav className="mt-10 flex flex-wrap gap-2">
         {CATEGORIES.map((c) => (
@@ -40,7 +40,7 @@ export default function BoardsPage() {
         <div className="max-w-2xl">
           <h2 className="font-display text-4xl leading-tight">Can&apos;t find a board that works for you?</h2>
           <p className="mt-3 text-foam/70">
-            Tell us your height, weight, what you ride at home and the waves you&apos;re after. We&apos;ll help you pick the right board from the quiver, or try to find something that fits.
+            Tell us your height, weight, what you ride at home and the waves you&apos;re chasing. We&apos;ll match you with the right stick from the quiver, or try to track down something that fits.
           </p>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">

@@ -13,7 +13,7 @@ const display = Instrument_Serif({ variable: "--font-display", subsets: ["latin"
 export const metadata: Metadata = {
   title: { default: "Quiverdrop — Premium surfboard delivery, Kuta Lombok", template: "%s · Quiverdrop" },
   description:
-    "Premium shortboards from Pyzel, Lost, Channel Islands, JS and more, delivered to your villa in Kuta Lombok and collected when you're done.",
+    "Premium shortboards from Pyzel, Lost, Channel Islands, JS and more, dropped at your villa in Kuta Lombok, waxed and ready to shred, and picked up when you're done.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

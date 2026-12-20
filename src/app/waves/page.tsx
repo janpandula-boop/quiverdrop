@@ -45,7 +45,7 @@ export default function WavesPage() {
             The waves of <span className="italic">south Lombok</span>, and what to ride at each.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-foam/75">
-            Dry season (May–October) brings the most consistent swell and morning offshores. The wet season brings smaller, cleaner days, which is perfect groveler season. Always check with locals and respect the lineup.
+            Dry season (May–October) brings the most consistent swell and morning offshores. Wet season brings smaller, cleaner days: prime groveler season. Either way, chat to the locals, wait your turn and respect the lineup.
           </p>
           <div className="mt-10 flex flex-wrap gap-2">
             {SPOTS.map((s) => (
@@ -116,7 +116,7 @@ export default function WavesPage() {
           })}
         </div>
         <p className="mt-10 text-center text-sm text-ink/50">
-          Spot info is general guidance. Conditions change, so ask us on WhatsApp for a same-day call on where to surf.
+          Spot info is general guidance and conditions change fast. Hit us up on WhatsApp for a same-day call on where&apos;s firing.
           <br />
           Photos show the south Lombok coast and are representative of each area.
         </p>

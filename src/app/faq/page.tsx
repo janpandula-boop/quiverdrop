@@ -22,7 +22,7 @@ export default function FaqPage() {
           <h1 className="mt-4 font-display text-6xl leading-[0.95] md:text-8xl">
             Have <span className="italic text-sand">questions?</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-foam/75">Everything about delivery, pricing and the deposit hold. Can&apos;t find it? Message us on WhatsApp.</p>
+          <p className="mt-6 max-w-xl text-lg text-foam/75">Delivery, pricing, the deposit hold, all of it. Still scratching your head? Ping us on WhatsApp.</p>
         </div>
       </section>
 
@@ -37,7 +37,7 @@ export default function FaqPage() {
               ["Longboards", `${idrShort(LONGBOARD_DAY_RATE_IDR)} / day, same discounts`],
               ["Deposit hold", idr(DEPOSIT_IDR)],
               ["Deposit hold with a longboard", idr(LONGBOARD_DEPOSIT_IDR)],
-              ["Delivery and collection", "Included"],
+              ["Delivery and collection", "On us"],
             ].map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-4 py-4">
                 <dt className="text-ink/60">{k}</dt>

@@ -48,7 +48,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid to high",
     level: "All levels",
     description:
-      "The closest wave to town. A collection of peaks over reef and sand that stays friendly on small days. It's a perfect first session while you get your arms back.",
+      "The closest wave to town. A bunch of peaks over reef and sand that stay friendly on small days. Perfect first sesh while you get your paddle arms back.",
     photo: {
       src: unsplash("1660020214290-800d5775a867"),
       alt: "Aerial view of a rocky headland and reef breaks near Kuta, Lombok",
@@ -68,7 +68,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid to high",
     level: "All levels",
     description:
-      "A wide, sheltered bay just east of Kuta. On small, clean days the waves peel softly along the reef edges, which makes it one of the best longboard spots in the area.",
+      "A wide, sheltered bay just east of Kuta. On small, clean days the waves peel softly along the reef edges, which makes it one of the best log spots around.",
     photo: {
       src: unsplash("1686642360935-26c4135dfd30"),
       alt: "Aerial view of a surfer paddling over clear turquoise water by a sandy beach in Lombok",
@@ -87,7 +87,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid to high",
     level: "Beginner to intermediate",
     description:
-      "Tucked inside Gerupuk bay, this soft right breaks consistently when other spots are too small. Grab a boat from the village and it's a short ride out.",
+      "Tucked inside Gerupuk bay, this soft right keeps breaking when everywhere else has gone flat. Grab a boat from the village and you're there in no time.",
     photo: {
       src: unsplash("1686641954741-7722f5385996"),
       alt: "Traditional fishing boat in a calm turquoise bay in south Lombok",
@@ -106,7 +106,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid",
     level: "Intermediate to advanced",
     description:
-      "The outer reefs at the mouth of the bay pick up more swell and have more push. Long walls give room for a full repertoire.",
+      "The outer reefs at the mouth of the bay pick up more swell and have more punch. Long walls give you room to throw the whole bag of tricks.",
     photo: {
       src: unsplash("1728042743576-2449a6165427"),
       alt: "Aerial view of a surfer on a reef wave in Lombok",
@@ -125,7 +125,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid to high",
     level: "Intermediate",
     description:
-      "A long, forgiving right deeper in the bay. On its day it's a great place to log waves on a fuller board.",
+      "A long, forgiving right deeper in the bay. On its day it's a great place to rack up waves on a fuller board.",
     photo: {
       src: unsplash("1669330695270-8d92180dd768"),
       alt: "Surfers waiting for a set below green hills in south Lombok",
@@ -145,7 +145,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid to high",
     level: "Advanced",
     description:
-      "One of the best waves around Kuta. The left can barrel on a solid swell. Watch the reef and the rip in the channel.",
+      "One of the best waves around Kuta. The left can barrel on a solid swell, so bring your tube stance. Mind the reef and the rip in the channel.",
     photo: {
       src: unsplash("1728042743437-836c319bd098"),
       alt: "Heavy whitewater from a powerful wave breaking over reef in Lombok",
@@ -183,7 +183,7 @@ export const SPOTS: Spot[] = [
     tide: "Mid to high",
     level: "Inside: intermediate. Outside: advanced",
     description:
-      "Across the bay on the east side. Inside is a playful left and right, and on mellow days it's a lovely longboard wave. Outside turns into a heavy, long right on a big swell.",
+      "Across the bay on the east side. Inside is a playful left and right, and on mellow days it's a lovely log wave. Outside turns into a heavy, long right on a big swell.",
     photo: {
       src: unsplash("1735637042701-5ef24abee944"),
       alt: "Aerial view of a peninsula and sheltered bays on the Lombok coast",
@@ -202,7 +202,7 @@ export const SPOTS: Spot[] = [
     tide: "Low to mid, rising",
     level: "Expert",
     description:
-      "One of the longest barrels on the planet when it's on. It's a serious, shallow reef, and we'll drop a step-up to your villa before the mission.",
+      "One of the longest barrels on the planet when it's on. It's a serious, shallow reef, so we'll drop a step-up at your villa before you make the mission.",
     photo: {
       src: unsplash("1610944374019-3d52a51d6e7a"),
       alt: "Surfer silhouetted on the rocks at sunset in Lombok",

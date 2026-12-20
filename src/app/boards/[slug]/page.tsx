@@ -64,7 +64,7 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
             ))}
           </div>
 
-          <h2 className="mt-8 text-sm font-semibold">Where it shines around Lombok</h2>
+          <h2 className="mt-8 text-sm font-semibold">Where it goes off around Lombok</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {board.waves.map((w) => {
               const s = getSpot(w);

@@ -14,7 +14,7 @@ export function HaveQuestions({ tone = "ink", className = "" }: { tone?: "ink" |
         Have <span className="italic text-sand">questions?</span>
       </h2>
       <div className="relative flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-8">
-        <p className="max-w-xs text-foam/75">Delivery areas, the deposit hold, fins, swaps and cancellations. It&apos;s all in our FAQs.</p>
+        <p className="max-w-xs text-foam/75">Where we deliver, how the deposit works, fins, swaps, cancellations. We&apos;ve got answers.</p>
         <span className="btn btn-sun shrink-0">View FAQs <Arrow /></span>
       </div>
     </Link>

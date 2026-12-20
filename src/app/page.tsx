@@ -2,6 +2,9 @@ import Link from "next/link";
 import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { SPOTS } from "@/lib/spots";
 import { BoardCard } from "@/components/BoardCard";
+import { Arrow } from "@/components/Arrow";
+import { HaveQuestions } from "@/components/HaveQuestions";
+import { FAQ } from "@/lib/faq";
 import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WEEK_DAY_RATE_IDR } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
 
@@ -20,16 +23,16 @@ export default function Home() {
         <div className="absolute -bottom-52 left-10 h-[28rem] w-[28rem] rounded-full bg-sun/20 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 pt-16 md:grid-cols-[1.15fr_1fr] md:px-8 md:pb-28 md:pt-24">
           <div>
-            <p className="eyebrow text-sand/70">Kuta · Lombok · Premium board delivery</p>
-            <h1 className="mt-6 font-display text-6xl leading-[0.95] md:text-8xl">
+            <p className="eyebrow text-sand/70" data-reveal>Kuta · Lombok · Premium board delivery</p>
+            <h1 className="mt-6 font-display text-6xl leading-[0.95] md:text-8xl" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
               Your quiver,<br />
               <span className="italic text-sand">delivered.</span>
             </h1>
-            <p className="mt-8 max-w-lg text-lg leading-relaxed text-foam/75">
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-foam/75" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
               Hand-picked shortboards from Pyzel, Lost, Channel Islands, JS and Haydenshapes. Pick your boards and a time. We drop them at your villa, wax and fins ready, and collect them when you&apos;re done.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/book" className="btn btn-sun">Book a board</Link>
+            <div className="mt-10 flex flex-wrap gap-3" data-reveal style={{ "--d": 3 } as React.CSSProperties}>
+              <Link href="/book" className="btn btn-sun">Book a board <Arrow /></Link>
               <Link href="/boards" className="btn btn-ghost text-foam">Explore the quiver</Link>
             </div>
             <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 text-sm">
@@ -38,12 +41,12 @@ export default function Home() {
               <div><dt className="text-foam/50">Delivery</dt><dd className="mt-1 font-display text-2xl">Included</dd></div>
             </dl>
           </div>
-          <div className="relative mx-auto flex h-[30rem] w-full max-w-md items-end justify-center md:h-[38rem]">
+          <div className="fan relative mx-auto flex h-[30rem] w-full max-w-md items-end justify-center md:h-[38rem]">
             {HERO.map((b, i) => (
               <div
                 key={b.slug}
                 className="absolute bottom-0 h-full"
-                style={{ transform: `translateX(${(i - 1) * 46}%) rotate(${(i - 1) * 14}deg)`, transformOrigin: "50% 100%" }}
+                style={{ "--i": i - 1 } as React.CSSProperties}
               >
                 {/* Transparent cut-outs in /public/hero, so the boards sit straight on the dark hero. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -60,18 +63,28 @@ export default function Home() {
 
       {/* How it works */}
       <section id="how" className="mx-auto max-w-7xl px-5 py-24 md:px-8">
-        <p className="eyebrow text-reef">How it works</p>
-        <h2 className="mt-3 max-w-2xl font-display text-5xl leading-tight">Concierge board rental. Zero hassle.</h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <p className="eyebrow text-reef" data-reveal>How it works</p>
+        <h2 className="mt-3 max-w-2xl font-display text-5xl leading-tight" data-reveal>Concierge board rental. Zero hassle.</h2>
+        <div className="expand-grid mt-14 grid gap-6 md:grid-cols-3">
           {[
-            ["01", "Choose your boards", "Browse the quiver, filter by wave and volume, and pick up to four boards per booking."],
-            ["02", "Choose your delivery time", "Tell us where, and pick a one-hour window: mornings 8–11am or evenings 4–7pm. We deliver to your villa, homestay or hotel anywhere around Kuta."],
-            ["03", "Surf. We collect.", "We'll WhatsApp you before drop-off and pick-up so nobody waits. Leave the boards, and we'll handle the rest."],
-          ].map(([n, t, d]) => (
-            <div key={n} className="rounded-3xl bg-sand/50 p-8 ring-1 ring-black/5">
-              <span className="font-display text-5xl text-sun">{n}</span>
-              <h3 className="mt-6 text-xl font-semibold">{t}</h3>
-              <p className="mt-3 leading-relaxed text-ink/70">{d}</p>
+            ["01", "Choose your boards", "Browse the quiver, filter by wave and volume, and pick up to four boards per booking.", "/how/choose.jpg", "Premium shortboards lined up on a wooden wall rack"],
+            ["02", "Choose your delivery time", "Tell us where, and pick a one-hour window: mornings 8–11am or evenings 4–7pm. We deliver to your villa, homestay or hotel anywhere around Kuta.", "/how/deliver.jpg", "Scooter rider carrying a surfboard down a jungle road"],
+            ["03", "Surf. We collect.", "We'll WhatsApp you before drop-off and pick-up so nobody waits. Leave the boards, and we'll handle the rest.", "/how/surf.jpg", "Surfer carving a turn on a blue reef wave"],
+          ].map(([n, t, d, img, alt], i) => (
+            <div key={n} data-reveal style={{ "--d": i } as React.CSSProperties}>
+            <div className="lift group h-full overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5">
+              {/* Fixed height (not aspect ratio) so the card can widen on hover without the page jumping. */}
+              <div className="relative h-64 overflow-hidden md:h-72">
+                {/* Unsplash photos (free licence), cropped to 1000x800 in /public/how. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img} alt={alt} loading="lazy" className="zoom-img h-full w-full object-cover" />
+                <span className="absolute bottom-4 left-4 rounded-2xl bg-sun px-4 py-2 font-display text-3xl leading-none text-white shadow-lg transition duration-500 group-hover:-rotate-6 group-hover:scale-110">{n}</span>
+              </div>
+              <div className="p-8">
+                <h3 className="text-xl font-semibold">{t}</h3>
+                <p className="mt-3 leading-relaxed text-ink/70">{d}</p>
+              </div>
+            </div>
             </div>
           ))}
         </div>
@@ -85,16 +98,16 @@ export default function Home() {
               <p className="eyebrow text-reef">The quiver</p>
               <h2 className="mt-3 font-display text-5xl leading-tight">A board for every Lombok day.</h2>
             </div>
-            <Link href="/boards" className="btn btn-primary">See all {BOARDS.length} boards</Link>
+            <Link href="/boards" className="btn btn-primary">See all {BOARDS.length} boards <Arrow /></Link>
           </div>
           {CATEGORIES.map((cat) => (
-            <div key={cat} className="mt-16">
+            <div key={cat} className="mt-16" data-reveal>
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
                 <h3 className="font-display text-3xl">{CATEGORY_LABEL[cat]}</h3>
                 <p className="max-w-xl text-ink/60">{CATEGORY_BLURB[cat]}</p>
               </div>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {BOARDS.filter((b) => b.category === cat).map((b) => <BoardCard key={b.slug} board={b} />)}
+                {BOARDS.filter((b) => b.category === cat).map((b, i) => <BoardCard key={b.slug} board={b} index={i} />)}
               </div>
             </div>
           ))}
@@ -104,23 +117,33 @@ export default function Home() {
       {/* Wave guide teaser */}
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
         <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
-          <div>
+          <div data-reveal>
             <p className="eyebrow text-reef">Wave guide</p>
             <h2 className="mt-3 font-display text-5xl leading-tight">Know the reef before you paddle out.</h2>
             <p className="mt-6 leading-relaxed text-ink/70">
               From the soft rights of Gerupuk to the shallow barrels of Mawi, every spot asks for something different. Our guide matches each wave with the boards that work there, so you always have the right tool.
             </p>
-            <Link href="/waves" className="btn btn-primary mt-8">Open the wave guide</Link>
+            <Link href="/waves" className="btn btn-primary mt-8">Open the wave guide <Arrow /></Link>
           </div>
           <ul className="divide-y divide-black/10 border-y border-black/10">
-            {SPOTS.slice(0, 6).map((s) => (
-              <li key={s.slug}>
+            {SPOTS.slice(0, 6).map((s, i) => (
+              <li key={s.slug} data-reveal style={{ "--d": i } as React.CSSProperties}>
                 <Link href={`/waves#${s.slug}`} className="group flex items-center justify-between gap-6 py-5">
-                  <div>
-                    <p className="font-display text-2xl group-hover:text-sea">{s.name}</p>
-                    <p className="text-sm text-ink/60">{s.wave}</p>
+                  <div className="flex items-center gap-0 transition-all duration-500 group-hover:gap-5">
+                    {/* Spot photo slides open on hover. */}
+                    <span className="block h-16 w-0 shrink-0 overflow-hidden rounded-2xl transition-all duration-500 ease-out group-hover:w-24">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- hot-linked from Unsplash's CDN */}
+                      <img src={s.photo.src} alt="" loading="lazy" className="zoom-img h-full w-24 max-w-none object-cover" />
+                    </span>
+                    <div>
+                      <p className="font-display text-2xl transition-colors group-hover:text-sea">{s.name}</p>
+                      <p className="text-sm text-ink/60">{s.wave}</p>
+                    </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-sand px-3 py-1 text-xs font-medium">{s.level}</span>
+                  <span className="flex shrink-0 items-center gap-3">
+                    <span className="rounded-full bg-sand px-3 py-1 text-xs font-medium transition-colors group-hover:bg-ink group-hover:text-foam">{s.level}</span>
+                    <Arrow className="text-sea" />
+                  </span>
                 </Link>
               </li>
             ))}
@@ -135,18 +158,18 @@ export default function Home() {
             <p className="eyebrow text-sand/60">Simple pricing</p>
             <h2 className="mt-3 font-display text-5xl leading-tight">Per-board pricing. Delivery included.</h2>
             <div className="mt-10 grid grid-cols-2 gap-4">
-              <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
+              <div className="lift rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
                 <p className="text-sm text-foam/60">1–6 days</p>
                 <p className="mt-2 font-display text-4xl">{idrShort(DAY_RATE_IDR)}</p>
                 <p className="text-sm text-foam/60">per board / day</p>
               </div>
-              <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
+              <div className="lift rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
                 <p className="text-sm text-foam/60">7+ days</p>
                 <p className="mt-2 font-display text-4xl">{idrShort(WEEK_DAY_RATE_IDR)}</p>
                 <p className="text-sm text-foam/60">per board / day</p>
               </div>
             </div>
-            <div className="mt-4 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
+            <div className="lift mt-4 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-sm text-foam/60">Longboards, any length of rental</p>
                 <p className="font-display text-3xl">{idrShort(LONGBOARD_DAY_RATE_IDR)}<span className="text-sm text-foam/60"> / day</span></p>
@@ -158,34 +181,27 @@ export default function Home() {
             </p>
           </div>
           <div className="space-y-3">
-            {FAQ.map(([q, a]) => (
-              <details key={q} className="group rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 open:bg-white/10">
+            <p className="eyebrow text-sand/60">Top questions</p>
+            {FAQ.slice(0, 4).map(([q, a]) => (
+              <details key={q} className="faq group rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 transition-colors hover:bg-white/10 open:bg-white/10">
                 <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
                   {q}
-                  <span className="ml-4 text-sand transition group-open:rotate-45">+</span>
+                  <span className="ml-4 text-sand transition duration-300 group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-foam/70">{a}</p>
               </details>
             ))}
           </div>
         </div>
+        <div className="mx-auto mt-16 max-w-7xl px-5 md:px-8" data-reveal>
+          <HaveQuestions tone="sea" />
+        </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 text-center md:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-24 text-center md:px-8" data-reveal>
         <h2 className="font-display text-5xl md:text-6xl">Swell&apos;s coming. <span className="italic">Get your board.</span></h2>
-        <Link href="/book" className="btn btn-sun mt-10">Book a board</Link>
+        <Link href="/book" className="btn btn-sun mt-10">Book a board <Arrow /></Link>
       </section>
     </>
   );
 }
-
-const FAQ: [string, string][] = [
-  ["Where do you deliver?", "Anywhere around Kuta Lombok, including Kuta town, Seger, Gerupuk, Mawun, Selong Belanak and Tanjung Aan. Further out (Ekas, Desert Point)? Message us and we'll make it work."],
-  ["How does the deposit work?", `We place a ${idr(DEPOSIT_IDR)} hold on the card you booked with the day before drop-off. It's not a charge. It's released as soon as we collect your boards in good shape. Dings beyond normal wear are deducted at repair cost.`],
-  ["Is the deposit different for longboards?", `Yes. Longboards are bigger and cost more to repair or replace, so a booking that includes a longboard has a ${idr(LONGBOARD_DEPOSIT_IDR)} hold instead of ${idr(DEPOSIT_IDR)}. It's still one hold per booking, placed and released the same way. Longboards rent at ${idrShort(LONGBOARD_DAY_RATE_IDR)} a day.`],
-  ["What comes with the board?", "Every board arrives waxed, with a leash and your choice of fins. Pick from our FCS II and Futures sets when you book, or leave it to us. Board bags and roof pads are available on request."],
-  ["Can't find a board that works for you?", "Message us on WhatsApp or email support@quiverdrop.com with your height, weight, the boards you ride at home and the waves you're after. We'll suggest the best fit from the quiver, or try to source something that works for you."],
-  ["Can I swap boards mid-rental?", "Yes. If the swell jumps, message us on WhatsApp and we'll swap in a step-up, subject to availability."],
-  ["What if I'm not home at drop-off?", "We send a WhatsApp reminder before each drop-off and pick-up. Leave the boards with your villa staff, or let us know a safe spot."],
-  ["Cancellation policy", "Free cancellation up to 48 hours before drop-off. After that the first day is non-refundable."],
-];

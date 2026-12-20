@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL } from "@/lib/boards";
 import { BoardCard } from "@/components/BoardCard";
+import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
+import { whatsappLink } from "@/lib/config";
 
 export const metadata: Metadata = { title: "The Quiver" };
 
@@ -33,7 +35,29 @@ export default function BoardsPage() {
           </div>
         </section>
       ))}
-      <HaveQuestions className="mt-24" />
+
+      <section className="mt-24 flex flex-col gap-6 rounded-[2rem] bg-ink p-8 text-foam md:flex-row md:items-center md:justify-between md:p-12">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-4xl leading-tight">Can&apos;t find a board that works for you?</h2>
+          <p className="mt-3 text-foam/70">
+            Tell us your height, weight, what you ride at home and the waves you&apos;re after. We&apos;ll help you pick the right board from the quiver, or try to find something that fits.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">
+          <a
+            href={whatsappLink("Hi Quiverdrop! I can't find the right board in the quiver. Can you help?")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sun"
+          >
+            Message us on WhatsApp <Arrow />
+          </a>
+          <a href="mailto:support@quiverdrop.com" className="text-center text-sm text-foam/70 underline hover:text-foam">
+            or email support@quiverdrop.com
+          </a>
+        </div>
+      </section>
+      <HaveQuestions tone="sea" className="mt-6" />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { SPOTS } from "@/lib/spots";
-import { BoardCard } from "@/components/BoardCard";
+import { BoardSlider } from "@/components/BoardSlider";
 import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
 import { FAQ } from "@/lib/faq";
@@ -107,9 +107,7 @@ export default function Home() {
                 <h3 className="font-display text-3xl">{CATEGORY_LABEL[cat]}</h3>
                 <p className="max-w-xl text-ink/60">{CATEGORY_BLURB[cat]}</p>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {BOARDS.filter((b) => b.category === cat).map((b, i) => <BoardCard key={b.slug} board={b} index={i} />)}
-              </div>
+              <BoardSlider boards={BOARDS.filter((b) => b.category === cat)} label={CATEGORY_LABEL[cat]} />
             </div>
           ))}
         </div>

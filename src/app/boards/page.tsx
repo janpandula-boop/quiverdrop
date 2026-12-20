@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BOARDS, CATEGORIES, CATEGORY_BLURB, CATEGORY_LABEL } from "@/lib/boards";
-import { BoardCard } from "@/components/BoardCard";
+import { BoardSlider } from "@/components/BoardSlider";
 import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
 import { whatsappLink } from "@/lib/config";
@@ -27,11 +27,11 @@ export default function BoardsPage() {
         ))}
       </nav>
       {CATEGORIES.map((cat) => (
-        <section key={cat} id={cat} className="scroll-mt-24 pt-16">
+        <section key={cat} id={cat} className="scroll-mt-24 pt-12">
           <h2 className="font-display text-4xl">{CATEGORY_LABEL[cat]}</h2>
           <p className="mt-2 max-w-xl text-ink/60">{CATEGORY_BLURB[cat]}</p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {BOARDS.filter((b) => b.category === cat).map((b, i) => <BoardCard key={b.slug} board={b} index={i} />)}
+          <div className="mt-5">
+            <BoardSlider boards={BOARDS.filter((b) => b.category === cat)} label={CATEGORY_LABEL[cat]} />
           </div>
         </section>
       ))}

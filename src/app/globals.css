@@ -102,3 +102,7 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
   html.js [data-reveal] { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Horizontal sliders (quiver rows): scroll without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

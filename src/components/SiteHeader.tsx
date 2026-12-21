@@ -9,10 +9,10 @@ export function SiteHeader() {
           <span className="font-display text-2xl leading-none">Quiverdrop</span>
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium text-ink/80 md:flex">
-          <Link href="/boards" className="hover:text-ink">The Quiver</Link>
-          <Link href="/waves" className="hover:text-ink">Wave Guide</Link>
-          <Link href="/#how" className="hover:text-ink">How it works</Link>
-          <Link href="/#faq" className="hover:text-ink">FAQ</Link>
+          <Link href="/boards" className="link-draw hover:text-ink">The Quiver</Link>
+          <Link href="/waves" className="link-draw hover:text-ink">Wave Guide</Link>
+          <Link href="/#how" className="link-draw hover:text-ink">How it works</Link>
+          <Link href="/faq" className="link-draw hover:text-ink">FAQ</Link>
         </nav>
         <Link href="/book" className="btn btn-primary !py-2.5 !px-5 text-sm">Book a board</Link>
       </div>

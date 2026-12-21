@@ -12,7 +12,7 @@ export function SiteFooter() {
             <span className="font-display text-2xl">Quiverdrop</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            Premium shortboards delivered to your door in Kuta, Lombok, and collected when you&apos;re done. No board bags, no airline fees, no compromises.
+            Premium shortboards dropped at your door in Kuta, Lombok, and picked up when you&apos;re done. No board bags, no airline fees, no dramas.
           </p>
         </div>
         <div className="text-sm">
@@ -21,6 +21,7 @@ export function SiteFooter() {
             <li><Link href="/boards" className="hover:text-foam">The Quiver</Link></li>
             <li><Link href="/waves" className="hover:text-foam">Wave Guide</Link></li>
             <li><Link href="/book" className="hover:text-foam">Book</Link></li>
+            <li><Link href="/faq" className="hover:text-foam">FAQ</Link></li>
             <li><Link href="/terms" className="hover:text-foam">Rental terms</Link></li>
             <li><Link href="/privacy" className="hover:text-foam">Privacy policy</Link></li>
           </ul>
@@ -31,7 +32,7 @@ export function SiteFooter() {
             <li>WhatsApp: <a href={whatsappLink("Hi Quiverdrop! I'd like to rent a surfboard in Kuta Lombok.")} target="_blank" rel="noopener noreferrer" className="underline hover:text-foam">{WHATSAPP_DISPLAY}</a></li>
             <li><a href="mailto:support@quiverdrop.com" className="hover:text-foam">support@quiverdrop.com</a></li>
             <li>Kuta, Lombok Tengah, NTB</li>
-            <li>Drop-offs 06:00–18:00 WITA</li>
+            <li>Deliveries 8–11am &amp; 4–7pm WITA</li>
           </ul>
           <div className="mt-5 flex items-center gap-3">
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Quiverdrop on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-white/20 transition hover:bg-white/10 hover:text-foam">

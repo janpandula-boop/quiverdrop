@@ -6,7 +6,7 @@ import { TERMS_VERSION } from "@/lib/terms";
 import { stripe, toStripeIdr } from "@/lib/stripe";
 import { findUnit } from "@/lib/boards";
 import { localToDate, rentalDays, pricePerBoard, depositFor } from "@/lib/pricing";
-import { MAX_BOARDS_PER_BOOKING, PENDING_HOLD_MINUTES, siteUrl } from "@/lib/config";
+import { MAX_BOARDS_PER_BOOKING, PENDING_HOLD_MINUTES, TIME_SLOTS, siteUrl } from "@/lib/config";
 import { makeRef } from "@/lib/bookings";
 import { idr } from "@/lib/format";
 
@@ -14,10 +14,10 @@ const Body = z.object({
   units: z.array(z.string()).min(1).max(MAX_BOARDS_PER_BOOKING),
   fins: z.record(z.string(), z.string()).optional(), // unitId -> finSetId ("" = no preference)
   dropoffDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  dropoffTime: z.string().regex(/^\d{2}:\d{2}$/),
+  dropoffTime: z.string().refine((t) => TIME_SLOTS.includes(t), "Pick a delivery window: 8–11am or 4–7pm."),
   dropoffAddress: z.string().min(3).max(300),
   pickupDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  pickupTime: z.string().regex(/^\d{2}:\d{2}$/),
+  pickupTime: z.string().refine((t) => TIME_SLOTS.includes(t), "Pick a collection window: 8–11am or 4–7pm."),
   pickupAddress: z.string().min(3).max(300),
   name: z.string().min(2).max(100),
   email: z.email(),

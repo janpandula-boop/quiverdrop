@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-4 md:px-8">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 text-foam">
-            <Logo />
+            <Logo tone="dark" />
             <span className="font-display text-2xl">Quiverdrop</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed">

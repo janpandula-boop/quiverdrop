@@ -5,6 +5,7 @@ import { BoardSlider } from "@/components/BoardSlider";
 import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
 import { FAQ } from "@/lib/faq";
+import { SurfForecast } from "@/components/SurfForecast";
 import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
 import { dayRate } from "@/lib/pricing";
 import { idr, idrShort } from "@/lib/format";
@@ -61,6 +62,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Next 7 days of swell */}
+      <SurfForecast />
 
       {/* How it works */}
       <section id="how" className="mx-auto max-w-7xl px-5 py-24 md:px-8">

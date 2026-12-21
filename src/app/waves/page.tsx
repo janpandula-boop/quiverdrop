@@ -4,6 +4,7 @@ import { SPOTS, WAVE_GUIDE_HERO, type SpotPhoto } from "@/lib/spots";
 import { boardsForSpot } from "@/lib/boards";
 import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
+import { SurfForecast } from "@/components/SurfForecast";
 
 export const metadata: Metadata = {
   title: "Wave Guide",
@@ -54,6 +55,8 @@ export default function WavesPage() {
           </div>
         </div>
       </section>
+
+      <SurfForecast link={false} />
 
       <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
         <div className="space-y-10">

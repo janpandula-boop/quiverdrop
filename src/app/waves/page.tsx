@@ -4,6 +4,7 @@ import { SPOTS, WAVE_GUIDE_HERO, type SpotPhoto } from "@/lib/spots";
 import { boardsForSpot } from "@/lib/boards";
 import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
+import { ForecastTable } from "@/components/ForecastTable";
 
 export const metadata: Metadata = {
   title: "Wave Guide",
@@ -48,12 +49,15 @@ export default function WavesPage() {
             Dry season (May–October) brings the most consistent swell and morning offshores. Wet season brings smaller, cleaner days: prime groveler season. Either way, chat to the locals, wait your turn and respect the lineup.
           </p>
           <div className="mt-10 flex flex-wrap gap-2">
+            <a href="#forecast" className="rounded-full bg-sun px-4 py-2 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5">7-day forecast</a>
             {SPOTS.map((s) => (
               <a key={s.slug} href={`#${s.slug}`} className="rounded-full bg-white/10 px-4 py-2 text-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white/25">{s.name}</a>
             ))}
           </div>
         </div>
       </section>
+
+      <ForecastTable />
 
       <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
         <div className="space-y-10">

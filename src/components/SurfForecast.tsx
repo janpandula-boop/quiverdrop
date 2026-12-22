@@ -17,7 +17,7 @@ export async function SurfForecastBar() {
       title="Rough face heights at exposed breaks, from NOAA's WaveWatch III swell model. Refreshed every 6 hours. Sheltered spots run smaller."
     >
       <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto whitespace-nowrap px-5 py-1.5 text-xs md:px-8 [scrollbar-width:none]">
-        <Link href="/waves" className="shrink-0 font-medium uppercase tracking-[0.18em] text-sand/80 hover:text-sand">
+        <Link href="/waves#forecast" className="shrink-0 font-medium uppercase tracking-[0.18em] text-sand/80 hover:text-sand">
           Surf this week
         </Link>
         <ol className="flex items-center gap-4 md:flex-1 md:justify-between">

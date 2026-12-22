@@ -15,12 +15,13 @@ export function BoardCard({ board, index = 0 }: { board: Board; index?: number }
         href={`/boards/${board.slug}`}
         className="lift group relative flex h-full flex-col overflow-hidden rounded-3xl bg-sand/60 ring-1 ring-black/5 hover:bg-sand"
       >
-        <div className="relative flex h-80 items-center justify-center overflow-hidden bg-gradient-to-b from-sand to-foam/40 px-10 pt-6">
+        <div className="relative flex h-80 items-center justify-center overflow-hidden bg-gradient-to-b from-sand to-foam/40 px-10 py-5">
           {/* Soft glow that swells behind the board on hover. */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 scale-50 rounded-full bg-white/70 opacity-0 blur-2xl transition duration-700 group-hover:scale-100 group-hover:opacity-100" />
           <BoardImage
             board={board}
-            className="relative h-full w-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.09]"
+            fit
+            className="relative h-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.09]"
             artClassName="relative h-full w-auto transition duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.06]"
           />
           {spots.length > 0 && (

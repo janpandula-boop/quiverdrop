@@ -28,8 +28,12 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
     <>
       <TrackBoardView item={{ item_id: board.slug, item_name: `${board.brand} ${board.model}`, item_brand: board.brand, item_category: CATEGORY_LABEL[board.category], price: board.category === "longboard" ? LONGBOARD_DAY_RATE_IDR : DAY_RATE_IDR }} />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-[1fr_1.1fr] md:px-8">
-        <div className="flex items-center justify-center rounded-[2rem] bg-sand/60 p-10 ring-1 ring-black/5">
-          <BoardImage board={board} className="h-[34rem] w-full" artClassName="h-[34rem] w-auto" />
+        <div className="flex flex-col items-center justify-center rounded-[2rem] bg-sand/60 p-6 ring-1 ring-black/5 sm:p-10">
+          <div className={`grid w-full justify-items-center gap-4 ${board.photo?.bottomSrc ? "grid-cols-2" : ""}`}>
+            <BoardImage board={board} className="h-[34rem] w-full" artClassName="h-[34rem] w-auto" />
+            {board.photo?.bottomSrc && <BoardImage board={board} side="bottom" className="h-[34rem] w-full" />}
+          </div>
+          {board.photo?.caption && <p className="mt-6 text-center text-xs text-ink/60">{board.photo.caption}</p>}
         </div>
         <div>
           <Link href="/boards" className="text-sm text-ink/60 hover:text-ink">← The quiver</Link>

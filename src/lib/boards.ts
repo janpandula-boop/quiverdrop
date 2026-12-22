@@ -35,6 +35,9 @@ export type Board = {
     src: string;
     sourceUrl: string; // page the image came from (for licensing records)
     note?: string; // e.g. "shows the Carbonyx construction"
+    cutout?: boolean; // transparent cut-out: skip the white-background blend and add a soft shadow
+    bottomSrc?: string; // bottom of the same board, shown next to the deck on the board page
+    caption?: string; // shown under the photo on the board page
   };
 };
 
@@ -156,6 +159,30 @@ export const BOARDS: Board[] = [
     photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/Gremlin_Front.png", sourceUrl: "https://pyzelsurfboards.com/pages/board-model/gremlin" },
   },
   {
+    slug: "ci-fishbeard",
+    brand: "Channel Islands",
+    model: "FishBeard",
+    category: "groveler",
+    tagline: "A fish that likes to fight",
+    description:
+      "A performance twin keel fish with proper '80s fluoro logos. Fast and easy when you're trimming off the middle, then step back on the tail and it digs in and pivots. All the glide of a fish, with a bit more bite.",
+    fins: "Twin keel",
+    finSystem: "twin",
+    waves: ["seger", "gerupuk-inside", "don-don", "ekas"],
+    conditions: "2–5 ft, soft to clean",
+    rider: "Intermediate to advanced",
+    sizes: [{ unitId: "fishbeard-509", length: `5'9"`, dims: `19 5/8 x 2 1/2`, volume: 30.7 }],
+    shape: { width: 0.36, tail: "swallow", nose: "point" },
+    color: "#F2EDE4",
+    photo: {
+      src: "/boards/ci-fishbeard.webp",
+      bottomSrc: "/boards/ci-fishbeard-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride. We tidied the old wax out of the photo.",
+    },
+  },
+  {
     slug: "pyzel-phantom",
     brand: "Pyzel",
     model: "Phantom",
@@ -222,6 +249,54 @@ export const BOARDS: Board[] = [
     photo: { src: "https://cdn.shopify.com/s/files/1/0406/8205/files/HYPTOKRYPTO-CLEAR-PU-1.jpg", sourceUrl: "https://www.haydenshapes.com/products/hypto-krypto-pu-3-fin" },
   },
   {
+    slug: "christenson-lane-splitter",
+    brand: "Christenson",
+    model: "Lane Splitter",
+    category: "everyday",
+    tagline: "Twin fin, full throttle",
+    description:
+      "Chris Christenson's go-fast twin. It skates through mushy high-tide sections and still holds its line when the reef starts to drain. Black rails, skull on the deck, zero interest in going slow. Ride it a few inches shorter than you are tall.",
+    fins: "Twin fin",
+    finSystem: "twin",
+    waves: ["gerupuk-inside", "gerupuk-outside", "ekas", "air-guling"],
+    conditions: "2–6 ft, mush to hollow",
+    rider: "Intermediate to advanced",
+    sizes: [{ unitId: "lanesplitter-507", length: `5'7"`, dims: `19 5/8 x 2 1/2`, volume: 29.7 }],
+    shape: { width: 0.35, tail: "round", nose: "point" },
+    color: "#1F2A33",
+    photo: {
+      src: "/boards/christenson-lane-splitter.webp",
+      bottomSrc: "/boards/christenson-lane-splitter-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride.",
+    },
+  },
+  {
+    slug: "sharp-eye-inferno-ft",
+    brand: "Sharp Eye",
+    model: "Inferno FT",
+    category: "everyday",
+    tagline: "Filipe Toledo's speed machine",
+    description:
+      "Filipe Toledo's pro model, set up as a quad. A single concave running into a deep double makes it stupidly quick down the line, and it's happy in a big range of waves. Point it at a long wall and hang on.",
+    fins: "Quad",
+    finSystem: "quad",
+    waves: ["gerupuk-outside", "mawi", "ekas"],
+    conditions: "2–6 ft, average to firing",
+    rider: "Advanced",
+    sizes: [{ unitId: "infernoft-511", length: `5'11"`, dims: `20 x 2 5/8`, volume: 32.65 }],
+    shape: { width: 0.31, tail: "swallow", nose: "point" },
+    color: "#F2EDE4",
+    photo: {
+      src: "/boards/sharp-eye-inferno-ft.webp",
+      bottomSrc: "/boards/sharp-eye-inferno-ft-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride. We tidied the old wax out of the photo.",
+    },
+  },
+  {
     slug: "pyzel-ghost",
     brand: "Pyzel",
     model: "Ghost",
@@ -286,6 +361,30 @@ export const BOARDS: Board[] = [
     shape: { width: 0.29, tail: "round", nose: "point" },
     color: "#B8C9D6",
     photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/lost-driver-3-0-squash-pu-clear-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/driver-3-0-squash/" },
+  },
+  {
+    slug: "pyzel-mini-padillac",
+    brand: "Pyzel",
+    model: "Mini Padillac",
+    category: "indo",
+    tagline: "The step-up that paddles itself",
+    description:
+      "A step-up with extra foam where you need it, so you're in early and set before the drop goes vertical. The swallow tail keeps it loose enough for proper turns. When Mawi's got some size and you'd like to actually make it, grab this one.",
+    fins: "Thruster, quad or 5-fin",
+    finSystem: "futures",
+    waves: ["mawi", "ekas", "desert-point"],
+    conditions: "4–10 ft, steep and powerful",
+    rider: "Intermediate to advanced",
+    sizes: [{ unitId: "minipadillac-600", length: `6'0"`, dims: `19 x 2 5/8`, volume: 30.2 }],
+    shape: { width: 0.29, tail: "swallow", nose: "point" },
+    color: "#F2EDE4",
+    photo: {
+      src: "/boards/pyzel-mini-padillac.webp",
+      bottomSrc: "/boards/pyzel-mini-padillac-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride. We tidied the old wax out of the photo.",
+    },
   },
   {
     slug: "native-noserider",

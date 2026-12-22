@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Board } from "@/lib/boards";
 import { CATEGORY_LABEL } from "@/lib/boards";
-import { FIN_SETS, FIN_SYSTEM_LABEL } from "@/lib/fins";
+import { FIN_SETS, FIN_SYSTEM_LABEL, FITTED_FINS } from "@/lib/fins";
 import { trackAddBoard, trackBeginCheckout } from "@/lib/analytics";
 import { baseDayRate, dayRate, depositFor, discountPct } from "@/lib/pricing";
 
@@ -193,7 +193,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                 </div>
                 {!FIN_SETS.some((f) => f.system === b.finSystem) && b.sizes.some((s) => selected.includes(s.unitId)) && (
                   <p className="mt-4 border-t border-black/5 pt-4 text-xs text-ink/60">
-                    Comes with its single fin fitted, included free.
+                    Comes with {FITTED_FINS[b.finSystem] ?? "fins"} fitted, included free.
                   </p>
                 )}
                 {b.sizes.filter((s) => selected.includes(s.unitId) && FIN_SETS.some((f) => f.system === b.finSystem)).map((s) => (

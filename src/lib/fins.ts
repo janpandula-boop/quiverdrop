@@ -1,12 +1,21 @@
 // Fin sets in stock. Each set is one physical item that bookings reserve.
 // Images are cropped from Jan's own photos (public/fins).
 
-export type FinSystem = "fcs2" | "futures" | "single";
+export type FinSystem = "fcs2" | "futures" | "single" | "twin" | "quad";
 
 export const FIN_SYSTEM_LABEL: Record<FinSystem, string> = {
   fcs2: "FCS II",
   futures: "Futures",
   single: "Single fin box",
+  twin: "Twin fin boxes",
+  quad: "Quad fin boxes",
+};
+
+// Boards whose boxes none of the thruster sets below fit: they go out with their own fins.
+export const FITTED_FINS: Partial<Record<FinSystem, string>> = {
+  single: "its single fin",
+  twin: "its own twin fins",
+  quad: "a quad set",
 };
 
 export type FinSet = {

@@ -198,7 +198,8 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                 <div className="relative mx-5 mt-4 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-sand to-foam/40 px-6 py-4 ring-1 ring-black/5">
                   <BoardImage
                     board={b}
-                    className="h-full w-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.06]"
+                    fit
+                    className="h-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.06]"
                     artClassName="h-full w-auto transition duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.05]"
                   />
                   {inQuiver && <span className="absolute right-3 top-3 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-foam">In your quiver</span>}

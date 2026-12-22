@@ -78,7 +78,7 @@ export const BOARDS: Board[] = [
       bottomSrc: "/boards/ci-fishbeard-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
-      caption: "The actual board you'll ride. We tidied the old wax out of the photo.",
+      caption: "The actual board you'll ride",
     },
   },
   {
@@ -102,7 +102,7 @@ export const BOARDS: Board[] = [
       bottomSrc: "/boards/christenson-lane-splitter-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
-      caption: "The actual board you'll ride.",
+      caption: "The actual board you'll ride",
     },
   },
   {
@@ -126,7 +126,7 @@ export const BOARDS: Board[] = [
       bottomSrc: "/boards/sharp-eye-inferno-ft-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
-      caption: "The actual board you'll ride. We tidied the old wax out of the photo.",
+      caption: "The actual board you'll ride",
     },
   },
   {
@@ -150,7 +150,7 @@ export const BOARDS: Board[] = [
       bottomSrc: "/boards/pyzel-mini-padillac-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
-      caption: "The actual board you'll ride. We tidied the old wax out of the photo.",
+      caption: "The actual board you'll ride",
     },
   },
   {

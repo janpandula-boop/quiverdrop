@@ -35,6 +35,10 @@ export type Board = {
     src: string;
     sourceUrl: string; // page the image came from (for licensing records)
     note?: string; // e.g. "shows the Carbonyx construction"
+    // Where the deck sits in the file, in pixels: size [w, h], board [x, y, w, h]. Cards crop to it, so
+    // every board comes out the same height whatever white space the brand left around it.
+    frame?: { size: [number, number]; board: [number, number, number, number] };
+    offWhite?: boolean; // background isn't pure white: lift it so no faint box shows on the card
     cutout?: boolean; // transparent cut-out: skip the white-background blend and add a soft shadow
     bottomSrc?: string; // bottom of the same board, shown next to the deck on the board page
     caption?: string; // shown under the photo on the board page
@@ -75,6 +79,7 @@ export const BOARDS: Board[] = [
     color: "#F2EDE4",
     photo: {
       src: "/boards/ci-fishbeard.webp",
+      frame: { size: [451, 1563], board: [5, 5, 441, 1553] },
       bottomSrc: "/boards/ci-fishbeard-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
@@ -99,6 +104,7 @@ export const BOARDS: Board[] = [
     color: "#1F2A33",
     photo: {
       src: "/boards/christenson-lane-splitter.webp",
+      frame: { size: [394, 1367], board: [5, 5, 384, 1358] },
       bottomSrc: "/boards/christenson-lane-splitter-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
@@ -123,6 +129,7 @@ export const BOARDS: Board[] = [
     color: "#F2EDE4",
     photo: {
       src: "/boards/sharp-eye-inferno-ft.webp",
+      frame: { size: [373, 1360], board: [5, 5, 364, 1349] },
       bottomSrc: "/boards/sharp-eye-inferno-ft-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
@@ -147,6 +154,7 @@ export const BOARDS: Board[] = [
     color: "#F2EDE4",
     photo: {
       src: "/boards/pyzel-mini-padillac.webp",
+      frame: { size: [416, 1492], board: [4, 6, 407, 1481] },
       bottomSrc: "/boards/pyzel-mini-padillac-bottom.webp",
       cutout: true,
       sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
@@ -173,7 +181,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.36, tail: "squash", nose: "round" },
     color: "#E8C48A",
-    photo: { src: "https://cdn.shopify.com/s/files/1/1442/7982/products/Rocket-WIDE_top-for-site_9380e51b-487b-48eb-94f0-50211a792c4b.png", sourceUrl: "https://cisurfboards.com/products/rocket-wide" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/1442/7982/products/Rocket-WIDE_top-for-site_9380e51b-487b-48eb-94f0-50211a792c4b.png", frame: { size: [439, 1500], board: [3, 3, 435, 1497] }, sourceUrl: "https://cisurfboards.com/products/rocket-wide" },
   },
   {
     slug: "lost-sub-driver-2",
@@ -195,7 +203,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.34, tail: "squash", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/107-sub-driver-2-0-squash-01-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/sub-driver-2-0/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/107-sub-driver-2-0-squash-01-overview-src-web.webp", frame: { size: [1506, 2048], board: [45, 82, 512, 1889] }, sourceUrl: "https://lostsurfboards.com/surfboards/sub-driver-2-0/" },
   },
   {
     slug: "lost-rnf-96",
@@ -217,7 +225,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.38, tail: "swallow", nose: "round" },
     color: "#9CC3C1",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/10/lost-rnf-96-pu-blue-rail-overview.webp", sourceUrl: "https://lostsurfboards.com/surfboards/rnf-96/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/10/lost-rnf-96-pu-blue-rail-overview.webp", frame: { size: [1076, 1462], board: [15, 58, 400, 1351] }, sourceUrl: "https://lostsurfboards.com/surfboards/rnf-96/" },
   },
   {
     slug: "lost-puddle-jumper",
@@ -235,7 +243,7 @@ export const BOARDS: Board[] = [
     sizes: [{ unitId: "puddlejumper-600", length: `6'0"`, dims: `22 1/4 x 2 13/16`, volume: 42.5 }],
     shape: { width: 0.4, tail: "swallow", nose: "round" },
     color: "#7FB8D6",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/original-puddle-jumper-25-pukas-overview-v2.webp", sourceUrl: "https://lostsurfboards.com/surfboards/original-puddle-jumper-25/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/original-puddle-jumper-25-pukas-overview-v2.webp", frame: { size: [1076, 1462], board: [3, 59, 428, 1350] }, sourceUrl: "https://lostsurfboards.com/surfboards/original-puddle-jumper-25/" },
   },
   {
     slug: "pyzel-gremlin",
@@ -253,7 +261,7 @@ export const BOARDS: Board[] = [
     sizes: [{ unitId: "gremlin-511", length: `5'11"`, dims: `20 5/8 x 2 9/16`, volume: 34.9 }],
     shape: { width: 0.36, tail: "squash", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/Gremlin_Front.png", sourceUrl: "https://pyzelsurfboards.com/pages/board-model/gremlin" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/Gremlin_Front.png", frame: { size: [1366, 1822], board: [422, 6, 522, 1810] }, sourceUrl: "https://pyzelsurfboards.com/pages/board-model/gremlin" },
   },
   {
     slug: "pyzel-phantom",
@@ -275,7 +283,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.31, tail: "squash", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/1634760727654f_f2d1d8cd-9948-4a63-8b6b-8b467e215f3c.png", sourceUrl: "https://pyzelsurfboards.com/products/sb1130628" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/1634760727654f_f2d1d8cd-9948-4a63-8b6b-8b467e215f3c.png", frame: { size: [801, 1000], board: [269, 9, 263, 981] }, sourceUrl: "https://pyzelsurfboards.com/products/sb1130628" },
   },
   {
     slug: "js-monsta-box",
@@ -297,7 +305,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.32, tail: "squash", nose: "point" },
     color: "#2F4858",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0608/8258/3764/files/monstabox-2020-sq-full-jsindustries-surfboards.jpg", sourceUrl: "https://jsindustries.com/products/monsta-box-2020" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0608/8258/3764/files/monstabox-2020-sq-full-jsindustries-surfboards.jpg", frame: { size: [2999, 3000], board: [393, 43, 800, 2925] }, sourceUrl: "https://jsindustries.com/products/monsta-box-2020" },
   },
   {
     slug: "haydenshapes-hypto-krypto",
@@ -319,7 +327,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.37, tail: "round", nose: "round" },
     color: "#D9A07A",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0406/8205/files/HYPTOKRYPTO-CLEAR-PU-1.jpg", sourceUrl: "https://www.haydenshapes.com/products/hypto-krypto-pu-3-fin" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0406/8205/files/HYPTOKRYPTO-CLEAR-PU-1.jpg", frame: { size: [3000, 3000], board: [1128, 168, 773, 2698] }, offWhite: true, sourceUrl: "https://www.haydenshapes.com/products/hypto-krypto-pu-3-fin" },
   },
   {
     slug: "pyzel-ghost",
@@ -341,7 +349,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.27, tail: "pin", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/78995221623b5e_da09e320-6dd0-4408-88ae-6b6bc7d5d16b.jpg", sourceUrl: "https://pyzelsurfboards.com/products/sb1154564" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/78995221623b5e_da09e320-6dd0-4408-88ae-6b6bc7d5d16b.jpg", frame: { size: [1366, 2048], board: [452, 120, 466, 1810] }, sourceUrl: "https://pyzelsurfboards.com/products/sb1154564" },
   },
   {
     slug: "sharp-eye-77",
@@ -363,7 +371,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.29, tail: "squash", nose: "point" },
     color: "#1F2A33",
-    photo: { src: "https://sharpeyesurfboards.com/cdn/shop/products/SE_77_D.jpg", sourceUrl: "https://sharpeyesurfboards.com/products/77" },
+    photo: { src: "https://sharpeyesurfboards.com/cdn/shop/products/SE_77_D.jpg", frame: { size: [2600, 2600], board: [981, 87, 637, 2444] }, offWhite: true, sourceUrl: "https://sharpeyesurfboards.com/products/77" },
   },
   {
     slug: "lost-driver-3",
@@ -385,7 +393,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.29, tail: "round", nose: "point" },
     color: "#B8C9D6",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/lost-driver-3-0-squash-pu-clear-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/driver-3-0-squash/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/lost-driver-3-0-squash-pu-clear-overview-src-web.webp", frame: { size: [1506, 2048], board: [48, 85, 509, 1885] }, sourceUrl: "https://lostsurfboards.com/surfboards/driver-3-0-squash/" },
   },
   {
     slug: "native-noserider",
@@ -404,7 +412,7 @@ export const BOARDS: Board[] = [
     sizes: [{ unitId: "noserider-902", length: `9'2"`, dims: `23 x 3`, volume: 68 }],
     shape: { width: 0.3, tail: "squash", nose: "round" },
     color: "#C9CDA8",
-    photo: { src: "/boards/native-noserider.png", sourceUrl: "Jan's own photo (uploaded 2026-12-20)" },
+    photo: { src: "/boards/native-noserider.png", frame: { size: [668, 1288], board: [206, 47, 244, 1190] }, sourceUrl: "Jan's own photo (uploaded 2026-12-20)" },
   },
 ];
 

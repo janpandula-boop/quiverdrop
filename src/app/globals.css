@@ -4,11 +4,11 @@
   /* Brand palette: "Ekas Teal" (Jan, 2026-12-23). Token names kept so existing classes still work. */
   --color-ink: #003f4f;   /* Deep: petrol, text and dark sections */
   --color-sea: #00797c;   /* Ocean: main brand teal */
-  --color-reef: #3f6b3a;  /* Palm, deep: text-safe green for eyebrows/labels */
-  --color-palm: #8baf7e;  /* Palm, sage: decorative, or text on dark */
+  --color-reef: #1f6b6e;  /* Lagoon, deep: eyebrows/labels (Jan: no green, keep it in the teal family) */
   --color-sand: #e6e2d6;  /* Sand tint for panels */
   --color-foam: #f2f0e9;  /* Pearl: page background, text on dark */
   --color-sun: #b9472f;   /* Pop: terracotta buttons/accents (white text passes) */
+  --color-lagoon: #6fc3be; /* Light teal: "drop" in the wordmark on dark backgrounds */
   --color-coral: #f08a6e; /* Pop, light: accent text on dark backgrounds */
   --color-mist: #8a9c9f;
   --font-sans: var(--font-inter);

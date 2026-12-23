@@ -59,7 +59,7 @@ export function HeroVideo() {
     <>
       <div className="absolute inset-0" aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={HERO_VIDEO.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={HERO_VIDEO.poster} alt="" className="grade absolute inset-0 h-full w-full object-cover" />
         <video
           ref={ref}
           autoPlay
@@ -68,7 +68,7 @@ export function HeroVideo() {
           playsInline
           preload="none"
           onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ${playing ? "opacity-100" : "opacity-0"}`}
+          className={`grade absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ${playing ? "opacity-100" : "opacity-0"}`}
         />
         {/* Darken so the headline and the fanned boards stay readable. */}
         <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-ink/30" />

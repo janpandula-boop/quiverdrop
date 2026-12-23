@@ -21,7 +21,8 @@ export function ScrollReveal() {
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      // Start revealing a little before an element scrolls in, so fast scrolling never shows blank space.
+      { rootMargin: "0px 0px 20% 0px", threshold: 0 },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();

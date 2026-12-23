@@ -50,12 +50,14 @@ export default function Home() {
                 style={{ "--i": i - 1 } as React.CSSProperties}
               >
                 {/* Transparent cut-outs in /public/hero, so the boards sit straight on the dark hero. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/hero/${b.slug}.png`}
-                  alt={`${b.brand} ${b.model} surfboard`}
-                  className="h-[80%] w-auto max-w-none translate-y-[8%] md:h-[92%] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
-                />
+                <div className="bob">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/hero/${b.slug}.png`}
+                    alt={`${b.brand} ${b.model} surfboard`}
+                    className="h-[80%] w-auto max-w-none translate-y-[8%] md:h-[92%] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -78,7 +80,7 @@ export default function Home() {
               <div className="relative h-64 overflow-hidden md:h-72">
                 {/* Unsplash photos (free licence), cropped to 1000x800 in /public/how. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img} alt={alt} loading="lazy" className="zoom-img h-full w-full object-cover" />
+                <img src={img} alt={alt} loading="lazy" className="grade zoom-img h-full w-full object-cover" />
                 <span className="absolute bottom-4 left-4 rounded-2xl bg-sun px-4 py-2 font-display text-3xl leading-none text-white shadow-lg transition duration-500 group-hover:-rotate-6 group-hover:scale-110">{n}</span>
               </div>
               <div className="p-8">
@@ -132,7 +134,7 @@ export default function Home() {
                     {/* Spot photo slides open on hover. */}
                     <span className="block h-16 w-0 shrink-0 overflow-hidden rounded-2xl transition-all duration-500 ease-out group-hover:w-24">
                       {/* eslint-disable-next-line @next/next/no-img-element -- hot-linked from Unsplash's CDN */}
-                      <img src={s.photo.src} alt="" loading="lazy" className="zoom-img h-full w-24 max-w-none object-cover" />
+                      <img src={s.photo.src} alt="" loading="lazy" className="grade zoom-img h-full w-24 max-w-none object-cover" />
                     </span>
                     <div>
                       <p className="font-display text-2xl transition-colors group-hover:text-sea">{s.name}</p>

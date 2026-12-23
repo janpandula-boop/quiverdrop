@@ -35,7 +35,7 @@ export default function WavesPage() {
           src={WAVE_GUIDE_HERO.src}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
+          className="grade absolute inset-0 h-full w-full object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-sea via-sea/80 to-sea/20" />
         <div className="grain absolute inset-0 opacity-50" />
@@ -72,7 +72,7 @@ export default function WavesPage() {
                     alt={s.photo.alt}
                     loading={i < 2 ? "eager" : "lazy"}
                     style={{ objectPosition: s.photo.position ?? "center" }}
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover/spot:scale-105 md:aspect-[21/8]"
+                    className="grade aspect-[16/9] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover/spot:scale-105 md:aspect-[21/8]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/0 to-ink/0" />
                   <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-6 text-foam md:p-10">

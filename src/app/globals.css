@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #0f1b24;
-  --color-sea: #1e4a5a;
-  --color-reef: #3b7a7f;
-  --color-sand: #efe7da;
-  --color-foam: #faf7f2;
-  --color-sun: #e07a3f;
-  --color-mist: #8a9aa4;
+  /* Brand palette: "Ekas Teal" (Jan, 2026-12-23). Token names kept so existing classes still work. */
+  --color-ink: #003f4f;   /* Deep: petrol, text and dark sections */
+  --color-sea: #00797c;   /* Ocean: main brand teal */
+  --color-reef: #3f6b3a;  /* Palm, deep: text-safe green for eyebrows/labels */
+  --color-palm: #8baf7e;  /* Palm, sage: decorative, or text on dark */
+  --color-sand: #e6e2d6;  /* Sand tint for panels */
+  --color-foam: #f2f0e9;  /* Pearl: page background, text on dark */
+  --color-sun: #b9472f;   /* Pop: terracotta buttons/accents (white text passes) */
+  --color-coral: #f08a6e; /* Pop, light: accent text on dark backgrounds */
+  --color-mist: #8a9c9f;
   --font-sans: var(--font-inter);
   --font-display: var(--font-display);
 }
@@ -44,7 +47,7 @@ body {
 .btn-ghost:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 
 .field {
-  width: 100%; border-radius: .75rem; border: 1px solid #d9d2c6; background: white;
+  width: 100%; border-radius: .75rem; border: 1px solid #d6d2c4; background: white;
   padding: .75rem 1rem; font-size: .95rem; outline: none;
 }
 .field:focus { border-color: var(--color-sea); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sea) 15%, transparent); }

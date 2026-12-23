@@ -339,7 +339,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                   <li key={u} className="flex items-start justify-between gap-4">
                     <span>
                       {b?.brand} {b?.model} {s?.length}
-                      <span className="block text-xs text-foam/50">{s?.volume} L · Fins: {fin?.name ?? "our pick"} {booked.has(u) && <b className="text-sun">· not available</b>}</span>
+                      <span className="block text-xs text-foam/50">{s?.volume} L · Fins: {fin?.name ?? "our pick"} {booked.has(u) && <b className="text-coral">· not available</b>}</span>
                     </span>
                     <span className="shrink-0">{days ? fmt(days * unitRate(u)) : "–"}</span>
                   </li>
@@ -352,7 +352,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
             <span className="font-display text-4xl">{fmt(total)}</span>
           </div>
           {days > 0 && selected.length > 0 && discountPct(days) > 0 && (
-            <p className="mt-1 text-right text-xs font-semibold text-sun">
+            <p className="mt-1 text-right text-xs font-semibold text-coral">
               Includes {discountPct(days)}% off for {days >= 7 ? "7+" : "3+"} days: you save{" "}
               {fmt(selected.reduce((sum, u) => sum + days * (baseDayRate(boardOf(u)?.category ?? "everyday") - unitRate(u)), 0))}
             </p>

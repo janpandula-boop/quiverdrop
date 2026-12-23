@@ -163,7 +163,7 @@ export default function Home() {
                   <p className="text-sm text-foam/60">{label}</p>
                   <p className="mt-2 font-display text-3xl md:text-4xl">{idrShort(dayRate("everyday", d))}</p>
                   <p className="text-sm text-foam/60">per board / day</p>
-                  {off && <p className="mt-2 inline-block rounded-full bg-sun/20 px-2 py-0.5 text-xs font-semibold text-sun">{off}</p>}
+                  {off && <p className="mt-2 inline-block rounded-full bg-coral/20 px-2 py-0.5 text-xs font-semibold text-coral">{off}</p>}
                 </div>
               ))}
             </div>

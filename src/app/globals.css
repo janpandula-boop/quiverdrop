@@ -52,3 +52,57 @@ body {
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
   background-size: 3px 3px;
 }
+
+/* ---------- Motion & interactivity ---------- */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); interpolate-size: allow-keywords; }
+
+/* Card that lifts on hover. Pair with .zoom-img on images inside. */
+.lift { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), background-color .3s ease; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgb(15 27 36 / .28); }
+.zoom-img { transition: transform 1s var(--ease-out); will-change: transform; }
+.lift:hover .zoom-img, .group:hover .zoom-img { transform: scale(1.08); }
+
+/* Arrow that slides out and back in (Ski Butlers-style). Markup comes from <Arrow />. */
+.arrow { position: relative; display: inline-flex; width: 1em; height: 1em; overflow: hidden; vertical-align: -0.12em; }
+.arrow > span { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .45s var(--ease-out), opacity .3s ease; }
+.arrow > span:last-child { transform: translateX(-120%); opacity: 0; }
+.group:hover .arrow > span:first-child, .btn:hover .arrow > span:first-child { transform: translateX(120%); opacity: 0; }
+.group:hover .arrow > span:last-child, .btn:hover .arrow > span:last-child { transform: none; opacity: 1; }
+
+/* Underline that draws in from the left. */
+.link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease-out); }
+.link-draw:hover, .group:hover .link-draw { background-size: 100% 1px; }
+
+/* Grid whose hovered card widens while the others give way (desktop only). */
+@media (min-width: 768px) and (hover: hover) {
+  .expand-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; transition: grid-template-columns .6s var(--ease-out); }
+  .expand-grid:has(> :nth-child(1):hover) { grid-template-columns: 1.45fr 1fr 1fr; }
+  .expand-grid:has(> :nth-child(2):hover) { grid-template-columns: 1fr 1.45fr 1fr; }
+  .expand-grid:has(> :nth-child(3):hover) { grid-template-columns: 1fr 1fr 1.45fr; }
+}
+
+/* Hero boards fan out wider when hovered; the board under the cursor rises. */
+.fan > div { transform: translateX(calc(var(--i) * 46%)) rotate(calc(var(--i) * 14deg)); transform-origin: 50% 100%; transition: transform .8s var(--ease-out); }
+.fan > div > img { transition: transform .6s var(--ease-out); }
+@media (hover: hover) {
+  .fan:hover > div { transform: translateX(calc(var(--i) * 58%)) rotate(calc(var(--i) * 19deg)); }
+  .fan > div:hover > img { transform: translateY(2%); }
+}
+
+/* Smoothly animated FAQ accordions (browsers without ::details-content just snap open). */
+details.faq::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--ease-out), content-visibility .45s allow-discrete; }
+details.faq[open]::details-content { block-size: auto; }
+
+/* Scroll reveal. Only hides content once JS has marked the page (see ScrollReveal). */
+html.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
+html.js [data-reveal].in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html.js [data-reveal] { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Horizontal sliders (quiver rows): scroll without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

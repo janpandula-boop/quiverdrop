@@ -9,10 +9,10 @@ export function SiteHeader() {
           <span className="font-display text-2xl leading-none">Quiverdrop</span>
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium text-ink/80 md:flex">
-          <Link href="/boards" className="hover:text-ink">The Quiver</Link>
-          <Link href="/waves" className="hover:text-ink">Wave Guide</Link>
-          <Link href="/#how" className="hover:text-ink">How it works</Link>
-          <Link href="/#faq" className="hover:text-ink">FAQ</Link>
+          <Link href="/boards" className="link-draw hover:text-ink">The Quiver</Link>
+          <Link href="/waves" className="link-draw hover:text-ink">Wave Guide</Link>
+          <Link href="/#how" className="link-draw hover:text-ink">How it works</Link>
+          <Link href="/faq" className="link-draw hover:text-ink">FAQ</Link>
         </nav>
         <Link href="/book" className="btn btn-primary !py-2.5 !px-5 text-sm">Book a board</Link>
       </div>
@@ -20,12 +20,36 @@ export function SiteHeader() {
   );
 }
 
-export function Logo({ className = "h-7 w-7" }: { className?: string }) {
+const BOARD =
+  "M0-28C4.6-23 7.6-12 7.6 0C7.6 11 6.2 20 3.4 27.2Q0 28.6-3.4 27.2C-6.2 20-7.6 11-7.6 0C-7.6-12-4.6-23 0-28Z";
+
+/**
+ * The Quiverdrop mark: three boards fanned like a quiver.
+ * The side boards are masked around the centre board, so the gap works on any background.
+ * Master files (SVG/PNG lockups, app icon, WhatsApp avatar) live outside the repo in the logo pack.
+ */
+export function Logo({ className = "h-9 w-9", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+  const id = `qd-${tone}`;
+  const centre = tone === "dark" ? "#efe7da" : "#0f1b24";
+  const stringer = tone === "dark" ? "#0f1b24" : "#faf7f2";
+  const side = (rot: number, fill: string) => (
+    <use href={`#${id}-b`} fill={fill} transform={`translate(32 32) translate(0 24) rotate(${rot}) scale(.94) translate(0 -24)`} />
+  );
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <circle cx="16" cy="16" r="15" fill="#0f1b24" />
-      <path d="M16 5c3.6 3.8 5.2 7.6 5.2 11.2 0 4.4-2.3 8.2-5.2 10.8-2.9-2.6-5.2-6.4-5.2-10.8C10.8 12.6 12.4 8.8 16 5z" fill="#efe7da" />
-      <path d="M16 8v17" stroke="#e07a3f" strokeWidth="1.2" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <defs>
+        <path id={`${id}-b`} d={BOARD} />
+        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <rect width="64" height="64" fill="#fff" />
+          <use href={`#${id}-b`} transform="translate(32 32)" fill="#000" stroke="#000" strokeWidth="4.4" />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-m)`}>
+        {side(-24, "#3b7a7f")}
+        {side(24, "#e07a3f")}
+      </g>
+      <use href={`#${id}-b`} transform="translate(32 32)" fill={centre} />
+      <path d="M32 9V56" stroke={stringer} strokeWidth="1.3" strokeLinecap="round" />
     </svg>
   );
 }

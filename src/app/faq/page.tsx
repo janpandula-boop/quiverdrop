@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQ } from "@/lib/faq";
 import { dayRate } from "@/lib/pricing";
-import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, SWAP_FEE_IDR, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
 import { idr, idrShort } from "@/lib/format";
 import { Arrow } from "@/components/Arrow";
 
@@ -38,6 +38,7 @@ export default function FaqPage() {
               ["Deposit hold", idr(DEPOSIT_IDR)],
               ["Deposit hold with a longboard", idr(LONGBOARD_DEPOSIT_IDR)],
               ["Delivery and collection", "On us"],
+              ["Board swap mid-rental", `${idrShort(SWAP_FEE_IDR)} delivery fee`],
             ].map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-4 py-4">
                 <dt className="text-ink/60">{k}</dt>

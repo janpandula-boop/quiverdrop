@@ -15,6 +15,9 @@ export const DEPOSIT_IDR = 5_000_000; // card hold per booking, placed ~24h befo
 export const LONGBOARD_DAY_RATE_IDR = 400_000;
 export const LONGBOARD_DEPOSIT_IDR = 8_000_000;
 
+// Delivery fee for swapping boards mid-rental (Jan, 2026-12-23).
+export const SWAP_FEE_IDR = 80_000;
+
 export const MAX_BOARDS_PER_BOOKING = 4;
 export const PENDING_HOLD_MINUTES = 30; // unpaid bookings reserve boards this long
 

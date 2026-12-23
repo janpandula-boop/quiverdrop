@@ -1,4 +1,4 @@
-import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "./config";
+import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR, SWAP_FEE_IDR } from "./config";
 import { dayRate } from "./pricing";
 import { idr, idrShort } from "./format";
 
@@ -9,7 +9,7 @@ export const FAQ: [string, string][] = [
   ["Is the deposit different for longboards?", `Yes. Logs are bigger and cost more to fix or replace, so a booking with a longboard in it has a ${idr(LONGBOARD_DEPOSIT_IDR)} hold instead of ${idr(DEPOSIT_IDR)}. Still just one hold per booking, placed and released the same way. Longboards rent at ${idrShort(LONGBOARD_DAY_RATE_IDR)} a day, with the same 3+ and 7+ day discounts.`],
   ["What comes with the board?", "Every board turns up waxed, with a leash and your pick of fins. Choose from our FCS II and Futures sets when you book, or let us pick for you. Need a board bag or roof pads? Just ask."],
   ["Can't find a board that works for you?", "Hit us up on WhatsApp or email support@quiverdrop.com with your height, weight, what you ride at home and the waves you're chasing. We'll find your match in the quiver, or try to hunt down something that works."],
-  ["Can I swap boards mid-rental?", "Yes. If the swell jumps and you need a step-up, message us on WhatsApp and we'll swap it in, as long as one's free."],
+  ["Can I swap boards mid-rental?", `Yes. If the swell jumps and you need a step-up, message us on WhatsApp and we'll swap it in, as long as one's free. Each swap has a ${idrShort(SWAP_FEE_IDR)} delivery fee to cover the extra run.`],
   ["What if I'm not home at drop-off?", "We WhatsApp you before every drop-off and pick-up so you can be there. We hand the boards over in person and check them with you, so if plans change (surf's too good, we get it), just reply and we'll move the time."],
   ["Cancellation policy", "Free cancellation up to 48 hours before drop-off. After that the first day is non-refundable."],
 ];

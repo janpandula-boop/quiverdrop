@@ -405,7 +405,7 @@ export const BOARDS: Board[] = [
       "A classic single-fin log built for trimming and nose riding. A wide, stable outline and soft rails let you cross-step to the tip on clean, peeling walls. Bring it to Tanjung Aan on a small, glassy morning or to Ekas inside on a mellow day.",
     fins: "Single fin",
     finSystem: "single",
-    waves: ["ekas"],
+    waves: ["tanjung-aan", "ekas"],
     conditions: "1–4 ft, clean and peeling",
     rider: "All levels; nose riding for the stylish",
     // Dims are placeholders until we measure Jan's board.

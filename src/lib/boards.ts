@@ -3,7 +3,9 @@
 
 import type { FinSystem } from "./fins";
 
-export type Category = "groveler" | "everyday" | "indo";
+export type Category = "groveler" | "everyday" | "indo" | "longboard";
+
+export const CATEGORIES: Category[] = ["groveler", "everyday", "indo", "longboard"];
 
 export type BoardSize = {
   unitId: string; // unique physical board id, e.g. "phantom-600"
@@ -33,6 +35,13 @@ export type Board = {
     src: string;
     sourceUrl: string; // page the image came from (for licensing records)
     note?: string; // e.g. "shows the Carbonyx construction"
+    // Where the deck sits in the file, in pixels: size [w, h], board [x, y, w, h]. Cards crop to it, so
+    // every board comes out the same height whatever white space the brand left around it.
+    frame?: { size: [number, number]; board: [number, number, number, number] };
+    offWhite?: boolean; // background isn't pure white: lift it so no faint box shows on the card
+    cutout?: boolean; // transparent cut-out: skip the white-background blend and add a soft shadow
+    bottomSrc?: string; // bottom of the same board, shown next to the deck on the board page
+    caption?: string; // shown under the photo on the board page
   };
 };
 
@@ -40,15 +49,118 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   groveler: "Grovelers",
   everyday: "Everyday performance",
   indo: "Indo / quality waves",
+  longboard: "Longboards",
 };
 
 export const CATEGORY_BLURB: Record<Category, string> = {
   groveler: "Small, soft, weak days. Extra foam and flat rocker that keep you flying when the swell drops.",
   everyday: "The workhorses. Forgiving enough for average days, sharp enough when it turns on.",
   indo: "For when it's pumping. Pulled-in rails and rocker for steep drops and long reef walls.",
+  longboard: "Classic logs for glassy, peeling days. Walk to the nose and hang ten on Lombok's softer points.",
 };
 
 export const BOARDS: Board[] = [
+  // Jan's own boards with real photos come first, so they lead every slider and the booking list.
+  {
+    slug: "ci-fishbeard",
+    brand: "Channel Islands",
+    model: "FishBeard",
+    category: "groveler",
+    tagline: "A fish that likes to fight",
+    description:
+      "A performance twin keel fish with proper '80s fluoro logos. Fast and easy when you're trimming off the middle, then step back on the tail and it digs in and pivots. All the glide of a fish, with a bit more bite.",
+    fins: "Twin keel",
+    finSystem: "twin",
+    waves: ["seger", "gerupuk-inside", "don-don", "ekas"],
+    conditions: "2–5 ft, soft to clean",
+    rider: "Intermediate to advanced",
+    sizes: [{ unitId: "fishbeard-509", length: `5'9"`, dims: `19 5/8 x 2 1/2`, volume: 30.7 }],
+    shape: { width: 0.36, tail: "swallow", nose: "point" },
+    color: "#F2EDE4",
+    photo: {
+      src: "/boards/ci-fishbeard.webp",
+      frame: { size: [451, 1563], board: [5, 5, 441, 1553] },
+      bottomSrc: "/boards/ci-fishbeard-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride",
+    },
+  },
+  {
+    slug: "christenson-lane-splitter",
+    brand: "Christenson",
+    model: "Lane Splitter",
+    category: "everyday",
+    tagline: "Twin fin, full throttle",
+    description:
+      "Chris Christenson's go-fast twin. It skates through mushy high-tide sections and still holds its line when the reef starts to drain. Black rails, skull on the deck, zero interest in going slow. Ride it a few inches shorter than you are tall.",
+    fins: "Twin fin",
+    finSystem: "twin",
+    waves: ["gerupuk-inside", "gerupuk-outside", "ekas", "air-guling"],
+    conditions: "2–6 ft, mush to hollow",
+    rider: "Intermediate to advanced",
+    sizes: [{ unitId: "lanesplitter-507", length: `5'7"`, dims: `19 5/8 x 2 1/2`, volume: 29.7 }],
+    shape: { width: 0.35, tail: "round", nose: "point" },
+    color: "#1F2A33",
+    photo: {
+      src: "/boards/christenson-lane-splitter.webp",
+      frame: { size: [394, 1367], board: [5, 5, 384, 1358] },
+      bottomSrc: "/boards/christenson-lane-splitter-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride",
+    },
+  },
+  {
+    slug: "sharp-eye-inferno-ft",
+    brand: "Sharp Eye",
+    model: "Inferno FT",
+    category: "everyday",
+    tagline: "Filipe Toledo's speed machine",
+    description:
+      "Filipe Toledo's pro model, set up as a quad. A single concave running into a deep double makes it stupidly quick down the line, and it's happy in a big range of waves. Point it at a long wall and hang on.",
+    fins: "Quad",
+    finSystem: "quad",
+    waves: ["gerupuk-outside", "mawi", "ekas"],
+    conditions: "2–6 ft, average to firing",
+    rider: "Advanced",
+    sizes: [{ unitId: "infernoft-511", length: `5'11"`, dims: `20 x 2 5/8`, volume: 32.65 }],
+    shape: { width: 0.31, tail: "swallow", nose: "point" },
+    color: "#F2EDE4",
+    photo: {
+      src: "/boards/sharp-eye-inferno-ft.webp",
+      frame: { size: [373, 1360], board: [5, 5, 364, 1349] },
+      bottomSrc: "/boards/sharp-eye-inferno-ft-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride",
+    },
+  },
+  {
+    slug: "pyzel-mini-padillac",
+    brand: "Pyzel",
+    model: "Mini Padillac",
+    category: "indo",
+    tagline: "The step-up that paddles itself",
+    description:
+      "A step-up with extra foam where you need it, so you're in early and set before the drop goes vertical. The swallow tail keeps it loose enough for proper turns. When Mawi's got some size and you'd like to actually make it, grab this one.",
+    fins: "Thruster, quad or 5-fin",
+    finSystem: "futures",
+    waves: ["mawi", "ekas", "desert-point"],
+    conditions: "4–10 ft, steep and powerful",
+    rider: "Intermediate to advanced",
+    sizes: [{ unitId: "minipadillac-600", length: `6'0"`, dims: `19 x 2 5/8`, volume: 30.2 }],
+    shape: { width: 0.29, tail: "swallow", nose: "point" },
+    color: "#F2EDE4",
+    photo: {
+      src: "/boards/pyzel-mini-padillac.webp",
+      frame: { size: [416, 1492], board: [4, 6, 407, 1481] },
+      bottomSrc: "/boards/pyzel-mini-padillac-bottom.webp",
+      cutout: true,
+      sourceUrl: "Jan's own photo (uploaded 2026-12-22)",
+      caption: "The actual board you'll ride",
+    },
+  },
   {
     slug: "ci-rocket-wide",
     brand: "Channel Islands",
@@ -69,7 +181,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.36, tail: "squash", nose: "round" },
     color: "#E8C48A",
-    photo: { src: "https://cdn.shopify.com/s/files/1/1442/7982/products/Rocket-WIDE_top-for-site_9380e51b-487b-48eb-94f0-50211a792c4b.png", sourceUrl: "https://cisurfboards.com/products/rocket-wide" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/1442/7982/products/Rocket-WIDE_top-for-site_9380e51b-487b-48eb-94f0-50211a792c4b.png", frame: { size: [439, 1500], board: [3, 3, 435, 1497] }, sourceUrl: "https://cisurfboards.com/products/rocket-wide" },
   },
   {
     slug: "lost-sub-driver-2",
@@ -91,7 +203,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.34, tail: "squash", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/107-sub-driver-2-0-squash-01-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/sub-driver-2-0/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/107-sub-driver-2-0-squash-01-overview-src-web.webp", frame: { size: [1506, 2048], board: [45, 82, 512, 1889] }, sourceUrl: "https://lostsurfboards.com/surfboards/sub-driver-2-0/" },
   },
   {
     slug: "lost-rnf-96",
@@ -113,7 +225,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.38, tail: "swallow", nose: "round" },
     color: "#9CC3C1",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/10/lost-rnf-96-pu-blue-rail-overview.webp", sourceUrl: "https://lostsurfboards.com/surfboards/rnf-96/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/10/lost-rnf-96-pu-blue-rail-overview.webp", frame: { size: [1076, 1462], board: [15, 58, 400, 1351] }, sourceUrl: "https://lostsurfboards.com/surfboards/rnf-96/" },
   },
   {
     slug: "lost-puddle-jumper",
@@ -131,7 +243,25 @@ export const BOARDS: Board[] = [
     sizes: [{ unitId: "puddlejumper-600", length: `6'0"`, dims: `22 1/4 x 2 13/16`, volume: 42.5 }],
     shape: { width: 0.4, tail: "swallow", nose: "round" },
     color: "#7FB8D6",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/original-puddle-jumper-25-pukas-overview-v2.webp", sourceUrl: "https://lostsurfboards.com/surfboards/original-puddle-jumper-25/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/original-puddle-jumper-25-pukas-overview-v2.webp", frame: { size: [1076, 1462], board: [3, 59, 428, 1350] }, sourceUrl: "https://lostsurfboards.com/surfboards/original-puddle-jumper-25/" },
+  },
+  {
+    slug: "pyzel-gremlin",
+    brand: "Pyzel",
+    model: "Gremlin",
+    category: "groveler",
+    tagline: "The Phantom's small-wave cousin",
+    description:
+      "Shorter, wider and flatter than the Phantom, with a single-to-double concave that finds easy speed through weak, fat sections. It paddles like a groveler but still turns like a real shortboard, so it's the pick for performance surfers on small Lombok days.",
+    fins: "Thruster, quad or 5-fin",
+    finSystem: "futures",
+    waves: ["seger", "gerupuk-inside", "don-don", "air-guling"],
+    conditions: "1–4 ft, soft to average",
+    rider: "Intermediate to advanced",
+    sizes: [{ unitId: "gremlin-511", length: `5'11"`, dims: `20 5/8 x 2 9/16`, volume: 34.9 }],
+    shape: { width: 0.36, tail: "squash", nose: "point" },
+    color: "#F2EDE4",
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/Gremlin_Front.png", frame: { size: [1366, 1822], board: [422, 6, 522, 1810] }, sourceUrl: "https://pyzelsurfboards.com/pages/board-model/gremlin" },
   },
   {
     slug: "pyzel-phantom",
@@ -153,7 +283,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.31, tail: "squash", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/1634760727654f_f2d1d8cd-9948-4a63-8b6b-8b467e215f3c.png", sourceUrl: "https://pyzelsurfboards.com/products/sb1130628" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/1634760727654f_f2d1d8cd-9948-4a63-8b6b-8b467e215f3c.png", frame: { size: [801, 1000], board: [269, 9, 263, 981] }, sourceUrl: "https://pyzelsurfboards.com/products/sb1130628" },
   },
   {
     slug: "js-monsta-box",
@@ -175,7 +305,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.32, tail: "squash", nose: "point" },
     color: "#2F4858",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0608/8258/3764/files/monstabox-2020-sq-full-jsindustries-surfboards.jpg", sourceUrl: "https://jsindustries.com/products/monsta-box-2020" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0608/8258/3764/files/monstabox-2020-sq-full-jsindustries-surfboards.jpg", frame: { size: [2999, 3000], board: [393, 43, 800, 2925] }, sourceUrl: "https://jsindustries.com/products/monsta-box-2020" },
   },
   {
     slug: "haydenshapes-hypto-krypto",
@@ -197,7 +327,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.37, tail: "round", nose: "round" },
     color: "#D9A07A",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0406/8205/files/HYPTOKRYPTO-CLEAR-PU-1.jpg", sourceUrl: "https://www.haydenshapes.com/products/hypto-krypto-pu-3-fin" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0406/8205/files/HYPTOKRYPTO-CLEAR-PU-1.jpg", frame: { size: [3000, 3000], board: [1128, 168, 773, 2698] }, offWhite: true, sourceUrl: "https://www.haydenshapes.com/products/hypto-krypto-pu-3-fin" },
   },
   {
     slug: "pyzel-ghost",
@@ -219,7 +349,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.27, tail: "pin", nose: "point" },
     color: "#F2EDE4",
-    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/78995221623b5e_da09e320-6dd0-4408-88ae-6b6bc7d5d16b.jpg", sourceUrl: "https://pyzelsurfboards.com/products/sb1154564" },
+    photo: { src: "https://cdn.shopify.com/s/files/1/0856/4126/5442/files/78995221623b5e_da09e320-6dd0-4408-88ae-6b6bc7d5d16b.jpg", frame: { size: [1366, 2048], board: [452, 120, 466, 1810] }, sourceUrl: "https://pyzelsurfboards.com/products/sb1154564" },
   },
   {
     slug: "sharp-eye-77",
@@ -241,7 +371,7 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.29, tail: "squash", nose: "point" },
     color: "#1F2A33",
-    photo: { src: "https://sharpeyesurfboards.com/cdn/shop/products/SE_77_D.jpg", sourceUrl: "https://sharpeyesurfboards.com/products/77" },
+    photo: { src: "https://sharpeyesurfboards.com/cdn/shop/products/SE_77_D.jpg", frame: { size: [2600, 2600], board: [981, 87, 637, 2444] }, offWhite: true, sourceUrl: "https://sharpeyesurfboards.com/products/77" },
   },
   {
     slug: "lost-driver-3",
@@ -263,7 +393,26 @@ export const BOARDS: Board[] = [
     ],
     shape: { width: 0.29, tail: "round", nose: "point" },
     color: "#B8C9D6",
-    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/lost-driver-3-0-squash-pu-clear-overview-src-web.webp", sourceUrl: "https://lostsurfboards.com/surfboards/driver-3-0-squash/" },
+    photo: { src: "https://lostsurfboards.com/wp-content/uploads/2026/11/lost-driver-3-0-squash-pu-clear-overview-src-web.webp", frame: { size: [1506, 2048], board: [48, 85, 509, 1885] }, sourceUrl: "https://lostsurfboards.com/surfboards/driver-3-0-squash/" },
+  },
+  {
+    slug: "native-noserider",
+    brand: "Native",
+    model: "Noserider",
+    category: "longboard",
+    tagline: "Walk the board, hang ten",
+    description:
+      "A classic single-fin log built for trimming and nose riding. A wide, stable outline and soft rails let you cross-step to the tip on clean, peeling walls. Bring it to Tanjung Aan on a small, glassy morning or to Ekas inside on a mellow day.",
+    fins: "Single fin",
+    finSystem: "single",
+    waves: ["ekas"],
+    conditions: "1–4 ft, clean and peeling",
+    rider: "All levels; nose riding for the stylish",
+    // Dims are placeholders until we measure Jan's board.
+    sizes: [{ unitId: "noserider-902", length: `9'2"`, dims: `23 x 3`, volume: 68 }],
+    shape: { width: 0.3, tail: "squash", nose: "round" },
+    color: "#C9CDA8",
+    photo: { src: "/boards/native-noserider.png", frame: { size: [668, 1288], board: [206, 47, 244, 1190] }, sourceUrl: "Jan's own photo (uploaded 2026-12-20)" },
   },
 ];
 

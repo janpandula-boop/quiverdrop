@@ -67,6 +67,11 @@ export async function confirmBooking(bookingId: string, sessionId: string) {
   if (b.dropoff_at.getTime() - Date.now() <= DEPOSIT_LEAD_HOURS * 36e5) await placeDepositHold(b);
 }
 
+/** The hold amount for this booking (older bookings have no stored amount). */
+export function bookingDeposit(b: Pick<BookingRow, "deposit_idr">) {
+  return b.deposit_idr ? Number(b.deposit_idr) : DEPOSIT_IDR;
+}
+
 /** Authorise (hold, do not capture) the damage deposit on the saved card. */
 export async function placeDepositHold(b: BookingRow) {
   const db = sql();
@@ -77,7 +82,7 @@ export async function placeDepositHold(b: BookingRow) {
   try {
     const pi = await stripe().paymentIntents.create(
       {
-        amount: toStripeIdr(DEPOSIT_IDR),
+        amount: toStripeIdr(bookingDeposit(b)),
         currency: "idr",
         customer: b.stripe_customer_id,
         payment_method: b.stripe_payment_method_id,
@@ -108,7 +113,7 @@ export async function releaseDeposit(b: BookingRow) {
 
 export async function captureDeposit(b: BookingRow, amountIdr: number) {
   if (!b.deposit_payment_intent_id || b.deposit_status !== "held") throw new Error("No active deposit hold");
-  if (amountIdr <= 0 || amountIdr > DEPOSIT_IDR) throw new Error("Amount must be between 1 and the deposit");
+  if (amountIdr <= 0 || amountIdr > bookingDeposit(b)) throw new Error("Amount must be between 1 and the deposit");
   await stripe().paymentIntents.capture(b.deposit_payment_intent_id, { amount_to_capture: toStripeIdr(amountIdr) });
   await sql()`update bookings set deposit_status = 'captured', updated_at = now() where id = ${b.id}`;
 }

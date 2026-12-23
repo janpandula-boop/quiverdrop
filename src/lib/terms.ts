@@ -3,7 +3,7 @@ import { DEPOSIT_IDR, LONGBOARD_DEPOSIT_IDR } from "./config";
 const n = (x: number) => new Intl.NumberFormat("en-US").format(x);
 
 // Bump this whenever the terms change. It's stored with every booking.
-export const TERMS_VERSION = "2026-12-20";
+export const TERMS_VERSION = "2026-12-23";
 
 export type DamageRow = { item: string; examples: string; charge: string; amount?: number };
 

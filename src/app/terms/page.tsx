@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DAMAGE_TABLE, TERMS_VERSION } from "@/lib/terms";
-import { DEPOSIT_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
+import { DEPOSIT_IDR, LONGBOARD_DEPOSIT_IDR, SWAP_FEE_IDR } from "@/lib/config";
 import { idr } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Rental terms" };
@@ -46,7 +46,7 @@ export default function TermsPage() {
       </Section>
 
       <Section n="4" title="Cancellations and changes">
-        <p>Free cancellation up to 48 hours before drop-off, with a full refund. After that, the first rental day is non-refundable. Want to swap boards or fins during your rental? Message us and we&apos;ll do our best, subject to availability.</p>
+        <p>Free cancellation up to 48 hours before drop-off, with a full refund. After that, the first rental day is non-refundable. Want to swap boards or fins during your rental? Message us and we&apos;ll do our best, subject to availability. Each board swap has a delivery fee of {idr(SWAP_FEE_IDR)}.</p>
       </Section>
 
       <Section n="5" title="Safety">

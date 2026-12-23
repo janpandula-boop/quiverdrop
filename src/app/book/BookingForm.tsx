@@ -6,6 +6,10 @@ import { CATEGORY_LABEL } from "@/lib/boards";
 import { FIN_SETS, FIN_SYSTEM_LABEL, FITTED_FINS } from "@/lib/fins";
 import { trackAddBoard, trackBeginCheckout } from "@/lib/analytics";
 import { baseDayRate, dayRate, depositFor, discountPct } from "@/lib/pricing";
+import { slotLabel } from "@/lib/format";
+import { SPOTS } from "@/lib/spots";
+import { BoardImage } from "@/components/BoardImage";
+import type { Category } from "@/lib/boards";
 
 type Config = {
   DAY_RATE_IDR: number;
@@ -15,6 +19,8 @@ type Config = {
   TIME_SLOTS: string[];
   SERVICE_AREA: string;
 };
+
+const TAB_LABEL: Record<Category, string> = { groveler: "Grovelers", everyday: "Everyday", indo: "Indo", longboard: "Longboards" };
 
 const fmt = (n: number) => "IDR " + new Intl.NumberFormat("en-US").format(n);
 
@@ -27,10 +33,13 @@ function todayPlus(days: number) {
 export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; initialUnit?: string; config: Config }) {
   const [selected, setSelected] = useState<string[]>(initialUnit ? [initialUnit] : []);
   const [dropoffDate, setDropoffDate] = useState(todayPlus(1));
-  const [dropoffTime, setDropoffTime] = useState("07:00");
+  const [dropoffTime, setDropoffTime] = useState("08:00");
   const [pickupDate, setPickupDate] = useState(todayPlus(4));
-  const [pickupTime, setPickupTime] = useState("17:00");
+  const [pickupTime, setPickupTime] = useState("16:00");
   const [sameAddress, setSameAddress] = useState(true);
+  const categories = useMemo(() => [...new Set(boards.map((b) => b.category))] as Category[], [boards]);
+  const [cat, setCat] = useState<"all" | Category>("all");
+  const shown = cat === "all" ? boards : boards.filter((b) => b.category === cat);
   const [dropoffAddress, setDropoffAddress] = useState("");
   const [pickupAddress, setPickupAddress] = useState("");
   const [name, setName] = useState("");
@@ -86,7 +95,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
     setSelected((s) => {
       if (s.includes(unitId)) return s.filter((x) => x !== unitId);
       if (s.length >= config.MAX_BOARDS_PER_BOOKING) {
-        setError(`Up to ${config.MAX_BOARDS_PER_BOOKING} boards per booking.`);
+        setError(`Easy, tiger. Up to ${config.MAX_BOARDS_PER_BOOKING} boards per booking.`);
         return s;
       }
       return [...s, unitId];
@@ -101,7 +110,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!selected.length) return setError("Pick at least one board.");
+    if (!selected.length) return setError("Pick at least one board first.");
     if (!days) return setError("Pick-up must be after drop-off.");
     if (unavailableSelected.length) return setError("One of your boards isn't available for those dates.");
     setBusy(true);
@@ -131,73 +140,112 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
 
   return (
     <form onSubmit={submit} className="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
-      <div className="space-y-10">
+      <div className="min-w-0 space-y-10">
         {/* Step 1: dates */}
         <fieldset className="rounded-[2rem] bg-sand/50 p-6 ring-1 ring-black/5 md:p-8">
           <legend className="sr-only">When</legend>
-          <Step n={1} title="When" />
+          <Step n={1} title="Choose your delivery time" />
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div>
-              <p className="text-sm font-semibold">Drop-off</p>
+              <p className="text-sm font-semibold">Drop-off date &amp; window</p>
               <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-2">
                 <input type="date" className="field" min={todayPlus(0)} value={dropoffDate} onChange={(e) => setDropoffDate(e.target.value)} required />
                 <select className="field" value={dropoffTime} onChange={(e) => setDropoffTime(e.target.value)}>
-                  {config.TIME_SLOTS.map((t) => <option key={t}>{t}</option>)}
+                  <SlotOptions slots={config.TIME_SLOTS} />
                 </select>
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold">Pick-up</p>
+              <p className="text-sm font-semibold">Pick-up date &amp; window</p>
               <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-2">
                 <input type="date" className="field" min={dropoffDate} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} required />
                 <select className="field" value={pickupTime} onChange={(e) => setPickupTime(e.target.value)}>
-                  {config.TIME_SLOTS.map((t) => <option key={t}>{t}</option>)}
+                  <SlotOptions slots={config.TIME_SLOTS} />
                 </select>
               </div>
             </div>
           </div>
-          <p className="mt-3 text-xs text-ink/50">All times are Lombok time (WITA). {days > 0 && <>Rental: <b>{days} day{days > 1 ? "s" : ""}</b>{days >= 7 && " (weekly rate applied)"}</>}</p>
+          <p className="mt-3 text-xs text-ink/50">We deliver and collect in one-hour windows, mornings 8–11am or evenings 4–7pm (Lombok time, WITA). {days > 0 && <>Rental: <b>{days} day{days > 1 ? "s" : ""}</b>{days >= 7 ? " (20% off)" : days >= 3 ? " (10% off)" : ""}</>}</p>
         </fieldset>
 
         {/* Step 2: boards */}
-        <fieldset className="rounded-[2rem] bg-sand/50 p-6 ring-1 ring-black/5 md:p-8">
+        <fieldset className="min-w-0 rounded-[2rem] bg-sand/50 p-6 ring-1 ring-black/5 md:p-8">
           <legend className="sr-only">Boards</legend>
-          <Step n={2} title="Boards" hint={`Pick up to ${config.MAX_BOARDS_PER_BOOKING}`} />
-          <div className="mt-6 space-y-3">
-            {boards.map((b) => (
-              <div key={b.slug} className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-medium">{b.brand} {b.model}</p>
-                  <p className="text-xs text-ink/50">{CATEGORY_LABEL[b.category]} · {b.conditions}{b.category === "longboard" && <b className="font-medium text-ink/70"> · {fmt(dayRate("longboard", 1))}/day, {fmt(depositFor(["longboard"]))} deposit</b>}</p>
+          <Step n={2} title="Select your quiver" hint={`Pick up to ${config.MAX_BOARDS_PER_BOOKING} boards`} />
+          <div className="mt-6 flex max-w-full gap-1 overflow-x-auto rounded-full bg-ink p-1.5 sm:inline-flex">
+            {(["all", ...categories] as const).map((c) => (
+              <button
+                type="button"
+                key={c}
+                onClick={() => setCat(c)}
+                className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${cat === c ? "bg-sun text-white" : "text-foam/80 hover:text-foam"}`}
+              >
+                {c === "all" ? "All boards" : TAB_LABEL[c]}
+              </button>
+            ))}
+          </div>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {shown.map((b) => {
+              const inQuiver = b.sizes.some((s) => selected.includes(s.unitId));
+              const spots = b.waves.map((w) => SPOTS.find((x) => x.slug === w)?.name).filter(Boolean).slice(0, 3);
+              const vols = b.sizes.map((s) => s.volume);
+              return (
+              <div key={b.slug} className={`group relative flex flex-col overflow-hidden rounded-3xl bg-white ring-1 transition ${inQuiver ? "ring-2 ring-ink" : "ring-black/5 hover:shadow-lg"}`}>
+                <div className="p-5 pb-0">
+                  <p className="eyebrow text-reef">{CATEGORY_LABEL[b.category]}</p>
+                  <h3 className="mt-1 font-display text-2xl leading-tight">{b.brand} <span className="italic">{b.model}</span></h3>
                 </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {b.sizes.map((s) => {
-                    const isBooked = booked.has(s.unitId);
-                    const on = selected.includes(s.unitId);
-                    return (
-                      <button
-                        type="button"
-                        key={s.unitId}
-                        disabled={isBooked && !on}
-                        onClick={() => toggle(s.unitId)}
-                        className={`rounded-full px-4 py-2 text-sm ring-1 transition ${
-                          on
-                            ? isBooked ? "bg-sun text-white ring-sun" : "bg-ink text-foam ring-ink"
-                            : isBooked ? "cursor-not-allowed bg-black/5 text-ink/30 line-through ring-transparent" : "bg-foam ring-black/10 hover:ring-ink"
-                        }`}
-                      >
-                        {s.length} · {s.volume} L
-                      </button>
-                    );
-                  })}
+                <div className="relative mx-5 mt-4 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-sand to-foam/40 px-6 py-4 ring-1 ring-black/5">
+                  <BoardImage
+                    board={b}
+                    fit
+                    className="h-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.06]"
+                    artClassName="h-full w-auto transition duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.05]"
+                  />
+                  {inQuiver && <span className="absolute right-3 top-3 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-foam">In your quiver</span>}
                 </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-sm leading-relaxed text-ink/70">{b.tagline}</p>
+                  <dl className="mt-4 space-y-1.5 border-t border-black/5 pt-4 text-xs">
+                    <div className="flex gap-2"><dt className="w-20 shrink-0 text-ink/50">Conditions</dt><dd>{b.conditions}</dd></div>
+                    {spots.length > 0 && <div className="flex gap-2"><dt className="w-20 shrink-0 text-ink/50">Best at</dt><dd>{spots.join(", ")}</dd></div>}
+                    <div className="flex gap-2"><dt className="w-20 shrink-0 text-ink/50">Volume</dt><dd>{Math.min(...vols) === Math.max(...vols) ? Math.min(...vols) : `${Math.min(...vols)}–${Math.max(...vols)}`} L</dd></div>
+                  </dl>
+                  <div className="-mx-5 mt-auto bg-sand/60 px-5 py-4 [&:last-child]:-mb-5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="font-display text-2xl leading-none">{fmt(dayRate(b.category, 1)).replace("IDR ", "")}<span className="ml-1 text-xs font-sans text-ink/50">IDR/day</span></p>
+                      <p className="text-right text-[11px] text-ink/50">{b.category === "longboard" ? `${fmt(depositFor(["longboard"]))} deposit · ` : ""}Tap a size to add</p>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {b.sizes.map((s) => {
+                        const isBooked = booked.has(s.unitId);
+                        const on = selected.includes(s.unitId);
+                        return (
+                          <button
+                            type="button"
+                            key={s.unitId}
+                            disabled={isBooked && !on}
+                            onClick={() => toggle(s.unitId)}
+                            aria-pressed={on}
+                            className={`rounded-full px-3.5 py-2 text-sm font-medium ring-1 transition ${
+                              on
+                                ? isBooked ? "bg-sun text-white ring-sun" : "bg-ink text-foam ring-ink"
+                                : isBooked ? "cursor-not-allowed bg-black/5 text-ink/30 line-through ring-transparent" : "bg-white ring-black/10 hover:ring-ink"
+                            }`}
+                          >
+                            {on ? "✓ " : "+ "}{s.length} · {s.volume} L
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 {!FIN_SETS.some((f) => f.system === b.finSystem) && b.sizes.some((s) => selected.includes(s.unitId)) && (
-                  <p className="mt-4 border-t border-black/5 pt-4 text-xs text-ink/60">
+                  <p className="mt-4 text-xs text-ink/60">
                     Comes with {FITTED_FINS[b.finSystem] ?? "fins"} fitted, included free.
                   </p>
                 )}
                 {b.sizes.filter((s) => selected.includes(s.unitId) && FIN_SETS.some((f) => f.system === b.finSystem)).map((s) => (
-                  <div key={s.unitId} className="mt-4 border-t border-black/5 pt-4">
+                  <div key={s.unitId} className="mt-4">
                     <p className="text-xs font-semibold text-ink/70">
                       Fins for the {s.length} <span className="font-normal text-ink/50">({FIN_SYSTEM_LABEL[b.finSystem]} boxes, included free)</span>
                     </p>
@@ -237,8 +285,10 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                     )}
                   </div>
                 ))}
+                </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </fieldset>
 
@@ -278,7 +328,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
         <div className="rounded-[2rem] bg-ink p-8 text-foam">
           <p className="eyebrow text-sand/60">Your booking</p>
           {selected.length === 0 ? (
-            <p className="mt-6 text-foam/60">No boards selected yet.</p>
+            <p className="mt-6 text-foam/60">Your quiver&apos;s looking a bit empty.</p>
           ) : (
             <ul className="mt-6 space-y-3 text-sm">
               {selected.map((u) => {
@@ -337,6 +387,17 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
         </div>
       </aside>
     </form>
+  );
+}
+
+function SlotOptions({ slots }: { slots: string[] }) {
+  const morning = slots.filter((t) => Number(t.slice(0, 2)) < 12);
+  const evening = slots.filter((t) => Number(t.slice(0, 2)) >= 12);
+  return (
+    <>
+      <optgroup label="Morning">{morning.map((t) => <option key={t} value={t}>{slotLabel(t)}</option>)}</optgroup>
+      <optgroup label="Evening">{evening.map((t) => <option key={t} value={t}>{slotLabel(t)}</option>)}</optgroup>
+    </>
   );
 }
 

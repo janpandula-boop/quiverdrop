@@ -53,10 +53,10 @@ export const CATEGORY_LABEL: Record<Category, string> = {
 };
 
 export const CATEGORY_BLURB: Record<Category, string> = {
-  groveler: "Small, soft, weak days. Extra foam and flat rocker that keep you flying when the swell drops.",
-  everyday: "The workhorses. Forgiving enough for average days, sharp enough when it turns on.",
-  indo: "For when it's pumping. Pulled-in rails and rocker for steep drops and long reef walls.",
-  longboard: "Classic logs for glassy, peeling days. Walk to the nose and hang ten on Lombok's softer points.",
+  groveler: "For the small, soft, is-it-even-breaking days. Extra foam and flat rocker keep you flying when the swell goes to sleep.",
+  everyday: "The workhorses. Forgiving when it's average, sharp as when it turns on. Only grabbing one board? Grab one of these.",
+  indo: "For when it's pumping. Pulled-in rails and extra rocker for late drops, long reef walls and getting properly shacked.",
+  longboard: "Classic logs for glassy, peeling days. Cross-step to the nose, hang ten and look stylish doing it.",
 };
 
 export const BOARDS: Board[] = [
@@ -168,7 +168,7 @@ export const BOARDS: Board[] = [
     category: "groveler",
     tagline: "The small-wave cheat code",
     description:
-      "A wide, flat-rockered board that pumps through slow sections and keeps speed when the wave goes soft. It still has a lively, pulled-in tail, so it turns like a shortboard and not a plank.",
+      "Wide and flat-rockered, so it pumps through slow sections and holds speed when the wave goes soft. The pulled-in tail keeps it lively, so it still turns like a shortboard, not a door.",
     fins: "Thruster or quad",
     finSystem: "fcs2",
     waves: ["seger", "gerupuk-inside", "don-don"],
@@ -190,7 +190,7 @@ export const BOARDS: Board[] = [
     category: "groveler",
     tagline: "Shortboard feel, groveler engine",
     description:
-      "Mayhem's take on a Driver for small surf: more foam under the chest and a lower entry rocker, with a rail line that still lets you hit the lip. It's for surfers who want their everyday shortboard to keep working when the swell drops.",
+      "Mayhem's take on a Driver for small surf: more foam under the chest and a lower entry rocker, with a rail line that still lets you whack the lip. For surfers who want their everyday shortie to keep shredding when the swell drops.",
     fins: "Thruster or 5-fin",
     finSystem: "fcs2",
     waves: ["gerupuk-inside", "don-don", "mawi"],
@@ -212,7 +212,7 @@ export const BOARDS: Board[] = [
     category: "groveler",
     tagline: "The '90s cult classic, rebuilt",
     description:
-      "A round-nose fish with a wide, forward outline and a wing swallow tail. It glides through flat spots and turns loose and skatey. You ride it shorter than your normal board.",
+      "A round-nose fish with a wide, forward outline and a wing swallow tail. It glides through flat spots and turns loose and skatey, like it's late for something. Ride it shorter than your normal board.",
     fins: "Quad or 5-fin",
     finSystem: "fcs2",
     waves: ["gerupuk-inside", "seger", "ekas"],
@@ -234,7 +234,7 @@ export const BOARDS: Board[] = [
     category: "groveler",
     tagline: "The greatest groveler ever made",
     description:
-      "Mayhem's legendary small-wave machine, digitally re-mastered. A wide, concave planing hull that finds speed in knee-high mush and keeps you surfing on the flattest Lombok days. It's 42 litres of pure fun, and the easiest paddler in the quiver.",
+      "Mayhem's legendary small-wave machine, digitally re-mastered. A wide, concave planing hull that finds speed in knee-high mush and keeps you surfing on the flattest Lombok days. 42 litres of pure fun and the easiest paddler in the quiver. Your arms will thank you.",
     fins: "Quad or 5-fin",
     finSystem: "fcs2",
     waves: ["seger", "gerupuk-inside", "don-don"],
@@ -252,7 +252,7 @@ export const BOARDS: Board[] = [
     category: "groveler",
     tagline: "The Phantom's small-wave cousin",
     description:
-      "Shorter, wider and flatter than the Phantom, with a single-to-double concave that finds easy speed through weak, fat sections. It paddles like a groveler but still turns like a real shortboard, so it's the pick for performance surfers on small Lombok days.",
+      "Shorter, wider and flatter than the Phantom, with a single-to-double concave that finds easy speed through weak, fat sections. Paddles like a groveler, turns like a proper shortboard. The pick for rippers on small Lombok days.",
     fins: "Thruster, quad or 5-fin",
     finSystem: "futures",
     waves: ["seger", "gerupuk-inside", "don-don", "air-guling"],
@@ -270,7 +270,7 @@ export const BOARDS: Board[] = [
     category: "everyday",
     tagline: "Your best board, any day",
     description:
-      "A slightly wider, more forgiving shortboard that's quick to plane and still bites in the pocket. If you only take one board to Lombok, make it this one.",
+      "A slightly wider, more forgiving shortboard that gets up and going fast and still bites in the pocket. Only taking one board to Lombok? Make it this one.",
     fins: "Thruster",
     finSystem: "futures",
     waves: ["gerupuk-outside", "mawi", "ekas"],
@@ -292,7 +292,7 @@ export const BOARDS: Board[] = [
     category: "everyday",
     tagline: "High performance with extra width",
     description:
-      "The Monsta's rocker and rails in a wider, boxier outline. You get proper lip-line performance with enough foam to paddle into fat, wind-affected waves.",
+      "The Monsta's rocker and rails in a wider, boxier outline. Proper lip-line performance, with enough foam to paddle into fat, wind-chopped waves.",
     fins: "Thruster",
     finSystem: "fcs2",
     waves: ["gerupuk-outside", "mawi", "air-guling"],
@@ -314,7 +314,7 @@ export const BOARDS: Board[] = [
     category: "everyday",
     tagline: "The world's most-loved hybrid",
     description:
-      "A round, full outline with plenty of volume, but it handles more size than you'd expect. It's easy to paddle, easy to love, and great for travellers who aren't surfing every day at home.",
+      "A round, full outline with plenty of foam, but it handles way more size than you'd expect. Easy to paddle, easy to love, and a legend for travellers who aren't surfing every day at home.",
     fins: "Thruster or quad",
     finSystem: "fcs2",
     waves: ["seger", "gerupuk-inside", "gerupuk-outside", "ekas"],
@@ -336,7 +336,7 @@ export const BOARDS: Board[] = [
     category: "indo",
     tagline: "Built for barrels",
     description:
-      "A narrow, pulled-in pintail with lots of rocker, made for steep drops and long, hollow walls. You can trust it on the bigger days.",
+      "A narrow, pulled-in pintail with loads of rocker, made for late drops and long, hollow walls. When it's big and pumping, this is the one you want under your feet.",
     fins: "Thruster",
     finSystem: "futures",
     waves: ["mawi", "ekas", "desert-point"],
@@ -358,7 +358,7 @@ export const BOARDS: Board[] = [
     category: "indo",
     tagline: "Indo-ready performance",
     description:
-      "A sharp, responsive shortboard with a slightly lower entry rocker than a full step-up, so it drives fast down long reef walls and can still go vertical.",
+      "A sharp, responsive shortboard with a slightly lower entry rocker than a full step-up, so it flies down long reef walls and can still go vertical.",
     fins: "Thruster",
     finSystem: "futures",
     waves: ["gerupuk-outside", "mawi", "ekas"],
@@ -380,7 +380,7 @@ export const BOARDS: Board[] = [
     category: "indo",
     tagline: "Proven pro-level all-rounder",
     description:
-      "The latest version of Lost's classic tour board. It has more rocker than a daily driver and a fast single-to-double concave, so it handles reef power with control.",
+      "The latest version of Lost's classic tour board. More rocker than a daily driver and a fast single-to-double concave, so you stay in control when the reef starts throwing.",
     fins: "Thruster or 5-fin",
     finSystem: "fcs2",
     waves: ["mawi", "ekas", "desert-point"],
@@ -402,10 +402,10 @@ export const BOARDS: Board[] = [
     category: "longboard",
     tagline: "Walk the board, hang ten",
     description:
-      "A classic single-fin log built for trimming and nose riding. A wide, stable outline and soft rails let you cross-step to the tip on clean, peeling walls. Bring it to Tanjung Aan on a small, glassy morning or to Ekas inside on a mellow day.",
+      "A classic single-fin log built for trimming and nose riding. A wide, stable outline and soft rails let you cross-step to the tip on clean, peeling walls. Take it to Tanjung Aan on a small, glassy morning or to Ekas inside on a mellow day, and get those toes on the nose.",
     fins: "Single fin",
     finSystem: "single",
-    waves: ["ekas"],
+    waves: ["tanjung-aan", "ekas"],
     conditions: "1–4 ft, clean and peeling",
     rider: "All levels; nose riding for the stylish",
     // Dims are placeholders until we measure Jan's board.

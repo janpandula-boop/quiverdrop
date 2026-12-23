@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBooking } from "@/lib/bookings";
+import { bookingDeposit, getBooking } from "@/lib/bookings";
 import { fmtDateTime, idr } from "@/lib/format";
-import { DEPOSIT_IDR } from "@/lib/config";
 import { getJobsAndLog } from "@/lib/driver";
 
 export default async function AdminBooking({ params, searchParams }: PageProps<"/admin/[id]">) {
@@ -19,7 +18,7 @@ export default async function AdminBooking({ params, searchParams }: PageProps<"
     <div className="mx-auto max-w-4xl px-5 py-12 md:px-8">
       <Link href="/admin" className="text-sm text-ink/60 hover:text-ink">← All bookings</Link>
       <h1 className="mt-4 font-display text-5xl">{b.ref}</h1>
-      <p className="mt-1 text-ink/60">Status: <b>{b.status}</b> · Deposit: <b>{b.deposit_status}</b>{b.deposit_error && <span className="text-sun"> ({b.deposit_error})</span>}</p>
+      <p className="mt-1 text-ink/60">Status: <b>{b.status}</b> · Deposit ({idr(bookingDeposit(b))}): <b>{b.deposit_status}</b>{b.deposit_error && <span className="text-sun"> ({b.deposit_error})</span>}</p>
       {typeof sp.error === "string" && <p className="mt-4 rounded-xl bg-sun/15 px-4 py-3 text-sm">Error: {sp.error}</p>}
       {typeof sp.ok === "string" && <p className="mt-4 rounded-xl bg-reef/15 px-4 py-3 text-sm">Done: {sp.ok}</p>}
 
@@ -88,7 +87,7 @@ export default async function AdminBooking({ params, searchParams }: PageProps<"
         {b.status === "confirmed" && <Btn action={action} name="delivered" label="Mark delivered" />}
         {(b.status === "confirmed" || b.status === "active") && <Btn action={action} name="returned" label="Mark returned" />}
         {(b.deposit_status === "none" || b.deposit_status === "failed") && b.status !== "cancelled" && b.status !== "pending" && (
-          <Btn action={action} name="hold" label={`Place ${idr(DEPOSIT_IDR)} hold now`} />
+          <Btn action={action} name="hold" label={`Place ${idr(bookingDeposit(b))} hold now`} />
         )}
         {b.deposit_status === "held" && <Btn action={action} name="release" label="Release deposit" />}
         {(b.status === "confirmed") && <Btn action={action} name="cancel_refund" label="Cancel & refund" danger />}
@@ -98,7 +97,7 @@ export default async function AdminBooking({ params, searchParams }: PageProps<"
           <input type="hidden" name="action" value="capture" />
           <label className="text-sm">
             <span className="mb-1 block font-medium">Charge damage from deposit (IDR)</span>
-            <input name="amount" type="number" min={1} max={DEPOSIT_IDR} step={1000} className="field w-56" required />
+            <input name="amount" type="number" min={1} max={bookingDeposit(b)} step={1000} className="field w-56" required />
           </label>
           <button className="btn btn-sun">Charge damage</button>
           <p className="w-full text-xs text-ink/60">Charges this amount and releases the rest of the hold. This can&apos;t be undone.</p>

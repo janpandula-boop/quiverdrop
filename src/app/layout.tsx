@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Instrument_Serif, League_Spartan } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -9,6 +9,7 @@ import { Analytics } from "@/components/Analytics";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const wordmark = League_Spartan({ variable: "--font-wordmark", subsets: ["latin"], weight: "800" });
 const display = Instrument_Serif({ variable: "--font-display", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${display.variable} ${wordmark.variable} h-full`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide [data-reveal] content only when JS is running to reveal it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

@@ -29,7 +29,7 @@ export default function BoardsPage() {
       {CATEGORIES.map((cat) => (
         <section key={cat} id={cat} className="scroll-mt-24 pt-12">
           <h2 className="font-display text-4xl">{CATEGORY_LABEL[cat]}</h2>
-          <p className="mt-2 max-w-xl text-ink/60">{CATEGORY_BLURB[cat]}</p>
+          <p className="mt-2 text-ink/60">{CATEGORY_BLURB[cat]}</p>
           <div className="mt-5">
             <BoardSlider boards={BOARDS.filter((b) => b.category === cat)} label={CATEGORY_LABEL[cat]} />
           </div>

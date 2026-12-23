@@ -22,6 +22,7 @@ create table if not exists bookings (
   deposit_payment_intent_id text,
   deposit_held_at  timestamptz,
   deposit_error    text,
+  deposit_idr      integer,                            -- hold amount for this booking (null = DEPOSIT_IDR)
   confirm_msg_sent_at   timestamptz,
   dropoff_reminder_sent_at timestamptz,
   pickup_reminder_sent_at  timestamptz,

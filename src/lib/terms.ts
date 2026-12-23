@@ -1,7 +1,9 @@
-import { DEPOSIT_IDR } from "./config";
+import { DEPOSIT_IDR, LONGBOARD_DEPOSIT_IDR } from "./config";
+
+const n = (x: number) => new Intl.NumberFormat("en-US").format(x);
 
 // Bump this whenever the terms change. It's stored with every booking.
-export const TERMS_VERSION = "2026-12-12";
+export const TERMS_VERSION = "2026-12-23";
 
 export type DamageRow = { item: string; examples: string; charge: string; amount?: number };
 
@@ -39,7 +41,7 @@ export const DAMAGE_TABLE: DamageRow[] = [
   {
     item: "Irreparable damage",
     examples: "A crease, a snapped board, or damage a shaper can't repair to a rideable standard",
-    charge: `IDR ${new Intl.NumberFormat("en-US").format(DEPOSIT_IDR)} (full deposit)`,
+    charge: `Full deposit: IDR ${n(DEPOSIT_IDR)}, or IDR ${n(LONGBOARD_DEPOSIT_IDR)} for a longboard`,
     amount: DEPOSIT_IDR,
   },
   {

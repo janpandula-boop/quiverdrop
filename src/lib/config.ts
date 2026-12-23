@@ -4,8 +4,19 @@ export const TIMEZONE = "Asia/Makassar"; // WITA, UTC+8
 export const TZ_OFFSET = "+08:00";
 
 export const DAY_RATE_IDR = 300_000;
-export const WEEK_DAY_RATE_IDR = 250_000; // per-day rate applied for rentals of 7+ days
+// Length-of-rental discounts (Jan, 2026-12-20), on every board incl. longboards. Highest matching tier wins.
+export const LENGTH_DISCOUNTS = [
+  { minDays: 7, pct: 20 },
+  { minDays: 3, pct: 10 },
+];
 export const DEPOSIT_IDR = 5_000_000; // card hold per booking, placed ~24h before drop-off
+// Longboards (Jan, 2026-12-20): own base day rate (same length discounts), and a bigger deposit.
+// A booking with any longboard in it gets the longboard deposit (one hold per booking).
+export const LONGBOARD_DAY_RATE_IDR = 400_000;
+export const LONGBOARD_DEPOSIT_IDR = 8_000_000;
+
+// Delivery fee for swapping boards mid-rental (Jan, 2026-12-23).
+export const SWAP_FEE_IDR = 80_000;
 
 export const MAX_BOARDS_PER_BOOKING = 4;
 export const PENDING_HOLD_MINUTES = 30; // unpaid bookings reserve boards this long
@@ -13,7 +24,10 @@ export const PENDING_HOLD_MINUTES = 30; // unpaid bookings reserve boards this l
 export const DEPOSIT_LEAD_HOURS = 24; // place deposit hold this long before drop-off
 export const REMINDER_LEAD_HOURS = 2; // WhatsApp reminder before drop-off / pick-up
 
-export const TIME_SLOTS = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+// Delivery / collection windows (Jan, 2026-12-20): mornings 8–11am and evenings 4–7pm, in 1-hour windows.
+// Each value is the window's start time; the driver jobs and reminders are scheduled against it.
+export const SLOT_MINUTES = 60;
+export const TIME_SLOTS = ["08:00", "09:00", "10:00", "16:00", "17:00", "18:00"];
 
 export const SERVICE_AREA = "Kuta, Seger, Gerupuk, Mawun, Selong Belanak, Tanjung Aan and nearby villas";
 
@@ -29,3 +43,14 @@ export const DRIVER_NOT_DONE_MIN = 30; // alert owner if no "done" this long aft
 export const CUSTOMER_CONFIRM_ALERT_MIN = 30; // alert owner if customer hasn't replied to their reminder by this long before
 export const RUN_SHEET_HOUR = 19; // 7 PM WITA: send tomorrow's run sheet
 export const QUIET_HOURS = { start: 21, end: 6 }; // no new-job messages or "silent driver" alerts at night (WITA)
+
+// Customer-facing WhatsApp Business number (click-to-chat button + footer).
+export const WHATSAPP_NUMBER = "6282144827416"; // digits only, for wa.me links
+export const WHATSAPP_DISPLAY = "+62 821-4482-7416";
+export function whatsappLink(message?: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}
+
+// Social profiles (footer). PLACEHOLDERS: swap in the real profile URLs once the accounts exist.
+export const INSTAGRAM_URL = "https://www.instagram.com/quiverdrop";
+export const FACEBOOK_URL = "https://www.facebook.com/quiverdrop";

@@ -19,7 +19,14 @@ export function SiteHeader() {
   );
 }
 
-/** The Quiverdrop wordmark: "quiverdrop" in League Spartan ExtraBold, lowercase. No icon. */
-export function Wordmark({ className = "text-[1.75rem]" }: { className?: string }) {
-  return <span className={`wordmark ${className}`}>quiverdrop</span>;
+/**
+ * The Quiverdrop wordmark: "quiverdrop" in League Spartan ExtraBold, lowercase. No icon.
+ * "drop" is a lighter teal than "quiver" so the two words read apart.
+ */
+export function Wordmark({ className = "text-[1.75rem]", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+  return (
+    <span className={`wordmark ${className}`}>
+      quiver<span className={tone === "dark" ? "text-lagoon" : "text-sea"}>drop</span>
+    </span>
+  );
 }

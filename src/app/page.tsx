@@ -175,7 +175,7 @@ export default function Home() {
                   {idrShort(dayRate("longboard", 3))} from 3 days · {idrShort(dayRate("longboard", 7))} from 7 days
                 </p>
               </div>
-              <p className="mt-2 text-sm text-foam/60">Logs are big units, so the deposit is too: {idr(LONGBOARD_DEPOSIT_IDR)}.</p>
+              <p className="mt-2 text-sm text-foam/60">Logs are much pricier boards to begin with, so the depositLogs are big units, so the deposit is too:apos;s bigger too: {idr(LONGBOARD_DEPOSIT_IDR)}.</p>
             </div>
             <p className="mt-6 text-sm text-foam/60">
               A {idr(DEPOSIT_IDR)} damage deposit is held on your card (held, not charged) from the day before drop-off and released once we&apos;ve collected your boards. If your booking includes a longboard, the hold is {idr(LONGBOARD_DEPOSIT_IDR)} instead.

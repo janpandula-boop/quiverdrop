@@ -90,9 +90,9 @@ export default function Home() {
           </div>
           {CATEGORIES.map((cat) => (
             <div key={cat} className="mt-16">
-              <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+              <div className="mb-6">
                 <h3 className="font-display text-3xl">{CATEGORY_LABEL[cat]}</h3>
-                <p className="max-w-xl text-ink/60">{CATEGORY_BLURB[cat]}</p>
+                <p className="mt-2 text-ink/60">{CATEGORY_BLURB[cat]}</p>
               </div>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {BOARDS.filter((b) => b.category === cat).map((b) => <BoardCard key={b.slug} board={b} />)}

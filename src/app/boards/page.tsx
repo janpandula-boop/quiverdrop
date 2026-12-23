@@ -27,7 +27,7 @@ export default function BoardsPage() {
       {CATEGORIES.map((cat) => (
         <section key={cat} id={cat} className="scroll-mt-24 pt-16">
           <h2 className="font-display text-4xl">{CATEGORY_LABEL[cat]}</h2>
-          <p className="mt-2 max-w-xl text-ink/60">{CATEGORY_BLURB[cat]}</p>
+          <p className="mt-2 text-ink/60">{CATEGORY_BLURB[cat]}</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {BOARDS.filter((b) => b.category === cat).map((b) => <BoardCard key={b.slug} board={b} />)}
           </div>

@@ -9,7 +9,7 @@ import { Analytics } from "@/components/Analytics";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const wordmark = League_Spartan({ variable: "--font-wordmark", subsets: ["latin"], weight: "800" });
+const wordmark = League_Spartan({ variable: "--font-wordmark", subsets: ["latin"] });
 const display = Instrument_Serif({ variable: "--font-display", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {

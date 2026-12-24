@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BOARDS, CATEGORY_LABEL, getBoard } from "@/lib/boards";
 import { getSpot } from "@/lib/spots";
 import { BoardImage } from "@/components/BoardImage";
+import { HaveQuestions } from "@/components/HaveQuestions";
 import { BoardCard } from "@/components/BoardCard";
 import { DAY_RATE_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
 import { idrShort } from "@/lib/format";
@@ -67,7 +68,7 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
             ))}
           </div>
 
-          <h2 className="mt-8 text-sm font-semibold">Where it shines around Lombok</h2>
+          <h2 className="mt-8 text-sm font-semibold">Where it goes off around Lombok</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {board.waves.map((w) => {
               const s = getSpot(w);
@@ -89,10 +90,13 @@ export default async function BoardPage({ params }: PageProps<"/boards/[slug]">)
         <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
           <h2 className="font-display text-4xl">Also in {CATEGORY_LABEL[board.category].toLowerCase()}</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((b) => <BoardCard key={b.slug} board={b} />)}
+            {related.map((b, i) => <BoardCard key={b.slug} board={b} index={i} />)}
           </div>
         </section>
       )}
+      <div className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
+        <HaveQuestions />
+      </div>
     </>
   );
 }

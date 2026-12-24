@@ -24,6 +24,9 @@ export function BoardCard({ board, index = 0 }: { board: Board; index?: number }
             className="relative h-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.06]"
             artClassName="relative h-full w-auto transition duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.06]"
           />
+          {board.isNew && (
+            <span className="absolute left-4 top-4 rounded-full bg-sun px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm">New drop</span>
+          )}
           {spots.length > 0 && (
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-1.5 p-3 opacity-0 transition duration-500 ease-out translate-y-3 group-hover:translate-y-0 group-hover:opacity-100">
               {spots.map((s) => (

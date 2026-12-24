@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./SiteHeader";
+import { Wordmark } from "./SiteHeader";
 import { FACEBOOK_URL, INSTAGRAM_URL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
 
 export function SiteFooter() {
@@ -8,8 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-4 md:px-8">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 text-foam">
-            <Logo tone="dark" />
-            <span className="font-display text-2xl">Quiverdrop</span>
+            <Wordmark tone="dark" />
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
             Premium shortboards dropped at your door in Kuta, Lombok, and picked up when you&apos;re done. No board bags, no airline fees, no dramas.

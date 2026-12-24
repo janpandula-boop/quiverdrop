@@ -20,7 +20,9 @@ export function BoardImage({ board, className = "", artClassName = "", side = "d
   if (!photo || failed) return <BoardArt board={board} className={artClassName || className} />;
 
   const look = photo.cutout ? "drop-shadow-[0_10px_14px_rgba(31,42,51,0.28)]" : "mix-blend-multiply";
-  const lift = photo.offWhite ? "brightness-[1.04]" : "";
+  // Push near-white studio backgrounds to pure white so the multiply blend hides them completely
+  // and every card reads as the board alone on sand. Cut-outs need no help.
+  const lift = photo.cutout ? "" : photo.offWhite ? "brightness-[1.08] contrast-[1.06]" : "brightness-[1.03] contrast-[1.04]";
   const img = {
     src: side === "bottom" && photo.bottomSrc ? photo.bottomSrc : photo.src,
     alt: `${board.brand} ${board.model} surfboard${side === "bottom" ? ", bottom" : ""}`,

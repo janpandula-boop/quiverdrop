@@ -16,6 +16,8 @@ export type BoardSize = {
 
 export type Board = {
   slug: string;
+  /** Newest arrivals: shown with a "New drop" badge on cards. */
+  isNew?: boolean;
   brand: string;
   model: string;
   category: Category;
@@ -63,6 +65,7 @@ export const BOARDS: Board[] = [
   // Jan's own boards with real photos come first, so they lead every slider and the booking list.
   {
     slug: "ci-fishbeard",
+    isNew: true,
     brand: "Channel Islands",
     model: "FishBeard",
     category: "groveler",
@@ -88,6 +91,7 @@ export const BOARDS: Board[] = [
   },
   {
     slug: "christenson-lane-splitter",
+    isNew: true,
     brand: "Christenson",
     model: "Lane Splitter",
     category: "everyday",
@@ -113,6 +117,7 @@ export const BOARDS: Board[] = [
   },
   {
     slug: "sharp-eye-inferno-ft",
+    isNew: true,
     brand: "Sharp Eye",
     model: "Inferno FT",
     category: "everyday",
@@ -138,6 +143,7 @@ export const BOARDS: Board[] = [
   },
   {
     slug: "pyzel-mini-padillac",
+    isNew: true,
     brand: "Pyzel",
     model: "Mini Padillac",
     category: "indo",

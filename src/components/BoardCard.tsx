@@ -21,7 +21,7 @@ export function BoardCard({ board, index = 0 }: { board: Board; index?: number }
           <BoardImage
             board={board}
             fit
-            className="relative h-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.09]"
+            className="relative h-full transition duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.06]"
             artClassName="relative h-full w-auto transition duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.06]"
           />
           {spots.length > 0 && (

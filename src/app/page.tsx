@@ -4,6 +4,7 @@ import { SPOTS } from "@/lib/spots";
 import { BoardSlider } from "@/components/BoardSlider";
 import { Arrow } from "@/components/Arrow";
 import { HaveQuestions } from "@/components/HaveQuestions";
+import { HeroVideo } from "@/components/HeroVideo";
 import { FAQ } from "@/lib/faq";
 import { DAY_RATE_IDR, DEPOSIT_IDR, LONGBOARD_DAY_RATE_IDR, LONGBOARD_DEPOSIT_IDR } from "@/lib/config";
 import { dayRate } from "@/lib/pricing";
@@ -19,9 +20,8 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink text-foam">
-        <div className="grain absolute inset-0 opacity-60" />
-        <div className="absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-sea/60 blur-3xl" />
-        <div className="absolute -bottom-52 left-10 h-[28rem] w-[28rem] rounded-full bg-sun/20 blur-3xl" />
+        <HeroVideo />
+        <div className="grain pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 pt-16 md:grid-cols-[1.15fr_1fr] md:px-8 md:pb-28 md:pt-24">
           <div>
             <p className="eyebrow text-sand/70" data-reveal>Kuta · Lombok · Boards to your door</p>

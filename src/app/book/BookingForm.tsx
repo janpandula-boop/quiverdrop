@@ -195,7 +195,7 @@ export function BookingForm({ boards, initialUnit, config }: { boards: Board[]; 
                   <p className="eyebrow text-reef">{CATEGORY_LABEL[b.category]}</p>
                   <h3 className="mt-1 font-display text-2xl leading-tight">{b.brand} <span className="italic">{b.model}</span></h3>
                 </div>
-                <div className="relative mx-5 mt-4 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-sand to-foam/40 px-6 py-4 ring-1 ring-black/5">
+                <div className="relative mx-5 mt-4 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-sand to-foam/40 px-6 py-5 ring-1 ring-black/5">
                   <BoardImage
                     board={b}
                     fit

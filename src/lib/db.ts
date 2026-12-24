@@ -78,6 +78,7 @@ export function ensureSchema() {
     await db`alter table booking_items add column if not exists fin_label text`;
     await db`alter table bookings add column if not exists terms_version text`;
     await db`alter table bookings add column if not exists whatsapp_consent boolean not null default false`;
+    await db`alter table bookings add column if not exists deposit_idr integer`; // null = old booking, use DEPOSIT_IDR
     await db`create index if not exists booking_items_fin_idx on booking_items(fin_id)`;
     // v3: driver jobs + WhatsApp message log
     await db.unsafe(DRIVER_SCHEMA);
@@ -110,6 +111,7 @@ export type BookingRow = {
   deposit_payment_intent_id: string | null;
   deposit_held_at: Date | null;
   deposit_error: string | null;
+  deposit_idr: number | null;
   confirm_msg_sent_at: Date | null;
   dropoff_reminder_sent_at: Date | null;
   pickup_reminder_sent_at: Date | null;

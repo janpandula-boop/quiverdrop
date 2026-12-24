@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #0f1b24;
-  --color-sea: #1e4a5a;
-  --color-reef: #3b7a7f;
-  --color-sand: #efe7da;
-  --color-foam: #faf7f2;
-  --color-sun: #e07a3f;
-  --color-mist: #8a9aa4;
+  /* Brand palette: "Ekas Teal" (Jan, 2026-12-23). Token names kept so existing classes still work. */
+  --color-ink: #003f4f;   /* Deep: petrol, text and dark sections */
+  --color-sea: #00797c;   /* Ocean: main brand teal */
+  --color-reef: #1f6b6e;  /* Lagoon, deep: eyebrows/labels (Jan: no green, keep it in the teal family) */
+  --color-sand: #e6e2d6;  /* Sand tint for panels */
+  --color-foam: #f2f0e9;  /* Pearl: page background, text on dark */
+  --color-sun: #b9472f;   /* Pop: terracotta buttons/accents (white text passes) */
+  --color-lagoon: #6fc3be; /* Light teal: "drop" in the wordmark on dark backgrounds */
+  --color-coral: #f08a6e; /* Pop, light: accent text on dark backgrounds */
+  --color-mist: #8a9c9f;
   --font-sans: var(--font-inter);
   --font-display: var(--font-display);
 }
@@ -21,6 +24,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.wordmark { font-family: var(--font-wordmark), ui-sans-serif, system-ui, sans-serif; font-weight: 560; /* Jan 2026-12-24: 30% lighter than 800 (variable font) */ letter-spacing: -0.02em; line-height: 1; }
 .font-display { font-family: var(--font-display), ui-serif, Georgia, serif; letter-spacing: -0.01em; }
 
 .eyebrow {
@@ -43,7 +47,7 @@ body {
 .btn-ghost:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 
 .field {
-  width: 100%; border-radius: .75rem; border: 1px solid #d9d2c6; background: white;
+  width: 100%; border-radius: .75rem; border: 1px solid #d6d2c4; background: white;
   padding: .75rem 1rem; font-size: .95rem; outline: none;
 }
 .field:focus { border-color: var(--color-sea); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sea) 15%, transparent); }
@@ -52,3 +56,63 @@ body {
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
   background-size: 3px 3px;
 }
+
+/* ---------- Motion & interactivity ---------- */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); interpolate-size: allow-keywords; }
+
+/* Card that lifts on hover. Pair with .zoom-img on images inside. */
+.lift { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), background-color .3s ease; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgb(15 27 36 / .28); }
+.zoom-img { transition: transform 1s var(--ease-out); will-change: transform; }
+.lift:hover .zoom-img, .group:hover .zoom-img { transform: scale(1.08); }
+
+/* Arrow that slides out and back in (Ski Butlers-style). Markup comes from <Arrow />. */
+.arrow { position: relative; display: inline-flex; width: 1em; height: 1em; overflow: hidden; vertical-align: -0.12em; }
+.arrow > span { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .45s var(--ease-out), opacity .3s ease; }
+.arrow > span:last-child { transform: translateX(-120%); opacity: 0; }
+.group:hover .arrow > span:first-child, .btn:hover .arrow > span:first-child { transform: translateX(120%); opacity: 0; }
+.group:hover .arrow > span:last-child, .btn:hover .arrow > span:last-child { transform: none; opacity: 1; }
+
+/* Underline that draws in from the left. */
+.link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease-out); }
+.link-draw:hover, .group:hover .link-draw { background-size: 100% 1px; }
+
+/* Grid whose hovered card widens while the others give way (desktop only). */
+@media (min-width: 768px) and (hover: hover) {
+  .expand-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; transition: grid-template-columns .6s var(--ease-out); }
+  .expand-grid:has(> :nth-child(1):hover) { grid-template-columns: 1.45fr 1fr 1fr; }
+  .expand-grid:has(> :nth-child(2):hover) { grid-template-columns: 1fr 1.45fr 1fr; }
+  .expand-grid:has(> :nth-child(3):hover) { grid-template-columns: 1fr 1fr 1.45fr; }
+}
+
+/* Hero boards fan out wider when hovered; the board under the cursor rises. */
+.fan > div { transform: translateX(calc(var(--i) * 46%)) rotate(calc(var(--i) * 14deg)); transform-origin: 50% 100%; transition: transform .8s var(--ease-out); }
+.fan > div > .bob > img { transition: transform .6s var(--ease-out); }
+/* Hero boards float gently, each slightly out of step, like boards bobbing on the water. */
+.bob { height: 100%; display: flex; align-items: flex-end; animation: bob 6s ease-in-out infinite; animation-delay: calc((var(--i) + 1) * -1.7s); }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2.2%) rotate(.6deg); } }
+@media (hover: hover) {
+  .fan:hover > div { transform: translateX(calc(var(--i) * 58%)) rotate(calc(var(--i) * 19deg)); }
+  .fan > div:hover > .bob > img { transform: translateY(2%); }
+}
+
+/* Smoothly animated FAQ accordions (browsers without ::details-content just snap open). */
+details.faq::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--ease-out), content-visibility .45s allow-discrete; }
+details.faq[open]::details-content { block-size: auto; }
+
+/* One warm colour grade for every photo and video, so stock and own shots read as one set. */
+.grade { filter: sepia(.16) saturate(.9) contrast(1.04) brightness(1.02); }
+
+/* Scroll reveal. Only hides content once JS has marked the page (see ScrollReveal). */
+html.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: calc(var(--d, 0) * 70ms); }
+html.js [data-reveal].in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html.js [data-reveal] { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Horizontal sliders (quiver rows): scroll without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
